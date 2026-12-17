@@ -1,0 +1,137 @@
+@import 'simple-texture/blog/variables';
+@import 'simple-texture/common/normalize';
+
+@import 'simple-texture/common/fonts';
+@import 'simple-texture/common/helper';
+@import 'simple-texture/common/highlight';
+
+
+html {
+    background: url('../images/theme/noisy_texture_F9F9F9.webp') ;
+    background-size: 100% 712px;
+    background-repeat: no-repeat;
+    background-color: white;
+}
+
+body {
+    font-family: $fonts-body;
+    font-size: 18px;
+    line-height: 32px;
+
+    color: $color-text;
+}
+
+.body .unit-body {
+    padding: 12px 26px 26px 36px;
+
+    border-top: 1px solid rgba(255, 255, 255, .6);
+    background: #FFFFFF;
+    box-shadow: $color-box-border 0 0 9px;
+}
+
+.h1,
+.h2,
+.h3,
+.h4,
+h1,
+h2,
+h3,
+h4 {
+    font-family: $fonts-heading;
+}
+
+.h1,
+h1 {
+    font-size: 1.725em;
+    line-height: 42px;
+
+    margin-top: 42px;
+    margin-bottom: 26px;
+}
+
+.h2,
+h2 {
+    font-size: 1.575em;
+    line-height: 42px;
+
+    margin-top: 34px;
+    margin-bottom: 16px;
+}
+
+.h3,
+h3 {
+    font-size: 1.325em;
+    line-height: 26px;
+
+    margin-top: 26px;
+    margin-bottom: 20px;
+}
+
+.h4,
+h4 {
+    font-size: 1em;
+    line-height: 26px;
+
+    margin-top: 26px;
+    margin-bottom: 12px;
+}
+
+.small,
+aside,
+small {
+    font-size: .75em;
+}
+
+a:hover,
+a:link,
+a:visited {
+    text-decoration: none;
+}
+
+img {
+    max-width: 95%;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    font-family: $fonts-body;
+}
+
+@import 'simple-texture/blog/overlay';
+@import 'simple-texture/blog/header';
+@import 'simple-texture/blog/footer';
+@import 'simple-texture/blog/content';
+@import 'simple-texture/blog/responsive';
+
+/* Native responsive improvements; retain the original theme. */
+html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
+.body .unit-body { max-width: 1120px; margin-inline: auto; padding: clamp(16px, 4vw, 36px); }
+.entry-content { overflow-wrap: anywhere; min-width: 0; }
+.entry-content img { max-width: 100%; height: auto; }
+.entry-content iframe, .entry-content video { max-width: 100%; }
+.entry-content pre, .entry-content table { max-width: 100%; overflow-x: auto; }
+.entry-content table { display: block; }
+.entry-content pre { direction: ltr; text-align: left; }
+.the-header .unit-head .nav-global .logo a { line-height: 1.4; }
+.the-header .unit-head .nav-global ul li a { color: #fff; }
+.the-header .unit-head .nav-global ul li a:hover { color: #18252c; }
+.the-header .unit-head .nav-global .logo button { min-width: 44px; min-height: 44px; background-position: center; cursor: pointer; }
+.overlay-wrapper { position: fixed; inset: 0; width: 100%; height: 100%; overflow: auto; padding: 24px 5%; z-index: 9003; background: #191919; }
+.overlay-form .results { position: static; }
+.overlay-form .search-field { padding-right: 70px; }
+.overlay-form .btn-close { background: none; border: 0; padding: 8px; }
+:focus-visible { outline: 3px solid #d97706; outline-offset: 3px; }
+#image-viewer { border: 0; border-radius: 8px; padding: 12px; max-width: 95vw; max-height: 95vh; background: #161616; color: white; }
+#image-viewer::backdrop { background: rgba(0,0,0,.85); }
+#image-viewer img { display: block; max-width: 88vw; max-height: 80vh; object-fit: contain; margin: auto; }
+#image-viewer button { display: block; margin: 0 0 8px auto; }
+@media (max-width: 640px) { body { font-size: 16px; line-height: 1.7; } .the-header .unit-head { padding: 10px; } .the-header .unit-head .nav-global .logo { display: flex; align-items: center; justify-content: space-between; gap: 6px; } .the-header .unit-head .nav-global .logo a { font-size: clamp(1rem,4vw,1.4rem); margin: 0; padding: 4px; } .the-header .unit-head .nav-global .logo button { flex-shrink: 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.memory-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.memory-card{margin:0;border:1px solid #ddd;border-radius:8px;overflow:hidden}.memory-card img{display:block;width:100%;border:0}.memory-card figcaption{padding:12px 16px}.memory-card p{margin:.5em 0}
+
+.the-header { background: rgba(9, 64, 95, .82); }
