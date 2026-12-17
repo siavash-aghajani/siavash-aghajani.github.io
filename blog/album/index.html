@@ -1,0 +1,15 @@
+---
+layout: page
+title: my memories
+header: My memories
+group: navigation
+---
+<div class="memory-grid">
+{% assign photos = 'star-loh.jpg,star-insc.jpg' | split: ',' %}
+{% for photo in photos %}
+<figure class="memory-card">
+<a class="post-image" href="images/{{ photo }}"><img src="images/{{ photo }}" loading="lazy" decoding="async" alt="Persian Gulf Star Oil Company competition"></a>
+<figcaption><strong>Persian Gulf Star Oil Company</strong><p>National competition of identifying the failure of air cooler bearings using vibration data</p></figcaption>
+</figure>
+{% endfor %}
+</div>
