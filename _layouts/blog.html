@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="{{ page.lang | default: site.lang }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+
+<head>
+    {% include common/meta.html %}
+    <link href='{{ site.baseurl }}/assets/stylesheets/blog.css' rel="stylesheet" type="text/css">
+    {% if site.google_tag_manager %}
+        {% include common/gtm-head.html %}
+    {% endif %}
+        <link rel="shortcut icon" type="image/png" href="{{ '/assets/images/simple-icons/web_icon.png' | relative_url }}" sizes="16x16">
+</head>
+
+<body>
+    {% if site.google_tag_manager %}
+        {% include common/gtm-body.html %}
+    {% endif %}
+
+    {% include common/notices.html %}
+    {% include blog/overlay.html %}
+
+    <div id="page" class="hentry">
+        {% include blog/header.html %}
+
+        <div class="body" role="main">
+            <div class="unit-body">
+                <div class="unit-inner unit-body-inner">
+                    <div class="entry-content">
+                        {{ content }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% include blog/footer.html %}
+    </div>
+
+    {% include blog/scripts.html %}
+</body>
+
+</html>

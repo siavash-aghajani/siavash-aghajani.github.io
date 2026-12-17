@@ -1,0 +1,24 @@
+<div class="nav-wrapper overlay-wrapper">
+    <div class="nav-form overlay-form">
+        <span class="overlay-header menu">{{ site.data.i18n[site.lang].menu }}</span>
+        <button type="button" class="btn-close">{{ site.data.i18n[site.lang].close }}</button>
+        <div class="results">
+            <ul>
+                <li><a href="{{ site.paths.categories | relative_url }}">{{ site.data.i18n[site.lang].categories }}</a></li>
+                <li><a href="{{ site.paths.tags | relative_url }}">{{ site.data.i18n[site.lang].tags }}</a></li>
+                <li><a href="{{ site.paths.bio | relative_url }}">{{ site.data.i18n[site.lang].bio }}</a></li>
+                <li><a href="{{ site.paths.album | relative_url }}">{{ site.data.i18n[site.lang].album }}</a></li>  
+
+                 
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="search-wrapper overlay-wrapper">
+    <div class="search-form overlay-form">
+        <input aria-label="{{ site.data.i18n[site.lang].search }}" type="search" class="overlay-header search-field" placeholder="{{ site.data.i18n[site.lang].search_placeholder }}">
+        <button type="button" class="btn-close">{{ site.data.i18n[site.lang].close }}</button>
+        <ul class="results" aria-live="polite"></ul>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var button = document.querySelector('.comments .show-hidden');
+  if (!button) return;
+  button.addEventListener('click', function () {
+    var script = document.createElement('script');
+    script.src = 'https://{{ site.disqus.shortname }}.disqus.com/embed.js';
+    script.async = true;
+    document.body.appendChild(script); button.remove();
+  }, {once:true});
+  if (location.hash === '#comments') button.click();
+});
+</script>
