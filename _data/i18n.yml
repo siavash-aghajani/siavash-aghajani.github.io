@@ -1,6 +1,5 @@
 en: &en
   about: 'home'
-  simulation: 'simulation'
   bio: 'About me'
   album: 'album'
   articles: 'Articles'
@@ -42,7 +41,6 @@ en-nz:
   <<: *en
 fa: &fa
   about: 'صفحه اصلی'
-  simulation: 'سیمولیشن'
   bio: 'درباره من'
   album: 'آلبوم'
   articles: 'مقاله ها'
