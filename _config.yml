@@ -25,12 +25,12 @@ sass:
 url: "https://siavash-aghajani.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 baseurl:   # the subpath of your site, e.g. /blog
 title: Siavash Aghajani سیاوش آقاجانی
-description: "Notes of an electrical engineer"
+description: "Notes of an instrument engineer"
 keywords: 'electrical,engineering,siavash,aghajani'
 author:
   name: Siavash
   job_title:
-  location: iran
+  location: Iran
   email: s14v458@aut.ac.ir
   social_links:
     - name: github
@@ -69,3 +69,4 @@ paths:
   album: /blog/album/
   categories: /blog/categories/
   tags: /blog/tags/
+  simulation: /blog/simulation/
