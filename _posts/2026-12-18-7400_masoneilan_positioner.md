@@ -39,9 +39,9 @@ redirect_from:
 # bypass spool
 <iframe
   src="/assets/simulations/masoneilan-7400-bypass-spool.html"
-  style="width:100%; height:950px; border:0;"
+  style="width:100%; height:clamp(310px, calc(54vw + 135px), 560px); border:0;"
   loading="lazy"
-  title="Direct Pilot Simulator">
+  title="Bypass Spool Simulator">
 </iframe>
 
 ### کلمات کلیدی مرتبط
