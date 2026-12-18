@@ -14,6 +14,13 @@ redirect_from:
 
 
 <iframe
+  src="/assets/simulations/masoneilan-7400-control-valve.html"
+  style="width:100%; height:950px; border:0;"
+  loading="lazy"
+  title="Direct Pilot Simulator">
+</iframe>
+
+<iframe
   src="/assets/simulations/masoneilan-7400-direct-pilot.html"
   style="width:100%; height:950px; border:0;"
   loading="lazy"
