@@ -11,9 +11,9 @@ redirect_from:
 {:toc .toc}
 
 # masoneilan 7400 positioner
-</div>
-شبیه ساز پوزیشنر پنوماتیکی ماسونلاین 7400، بررسی پایلوت دایرکت و ریورس و اسپول بای‌پس،
 <div dir="rtl"> 
+شبیه ساز پوزیشنر پنوماتیکی ماسونلاین 7400، بررسی پایلوت دایرکت و ریورس و اسپول بای‌پس،
+</div>
 
 <iframe
   src="/assets/simulations/masoneilan-7400-control-valve.html"
