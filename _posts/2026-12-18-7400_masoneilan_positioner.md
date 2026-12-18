@@ -34,4 +34,10 @@ redirect_from:
   title="reverse Pilot Simulator">
 </iframe>
 
-#[Direct Pilot Simulator](/assets/simulations/masoneilan-7400-direct-pilot.html)
+# bypass spool
+<iframe
+  src="/assets/simulations/masoneilan-7400-bypass-spool.html"
+  style="width:100%; height:950px; border:0;"
+  loading="lazy"
+  title="Direct Pilot Simulator">
+</iframe>
