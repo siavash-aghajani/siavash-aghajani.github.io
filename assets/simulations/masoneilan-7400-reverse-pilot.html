@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masoneilan 7400 — Reverse Pilot</title>
+<style>
+:root{color-scheme:light;--ink:#172731;--muted:#60717d;--line:#dce4e8;--blue:#38bdf8;--out:#2563eb;--exh:#ea580c}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.65 Tahoma,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}header{display:flex;flex-direction:column;gap:3px;margin-bottom:17px}
+h1{font:700 clamp(20px,4vw,32px)/1.2 Arial,sans-serif;margin:0;direction:ltr;text-align:left;letter-spacing:-.03em}
+header p{margin:0;color:var(--muted);font-size:13px;text-align:left}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;direction:ltr;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;box-shadow:0 3px 14px #23374b08}
+.figure{padding:9px 10px 12px}.figure svg{width:100%;height:auto;display:block;background:#f9fbfc;border-radius:8px;direction:ltr}.controls{direction:rtl}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font:600 12px Arial,sans-serif;margin-top:12px}
+.key{display:inline-flex;gap:6px;align-items:center}.key i{width:22px;border-top:3px dashed var(--color)}
+.controlhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#reading{font:700 29px Arial,sans-serif;color:#075985;direction:ltr}
+input[type=range]{width:100%;accent-color:#147faa;direction:ltr;height:30px;margin:0}
+.scale{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font:12px Arial,sans-serif}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:18px 0 22px;direction:ltr}
+button{border:1px solid #cbd9df;border-radius:7px;background:white;color:#233c4b;padding:10px 5px;cursor:pointer;font:600 13px Arial,sans-serif}button:hover{background:#e8f4fa}button[aria-pressed=true]{background:#075985;color:white;border-color:#075985}button:focus-visible,input:focus-visible{outline:2px solid #167dad;outline-offset:3px}
+.metric{padding:13px 0;border-top:1px solid #e7ecef}.metric-head{display:flex;justify-content:space-between;direction:ltr;font:600 13px Arial,sans-serif;margin-bottom:9px}.metric-head output{font-size:18px}
+.bar{height:8px;background:#e7edf0;border-radius:10px;overflow:hidden;direction:ltr}.bar>span{display:block;height:100%;width:0;border-radius:inherit;transition:width .12s}
+#outbar{background:var(--out)}#exhbar{background:var(--exh)}#outval{color:var(--out)}#exhval{color:var(--exh)}
+.toggle{display:flex;align-items:center;gap:7px;font-size:13px;margin:14px 0}
+.flow{stroke-dasharray:10 6;stroke-linecap:butt;stroke-linejoin:round;animation:air .9s linear infinite;fill:none}
+@keyframes air{to{stroke-dashoffset:-32}}.paused .flow{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}.bar>span{transition:none}}
+@media(max-width:720px){main{padding:12px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:13px}.figure{padding:7px}.controls{padding:15px}header{margin-bottom:12px}}
+</style>
+</head>
+<body><main>
+<header><h1>Masoneilan 7400 — Reverse Pilot</h1><p>Interactive pneumatic positioner model</p></header>
+<div class="layout">
+<section class="panel figure" aria-label="نمای شماتیک پایلوت">
+<svg id="diagram" viewBox="0 0 360 310" role="img" aria-label="Bellows, Bell Crank and Reverse pilot cross-section"></svg>
+<div class="legend"><span class="key"><i style="--color:#38bdf8"></i>SUPPLY</span><span class="key"><i style="--color:#2563eb"></i>OUT</span><span class="key"><i style="--color:#ea580c"></i>EXH</span></div>
+</section>
+<section class="panel controls">
+<div class="controlhead"><label for="pressure">سیگنال ورودی</label><output id="reading" for="pressure">3 PSI</output></div>
+<input type="range" id="pressure" min="3" max="15" step="0.1" value="3" aria-label="فشار سیگنال ورودی بر حسب PSI">
+<div class="scale"><span>3 PSI</span><span>9 PSI</span><span>15 PSI</span></div>
+<div class="presets" role="group" aria-label="مقادیر آماده فشار">
+<button data-p="3">3</button><button data-p="6">6</button><button data-p="9">9</button><button data-p="12">12</button><button data-p="15">15</button>
+</div>
+<div class="metric"><div class="metric-head"><span>OUT</span><output id="outval"></output></div><div class="bar"><span id="outbar"></span></div></div>
+<div class="metric"><div class="metric-head"><span>EXH</span><output id="exhval"></output></div><div class="bar"><span id="exhbar"></span></div></div>
+<label class="toggle"><input type="checkbox" id="motion" checked> حرکت خط‌چین‌های هوا</label>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const DIRECT=false;
+const $=id=>document.getElementById(id);
+const clamp=v=>Math.max(0,Math.min(1,v));
+const num=v=>Number(v.toFixed(3));
+const rect=(x,y,w,h,fill,extra='')=>`<rect x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" fill="${fill}" ${extra}/>`;
+const path=(d,attr)=>`<path d="${d}" ${attr}/>`;
+function flow(d,color,v=1){return v>0?path(d,`class="flow" stroke="${color}" stroke-width="${num(.8+3.7*v)}" opacity="${num(.25+.75*v)}"`):''}
+function spring(end){return path('M41 150 '+Array.from({length:14},(_,i)=>'L'+num(41+(end-41)*(i+1)/14)+' '+(i%2===0?194:149)).join(' '),'stroke="#b8c2cb" stroke-width="2.6" fill="none" stroke-linejoin="round"')}
+function render(p){
+ const t=(p-3)/12,d=(DIRECT?30:19)*t,x=117+d;
+ const o=DIRECT?clamp((x-122)/25):1-t;
+ const e=DIRECT?clamp((158-x-16)/25):t;
+ let s=`<defs>
+ <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edd5a1"/><stop offset=".5" stop-color="#bf9553"/><stop offset="1" stop-color="#876030"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset=".5" stop-color="#b5bdc6"/><stop offset="1" stop-color="#65717e"/></linearGradient>
+ </defs><g transform="translate(0 26)">`;
+ s+=flow('M17 35V57H45','#38bdf8')+rect(45,35,18,44,'url(#steel)','rx="3"')+rect(61,40,142+16*t,34,'#59646d');
+ for(let i=0;i<10;i++)s+=rect(64+i*(14+1.6*t),35,9,44,'#303941','rx="3" stroke="#687681"');
+ s+=rect(201+16*t,35,8,44,'url(#steel)','rx="2"');
+ s+=path(`M207 12 L309 10 L${285+d} 101 L${280+d} 180 L${270+d} 180 L${270+d} 164 L${207+16*t} 60 Z`,'fill="url(#steel)" stroke="#74818b" stroke-width="2"');
+ s+='<circle cx="207" cy="12" r="6" fill="#64748b" stroke="#c4cbd0"/>';
+ s+=rect(23,119,237,105,'url(#brass)','rx="6" stroke="#866337"')+rect(40,133,200,77,'#35414b','rx="2"')+rect(240,126,20,91,'url(#brass)','rx="3" stroke="#96733e"')+rect(239,160,22,24,'#35414b');
+ s+=path('M40 172 H17 V244','stroke="#35414b" stroke-width="16" stroke-linejoin="round" fill="none"');
+ if(DIRECT){
+  s+=rect(122,207,36,39,'#35414b')+spring(85+d);
+  s+=`<g transform="translate(${num(d)} 0)">`+path('M87 172 L102 156 H117 V133 H133 V210 H117 V188 H102Z','fill="url(#steel)" stroke="#526273" stroke-width="1.2"')+rect(133,165,137,13,'url(#steel)','rx="2" stroke="#526273"')+'</g>';
+  s+=flow('M140 245V224','#38bdf8');
+  if(o>0)s+=flow(`M140 225 H${num(122+12.5*o)} V199 H46 L40 172 H17 V245`,'#60a5fa',o);
+  if(e>0)s+=flow(`M140 225 H${num(158-12.5*e)} V199 H231 V181 H260 L278 208`,'#f97316',e);
+ }else{
+  s+=rect(155,207,19,39,'#35414b')+rect(125,133,15,77,'url(#brass)','stroke="#9e7034"')+rect(185,133,15,77,'url(#brass)','stroke="#9e7034"')+rect(140,143,45,57,'url(#brass)','stroke="#9e7034"')+rect(125,159,75,26,'#35414b')+rect(155,184,19,26,'#35414b')+spring(80+d);
+  s+=`<g transform="translate(${num(d)} 0)">`+path('M81 172 L94 153 H106 V166 H200 V154 H210 V166 H270 V177 H210 V190 H200 V177 H106 V191 H94Z','fill="url(#steel)" stroke="#55616d" stroke-width="1.2"')+'</g>';
+  s+=flow('M164 245V181','#38bdf8');
+  if(o>0){s+=flow(`M164 181 H${num(115.5+d/2)} V202 H45`,'#60a5fa',o)+flow('M45 202L40 172H17V245','#60a5fa',o);}
+  // Exterior exhaust indication only: exact internal reverse drilling has not been verified.
+  if(e>0)s+=flow('M262 181L269 190L282 214','#f97316',e);
+ }
+ s+=`<g font-family="Arial,sans-serif" font-size="12" font-weight="bold"><text x="${DIRECT?140:164}" y="265" text-anchor="middle" fill="#0284c7">SUPPLY</text><text x="17" y="265" fill="#2563eb">OUT</text><text x="280" y="232" fill="#c2410c">EXH</text><text x="140" y="108" text-anchor="middle" fill="#334155">${DIRECT?'Direct Pilot':'Reverse Pilot'}</text></g></g><path d="M115 23V56 M280 23V36" stroke="#94a3b8" stroke-width="1.2" fill="none"/><g fill="#273944" font-family="Arial,sans-serif" font-size="13" font-weight="bold"><text x="115" y="17" text-anchor="middle">Bellows</text><text x="280" y="17" text-anchor="middle">Bell Crank</text></g>`;
+ $('diagram').innerHTML=s;
+ $('reading').textContent=p.toFixed(1)+' PSI';
+ $('outval').textContent=Math.round(o*100)+'%'; $('exhval').textContent=Math.round(e*100)+'%';
+ $('outbar').style.width=(o*100)+'%';$('exhbar').style.width=(e*100)+'%';
+
+ for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',String(Number(b.dataset.p)===p));
+}
+$('pressure').addEventListener('input',e=>render(Number(e.target.value)));
+for(const b of document.querySelectorAll('[data-p]'))b.addEventListener('click',()=>{$('pressure').value=b.dataset.p;render(Number(b.dataset.p));});
+$('motion').addEventListener('change',e=>$('diagram').classList.toggle('paused',!e.target.checked));
+render(Number($('pressure').value));
+</script></body></html>
