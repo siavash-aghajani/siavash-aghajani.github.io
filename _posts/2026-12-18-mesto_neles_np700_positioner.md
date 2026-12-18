@@ -20,7 +20,6 @@ redirect_from:
   title="Metso Neles NP700 Globe Valve Simulator"
   style="width:100%; height:950px; border:0;"
   loading="lazy"
-
 </iframe>
 
 
