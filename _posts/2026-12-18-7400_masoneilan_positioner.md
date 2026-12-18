@@ -10,7 +10,7 @@ redirect_from:
 * Kramdown table of contents
 {:toc .toc}
 
-# what is it?
+# masoneilan 7400 positioner
 
 
 <iframe
@@ -19,7 +19,7 @@ redirect_from:
   loading="lazy"
   title="Direct Pilot Simulator">
 </iframe>
-
+# pilot types
 <iframe
   src="/assets/simulations/masoneilan-7400-direct-pilot.html"
   style="width:100%; height:950px; border:0;"
