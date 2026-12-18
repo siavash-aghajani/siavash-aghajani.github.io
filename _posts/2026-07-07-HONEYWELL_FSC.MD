@@ -272,3 +272,17 @@ redirect_from:
 <img loading="lazy" decoding="async" width="1730" height="490" itemprop="image" src="/assets/images/posts/Picture21.png" alt="Kramdown Overview" />
 </a>
 
+### کلمات کلیدی
+
+- نقشه‌خوانی هانیول
+- آموزش نقشه‌خوانی ابزار دقیق
+- نقشه‌خوانی DCS
+- آموزش Honeywell TDC 3000
+- Honeywell FSC
+- Loop Diagram
+- Wiring Diagram
+- Marshalling Cabinet
+- I/O Module
+- Troubleshooting
+
+
