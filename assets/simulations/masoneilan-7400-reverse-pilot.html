@@ -82,7 +82,7 @@ function render(p){
   if(o>0)s+=flow(`M140 225 H${num(122+12.5*o)} V199 H46 L40 172 H17 V245`,'#60a5fa',o);
   if(e>0)s+=flow(`M140 225 H${num(158-12.5*e)} V199 H231 V181 H260 L278 208`,'#f97316',e);
  }else{
-  s+=rect(155,207,19,39,'#35414b')+rect(125,133,15,77,'url(#brass)')+rect(185,133,15,77,'url(#brass)')+rect(140,143,45,57,'url(#brass)')+rect(125,159,75,26,'#35414b')+rect(155,184,19,26,'#35414b')+spring(80+d);
+  s+=rect(155,207,19,39,'#35414b')+path('M125 133H140V143H185V133H200V159H125Z M125 185H155V200H140V210H125Z M174 185H200V210H185V200H174Z','fill="url(#brass)" stroke="none"')+spring(80+d);
   s+=`<g transform="translate(${num(d)} 0)">`+path('M81 172 L94 153 H106 V166 H200 V154 H210 V166 H270 V177 H210 V190 H200 V177 H106 V191 H94Z','fill="url(#steel)" stroke="#55616d" stroke-width="1.2"')+'</g>';
   s+=flow('M164 245V181','#38bdf8');
   if(o>0){s+=flow(`M164 181 H${num(115.5+d/2)} V202 H45`,'#60a5fa',o)+flow('M45 202L40 172H17V245','#60a5fa',o);}
