@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masoneilan 7400 — Positioner</title>
+<style>
+:root{color-scheme:light;--ink:#172731;--muted:#60717d;--line:#dce4e8;--blue:#38bdf8;--out:#2563eb;--exh:#ea580c}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.65 Tahoma,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px}header{display:flex;flex-direction:column;gap:3px;margin-bottom:17px}
+h1{font:700 clamp(20px,4vw,32px)/1.2 Arial,sans-serif;margin:0;direction:ltr;text-align:left;letter-spacing:-.03em}
+header p{margin:0;color:var(--muted);font-size:13px;text-align:left}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;direction:ltr;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;box-shadow:0 3px 14px #23374b08}
+.figure{padding:9px 10px 12px}.figure svg{width:100%;height:auto;display:block;background:#f9fbfc;border-radius:8px;direction:ltr}.controls{direction:rtl}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font:600 12px Arial,sans-serif;margin-top:12px}
+.key{display:inline-flex;gap:6px;align-items:center}.key i{width:22px;border-top:3px dashed var(--color)}
+.controlhead select{font:600 13px Arial,sans-serif;color:#233c4b;background:white;border:1px solid #cbd9df;border-radius:7px;padding:8px;direction:ltr;max-width:65%}.controlhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#reading{font:700 29px Arial,sans-serif;color:#075985;direction:ltr}
+input[type=range]{width:100%;accent-color:#147faa;direction:ltr;height:30px;margin:0}
+.scale{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font:12px Arial,sans-serif}
+.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:18px 0 22px;direction:ltr}
+button{border:1px solid #cbd9df;border-radius:7px;background:white;color:#233c4b;padding:10px 5px;cursor:pointer;font:600 13px Arial,sans-serif}button:hover{background:#e8f4fa}button[aria-pressed=true]{background:#075985;color:white;border-color:#075985}button:focus-visible,input:focus-visible{outline:2px solid #167dad;outline-offset:3px}
+.metric{padding:13px 0;border-top:1px solid #e7ecef}.metric-head{display:flex;justify-content:space-between;direction:ltr;font:600 13px Arial,sans-serif;margin-bottom:9px}.metric-head output{font-size:18px}
+.bar{height:8px;background:#e7edf0;border-radius:10px;overflow:hidden;direction:ltr}.bar>span{display:block;height:100%;width:0;border-radius:inherit;transition:width .12s}
+#outbar{background:var(--out)}#exhbar{background:var(--exh)}#outval{color:var(--out)}#exhval{color:var(--exh)}
+.toggle{display:flex;align-items:center;gap:7px;font-size:13px;margin:14px 0}
+.flow{stroke-dasharray:10 6;stroke-linecap:butt;stroke-linejoin:round;fill:none}
+@media(prefers-reduced-motion:reduce){.bar>span{transition:none}}
+@media(max-width:720px){main{padding:12px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:13px}.figure{padding:7px}.controls{padding:15px}header{margin-bottom:12px}}
+</style>
+</head>
+<body><main>
+<header><h1>Masoneilan 7400 — Positioner</h1></header>
+<div class="layout">
+<section class="panel figure" aria-label="نمای پوزیشنر و کنترل ولو">
+<svg id="diagram" viewBox="0 0 360 455" role="img" aria-label="Positioner, actuator, feedback linkage and control valve"></svg>
+</section>
+<section class="panel controls">
+<div class="controlhead"><label for="action">Positioner Action</label><select id="action"><option value="direct">Direct Action</option><option value="reverse">Reverse Action</option></select></div>
+<div class="controlhead"><label for="actuator">Actuator</label><select id="actuator"><option value="ato">Air to Open</option><option value="atc" selected>Air to Close</option></select></div>
+<div class="controlhead"><label for="pressure">Instrument Air</label><output id="reading" for="pressure">9.0 PSI</output></div>
+<input type="range" id="pressure" min="3" max="15" step="0.1" value="9" aria-label="Instrument air, PSI">
+<div class="scale"><span>3 PSI</span><span>9 PSI</span><span>15 PSI</span></div>
+<div class="presets" style="grid-template-columns:repeat(3,1fr)" role="group" aria-label="Pressure presets"><button data-p="3">3 PSI</button><button data-p="9">9 PSI</button><button data-p="15">15 PSI</button></div>
+<div class="metric"><div class="metric-head"><span>Positioner Output</span><output id="outval"></output></div><div class="bar"><span id="outbar"></span></div></div>
+<div class="metric"><div class="metric-head"><span>Valve Opening</span><output id="valveval" style="color:#ea580c"></output></div><div class="bar"><span id="valvebar" style="background:#ea580c"></span></div></div>
+<label class="toggle"><input id="motion" type="checkbox" checked> حرکت خط‌چین‌ها</label>
+</section>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const n=v=>Number(v.toFixed(3));
+const rect=(x,y,w,h,fill,attr='')=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill}" ${attr}/>`;
+const path=(d,attr)=>`<path d="${d}" ${attr}/>`;
+const text=(x,y,content,attr='')=>`<text x="${n(x)}" y="${n(y)}" ${attr}>${content}</text>`;
+const circle=(x,y,r,fill,attr='')=>`<circle cx="${n(x)}" cy="${n(y)}" r="${r}" fill="${fill}" ${attr}/>`;
+function flow(d,color,v){return v>0?path(d,`class="flow" stroke="${color}" stroke-width="${n(1+3*v)}" opacity="${n(.3+.7*v)}"`):''}
+function render(p){
+ const direct=$('action').value==='direct',ato=$('actuator').value==='ato';
+ const t=(p-3)/12, output=direct?t:1-t, opening=ato?output:1-output;
+ const lift=28*opening,dy=105-lift,angle=Math.asin((lift-14)/80),lx=293-80*Math.cos(angle),ly=220-80*Math.sin(angle);
+ let s=`<defs>
+ <linearGradient id="housing" x1="0" x2="1"><stop offset="0" stop-color="#747e87"/><stop offset="1" stop-color="#48535e"/></linearGradient>
+ <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#9da8af"/><stop offset=".5" stop-color="#e4e6e5"/><stop offset="1" stop-color="#8c979e"/></linearGradient>
+ <linearGradient id="brass"><stop offset="0" stop-color="#a07c4a"/><stop offset="1" stop-color="#d2b37a"/></linearGradient>
+ </defs><g font-family="Arial,sans-serif" fill="#263845">`;
+ s+=text(180,12,ato?'Air to Open Actuator':'Air to Close Actuator','font-size="12" font-weight="bold" text-anchor="middle"');
+ s+=path('M75 79Q75 40 180 40Q285 40 285 79V112Q285 144 180 144Q75 144 75 112Z','fill="url(#metal)" stroke="#75828c" stroke-width="2"');
+ s+=path('M82 79Q82 47 180 47Q278 47 278 79V110Q278 137 180 137Q82 137 82 110Z','fill="#35414b"');
+ s+=path(ato?`M82 ${dy}H278V110Q278 137 180 137Q82 137 82 110Z`:`M82 ${dy}V79Q82 47 180 47Q278 47 278 79V${dy}Z`,`fill="#159bd5" opacity="${.1+.4*output}"`);
+ const start=ato?47:dy+4,end=ato?dy-4:137;
+ s+=path(`M180 ${start} ${Array.from({length:12},(_,i)=>'L'+(i%2===0?153:207)+' '+(start+(end-start)*(i+1)/12)).join(' ')} L180 ${end}`,'stroke="#b7c3ca" stroke-width="4" fill="none" stroke-linejoin="round"');
+ s+=path(`M80 ${dy}H280`,'stroke="#1b222a" stroke-width="9" stroke-linecap="round" fill="none"')+rect(150,dy-6,60,12,'url(#metal)','rx="3"');
+ s+=path(`M180 ${dy}V${392-lift}`,'stroke="#a9b5bc" stroke-width="10" stroke-linecap="round" fill="none"');
+ s+=rect(49,170,262,122,'url(#housing)','rx="18" stroke="#a6adb2" stroke-width="2.5"');
+ for(const [i,g] of [[111,190],[77,230],[111,268]].entries()){
+  s+=circle(g[0],g[1],20,'#23282e','stroke="#828b92" stroke-width="1.5"')+circle(g[0],g[1],17,'#f3f0e2','stroke="#b5b4aa"');
+  for(let j=0;j<11;j++){const a=(135+j*27)*Math.PI/180;s+=path(`M${g[0]+13*Math.cos(a)} ${g[1]+13*Math.sin(a)}L${g[0]+16*Math.cos(a)} ${g[1]+16*Math.sin(a)}`,'stroke="#4b5563" stroke-width=".8"');}
+  const a=(135+(i===0?.85:i===1?t:output)*270)*Math.PI/180;
+  s+=path(`M${g[0]} ${g[1]}L${g[0]+12*Math.cos(a)} ${g[1]+12*Math.sin(a)}`,'stroke="#9c4725" stroke-width="1.5"')+circle(g[0],g[1],2,'#a88c59');
+  s+=text(g[0],g[1]+10,['SUPPLY','INSTR','OUTPUT'][i],'font-size="6" text-anchor="middle" fill="#35414b"');
+ }
+ s+=rect(101,217,44,24,'url(#metal)','rx="9" stroke="#747e85"')+rect(122,223,30,9,'#d2d5d4','rx="2"');
+ for(let j=0;j<8;j++)s+=rect(141+j*(3.1+t*.8),205,6,42,'#23292d','rx="2" stroke="#454d54"');
+ s+=`<g transform="rotate(${-5*t} 168 187)">`+path('M168 187 L239 174 L244 179 L189 231 L175 282 H168 L169 231Z','fill="url(#metal)" stroke="#9aa3a6" stroke-width="1.5"')+path('M175 191 L228 181 L181 223Z','fill="#b9c0be" stroke="#d7dddb"')+'</g>';
+ s+=circle(168,187,4,'#bac3c5','stroke="#64727a"');
+ s+=path(`M239 180 ${Array.from({length:12},(_,i)=>'L'+(i%2===0?233:245)+' '+(180+(220-54*Math.tan(angle)-180)*(i+1)/12)).join(' ')} L239 ${220-54*Math.tan(angle)}`,'stroke="#c7ccc7" stroke-width="2.3" fill="none"');
+ s+=`<g transform="rotate(${angle*180/Math.PI} 293 220)">`+path('M293 208H187Q179 208 179 220Q179 232 187 232H225L230 245H255L260 232H293Z','fill="url(#metal)" stroke="#8a9295" stroke-width="1.5"')+rect(197,216,79,8,'#4a5254','rx="4"')+rect(240,213,13,15,'#c3c4ba','rx="2" stroke="#727777"')+circle(185,220,8,'#aeb6b7','stroke="#747c80"')+'</g>';
+ s+=circle(293,220,9,'#c6cecb','stroke="#747c80" stroke-width="2"')+circle(293,220,3,'#56636c');
+ s+=rect(139,270,30,15,'url(#brass)','rx="3" stroke="#8c6b3b"')+path(`M169 277H${172+t*3}`,'stroke="#d4dae0" stroke-width="3"');
+ const rod=`M${lx} ${ly} V${327-lift} H192`;
+ s+=path(rod,'stroke="#a8b2ba" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"')+path(rod,'stroke="#e1e4e4" stroke-width="1.3" fill="none"')+circle(lx,ly,5,'#c3ccce','stroke="#66747a"')+rect(166,321-lift,27,13,'url(#metal)','rx="3" stroke="#697782"');
+ s+=text(301,270,'Masoneilan','text-anchor="end" font-size="10" font-weight="bold" fill="#f1f5f9"')+text(301,282,'7400','text-anchor="end" font-size="10" font-weight="bold" fill="#f1f5f9"');
+ s+=path(`M${lx+5} ${323-lift} L238 ${310-lift*.3}`,'stroke="#263845" stroke-width="1" fill="none" opacity=".8"');
+ s+=text(243,307-lift*.3,'Feedback','font-size="11"')+text(243,320-lift*.3,'Linkage','font-size="11"');
+ s+=circle(138,230,8,'#b9c2c3','stroke="#64737a"')+path('M132 230H144','stroke="#34414b" stroke-width="2.5"');
+ const air=ato?'M91 268H19V125H83':'M91 268H19V25H180V40';
+ s+=path(air,'stroke="#667580" stroke-width="7" stroke-linejoin="round" fill="none" opacity=".35"')+flow(air,'#159bd5',output);
+ s+=text(28,ato?116:20,'OUT','fill="#159bd5" font-size="11" font-weight="bold"');
+ s+=rect(154,351,52,25,'url(#metal)','rx="3" stroke="#78868c"');
+ s+=path('M77 383H122Q145 360 180 370Q215 360 238 383H283V428H238Q217 448 180 448Q143 448 122 428H77Z','fill="url(#metal)" stroke="#687881" stroke-width="2"');
+ s+=path('M77 401H130Q145 380 180 381Q215 380 230 392H283V407H230Q214 438 180 438Q146 438 129 417H77Z','fill="#35414b"');
+ s+=path('M130 402H165V410H130 M195 402H232V410H195','fill="#a7b3b9" stroke="#687881"');
+ s+=path(`M180 351V${392-lift}`,'stroke="#a9b5bc" stroke-width="10" stroke-linecap="butt" fill="none"');
+ s+=path(`M170 ${392-lift}H190L196 ${410-lift}H164Z`,'fill="url(#metal)" stroke="#78838b"');
+ s+=flow('M80 410H140Q179 416 180 399Q192 387 232 399H282','#f97316',opening);
+ s+=text(300,414,'Valve','font-size="10"')+'</g>';
+ $('diagram').innerHTML=s;refresh();
+ $('reading').textContent=p.toFixed(1)+' PSI';
+ $('outval').textContent=Math.round(output*100)+'%';$('outbar').style.width=100*output+'%';
+ $('valveval').textContent=Math.round(opening*100)+'%';$('valvebar').style.width=100*opening+'%';
+ for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',String(Number(b.dataset.p)===p));
+}
+let flowPaths=[],phase=0,previous=null;
+function refresh(){flowPaths=Array.from($('diagram').querySelectorAll('path.flow'));for(const item of flowPaths)item.setAttribute('stroke-dashoffset',phase.toFixed(2));}
+function animate(now){if(previous!==null&&$('motion').checked){phase=(phase-Math.min(100,Math.max(0,now-previous))*.036)%16;for(const item of flowPaths)item.setAttribute('stroke-dashoffset',phase.toFixed(2));}previous=now;requestAnimationFrame(animate);}
+for(const id of ['action','actuator'])$(id).addEventListener('change',()=>render(Number($('pressure').value)));
+$('pressure').addEventListener('input',e=>render(Number(e.target.value)));
+for(const b of document.querySelectorAll('[data-p]'))b.addEventListener('click',()=>{$('pressure').value=b.dataset.p;render(Number(b.dataset.p));});
+$('motion').addEventListener('change',()=>{previous=null});
+render(Number($('pressure').value));requestAnimationFrame(animate);
+</script>
+</body></html>
