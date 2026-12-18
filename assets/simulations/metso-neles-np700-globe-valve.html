@@ -2150,7 +2150,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   syncTheme();
 })();
 &lt;/script&gt;
-&lt;div id=&quot;globe-valve-pressure-presets-lab&quot; dir=&quot;ltr&quot; lang=&quot;en&quot;&gt;
+&lt;div id=&quot;globe-valve-desktop-layout-lab&quot; dir=&quot;ltr&quot; lang=&quot;en&quot;&gt;
   &lt;header class=&quot;lab-title&quot;&gt;
     &lt;strong&gt;Positioner and Globe Valve Simulator&lt;/strong&gt;
     &lt;bdi&gt;Metso Neles NP700&lt;/bdi&gt;
@@ -2162,14 +2162,14 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-action aria-label=&quot;changeover piece, Direct. Switch to Reverse.&quot;&gt;Direct&lt;/button&gt;
       &lt;/div&gt;
       &lt;div class=&quot;lab-readout&quot;&gt;
-        &lt;label for=&quot;globe-valve-pressure-presets-signal&quot;&gt;Instrument Air Signal&lt;/label&gt;
-        &lt;output for=&quot;globe-valve-pressure-presets-signal&quot; data-pressure dir=&quot;ltr&quot;&gt;3.0 &lt;small&gt;psi&lt;/small&gt;&lt;/output&gt;
+        &lt;label for=&quot;globe-valve-desktop-layout-signal&quot;&gt;Instrument Air Signal&lt;/label&gt;
+        &lt;output for=&quot;globe-valve-desktop-layout-signal&quot; data-pressure dir=&quot;ltr&quot;&gt;3.0 &lt;small&gt;psi&lt;/small&gt;&lt;/output&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div dir=&quot;ltr&quot;&gt;
       &lt;div class=&quot;lab-slider&quot;&gt;
-        &lt;input class=&quot;form-range&quot; id=&quot;globe-valve-pressure-presets-signal&quot; type=&quot;range&quot; min=&quot;3&quot; max=&quot;15&quot; step=&quot;0.1&quot; value=&quot;3&quot;&gt;
-        &lt;output for=&quot;globe-valve-pressure-presets-signal&quot; class=&quot;lab-setpoint&quot;&gt;Setpoint &lt;strong data-setpoint&gt;3.0 psi&lt;/strong&gt;&lt;/output&gt;
+        &lt;input class=&quot;form-range&quot; id=&quot;globe-valve-desktop-layout-signal&quot; type=&quot;range&quot; min=&quot;3&quot; max=&quot;15&quot; step=&quot;0.1&quot; value=&quot;3&quot;&gt;
+        &lt;output for=&quot;globe-valve-desktop-layout-signal&quot; class=&quot;lab-setpoint&quot;&gt;Setpoint &lt;strong data-setpoint&gt;3.0 psi&lt;/strong&gt;&lt;/output&gt;
       &lt;/div&gt;
       &lt;div class=&quot;lab-ticks viz-row&quot; role=&quot;group&quot; aria-label=&quot;Pressure presets&quot;&gt;
         &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-preset=&quot;3&quot; aria-pressed=&quot;true&quot;&gt;3 psi&lt;/button&gt;
@@ -2180,89 +2180,105 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;figure class=&quot;lab-figure&quot;&gt;
-    &lt;div class=&quot;lab-scene&quot;&gt;
-      &lt;canvas data-machine width=&quot;940&quot; height=&quot;788&quot; role=&quot;img&quot; aria-label=&quot;Cutaway of the positioner, diaphragm piston, actuator, and globe valve&quot;&gt;&lt;/canvas&gt;
+  &lt;div class=&quot;lab-overview&quot;&gt;
+    &lt;figure class=&quot;lab-figure&quot;&gt;
+      &lt;div class=&quot;lab-scene&quot;&gt;
+        &lt;canvas data-machine width=&quot;940&quot; height=&quot;788&quot; role=&quot;img&quot; aria-label=&quot;Cutaway of the positioner, diaphragm piston, actuator, and globe valve&quot;&gt;&lt;/canvas&gt;
+      &lt;/div&gt;
+    &lt;/figure&gt;
+    &lt;div class=&quot;lab-details&quot;&gt;
+      &lt;div class=&quot;lab-scales&quot;&gt;
+        &lt;section class=&quot;lab-scale&quot; aria-labelledby=&quot;neles-valve-scale-title&quot;&gt;
+          &lt;div class=&quot;lab-scale-head&quot;&gt;
+            &lt;strong id=&quot;neles-valve-scale-title&quot;&gt;Valve Opening&lt;/strong&gt;
+            &lt;output data-travel dir=&quot;ltr&quot;&gt;0%&lt;/output&gt;
+          &lt;/div&gt;
+          &lt;meter class=&quot;valve-scale&quot; data-valve-meter dir=&quot;ltr&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;0&quot; aria-labelledby=&quot;neles-valve-scale-title&quot;&gt;&lt;/meter&gt;
+          &lt;div class=&quot;lab-scale-ticks&quot; dir=&quot;ltr&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;0%&lt;/span&gt;&lt;span&gt;25%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;75%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;
+        &lt;/section&gt;
+        &lt;section class=&quot;lab-scale&quot; aria-labelledby=&quot;neles-instrument-scale-title&quot;&gt;
+          &lt;div class=&quot;lab-scale-head&quot;&gt;
+            &lt;strong id=&quot;neles-instrument-scale-title&quot;&gt;Instrument Signal&lt;/strong&gt;
+            &lt;output data-instrument-percent dir=&quot;ltr&quot;&gt;0%&lt;/output&gt;
+          &lt;/div&gt;
+          &lt;meter data-instrument-meter dir=&quot;ltr&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;0&quot; aria-labelledby=&quot;neles-instrument-scale-title&quot;&gt;&lt;/meter&gt;
+          &lt;div class=&quot;lab-scale-ticks&quot; dir=&quot;ltr&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;0%&lt;/span&gt;&lt;span&gt;25%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;75%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;lab-legend&quot; aria-label=&quot;Legend&quot;&gt;
+        &lt;li&gt;&lt;span class=&quot;legend-supply&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Supply&lt;/li&gt;
+        &lt;li&gt;&lt;span class=&quot;legend-exhaust&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Exhaust EX&lt;/li&gt;
+      &lt;/ul&gt;
     &lt;/div&gt;
-  &lt;/figure&gt;
-  &lt;div class=&quot;lab-scales&quot;&gt;
-    &lt;section class=&quot;lab-scale&quot; aria-labelledby=&quot;neles-valve-scale-title&quot;&gt;
-      &lt;div class=&quot;lab-scale-head&quot;&gt;
-        &lt;strong id=&quot;neles-valve-scale-title&quot;&gt;Valve Opening&lt;/strong&gt;
-        &lt;output data-travel dir=&quot;ltr&quot;&gt;0%&lt;/output&gt;
-      &lt;/div&gt;
-      &lt;meter class=&quot;valve-scale&quot; data-valve-meter dir=&quot;ltr&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;0&quot; aria-labelledby=&quot;neles-valve-scale-title&quot;&gt;&lt;/meter&gt;
-      &lt;div class=&quot;lab-scale-ticks&quot; dir=&quot;ltr&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;0%&lt;/span&gt;&lt;span&gt;25%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;75%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;
-    &lt;/section&gt;
-    &lt;section class=&quot;lab-scale&quot; aria-labelledby=&quot;neles-instrument-scale-title&quot;&gt;
-      &lt;div class=&quot;lab-scale-head&quot;&gt;
-        &lt;strong id=&quot;neles-instrument-scale-title&quot;&gt;Instrument Signal&lt;/strong&gt;
-        &lt;output data-instrument-percent dir=&quot;ltr&quot;&gt;0%&lt;/output&gt;
-      &lt;/div&gt;
-      &lt;meter data-instrument-meter dir=&quot;ltr&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;0&quot; aria-labelledby=&quot;neles-instrument-scale-title&quot;&gt;&lt;/meter&gt;
-      &lt;div class=&quot;lab-scale-ticks&quot; dir=&quot;ltr&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;0%&lt;/span&gt;&lt;span&gt;25%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;75%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;
-    &lt;/section&gt;
   &lt;/div&gt;
-  &lt;ul class=&quot;lab-legend&quot; aria-label=&quot;Legend&quot;&gt;
-    &lt;li&gt;&lt;span class=&quot;legend-supply&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Supply&lt;/li&gt;
-    &lt;li&gt;&lt;span class=&quot;legend-exhaust&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Exhaust EX&lt;/li&gt;
-  &lt;/ul&gt;
   &lt;span class=&quot;sr-only&quot; aria-live=&quot;polite&quot; data-announcement&gt;&lt;/span&gt;
 &lt;/div&gt;
 &lt;style&gt;
-#globe-valve-pressure-presets-lab{--surface:#fbfdff;--ink:#172a38;--quiet:#405868;--edge:#bfced9;color-scheme:light;background:#f2f7fb;padding:12px;border-radius:12px;box-sizing:border-box;font-family:Arial,sans-serif;color:var(--ink);width:100%;margin-inline:auto}
-#globe-valve-pressure-presets-lab *{box-sizing:border-box}
-#globe-valve-pressure-presets-lab .lab-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-#globe-valve-pressure-presets-lab .lab-title strong{font-size:clamp(16px,3vw,23px)}
-#globe-valve-pressure-presets-lab .lab-title bdi{font:600 13px Arial,sans-serif;color:var(--quiet)}
-#globe-valve-pressure-presets-lab .lab-signal{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:10px 15px 8px;margin-bottom:13px}
-#globe-valve-pressure-presets-lab .lab-signal-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#globe-valve-pressure-presets-lab .lab-signal-title label{font-weight:bold;font-size:13px}
-#globe-valve-pressure-presets-lab [data-pressure]{font:bold 23px Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-#globe-valve-pressure-presets-lab [data-pressure] small{font-size:12px;font-weight:600}
-#globe-valve-pressure-presets-lab .lab-ticks{display:flex;justify-content:space-between;margin-block-start:5px}
-#globe-valve-pressure-presets-lab .lab-slider{display:flex;align-items:center;gap:12px;margin-block:4px 0}
-#globe-valve-pressure-presets-lab .lab-slider input{display:block;flex:1;min-width:0;margin:0;touch-action:pan-y}
-#globe-valve-pressure-presets-lab .lab-setpoint{white-space:nowrap;color:var(--quiet);font-size:12px}
-#globe-valve-pressure-presets-lab .lab-setpoint strong{color:var(--ink);font-variant-numeric:tabular-nums}
-#globe-valve-pressure-presets-lab .lab-figure{margin:0 auto;width:min(100%,660px);background:var(--surface);border:1px solid var(--edge);border-radius:13px;overflow:hidden}
-#globe-valve-pressure-presets-lab .lab-scene{position:relative;direction:ltr}
-#globe-valve-pressure-presets-lab canvas{width:100%;height:auto;display:block}
-#globe-valve-pressure-presets-lab .lab-readout{display:flex;align-items:baseline;gap:8px;min-width:0}
-#globe-valve-pressure-presets-lab .lab-action-control{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;font-weight:bold}
-#globe-valve-pressure-presets-lab [data-action]{flex:none}
+#globe-valve-desktop-layout-lab{--surface:#fbfdff;--ink:#172a38;--quiet:#405868;--edge:#bfced9;color-scheme:light;background:#f2f7fb;padding:12px;border-radius:12px;box-sizing:border-box;font-family:Arial,sans-serif;color:var(--ink);width:100%;margin-inline:auto}
+#globe-valve-desktop-layout-lab *{box-sizing:border-box}
+#globe-valve-desktop-layout-lab .lab-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#globe-valve-desktop-layout-lab .lab-title strong{font-size:clamp(16px,3vw,23px)}
+#globe-valve-desktop-layout-lab .lab-title bdi{font:600 13px Arial,sans-serif;color:var(--quiet)}
+#globe-valve-desktop-layout-lab .lab-signal{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:10px 15px 8px;margin-bottom:13px}
+#globe-valve-desktop-layout-lab .lab-signal-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#globe-valve-desktop-layout-lab .lab-signal-title label{font-weight:bold;font-size:13px}
+#globe-valve-desktop-layout-lab [data-pressure]{font:bold 23px Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#globe-valve-desktop-layout-lab [data-pressure] small{font-size:12px;font-weight:600}
+#globe-valve-desktop-layout-lab .lab-ticks{display:flex;justify-content:space-between;margin-block-start:5px}
+#globe-valve-desktop-layout-lab .lab-slider{display:flex;align-items:center;gap:12px;margin-block:4px 0}
+#globe-valve-desktop-layout-lab .lab-slider input{display:block;flex:1;min-width:0;margin:0;touch-action:pan-y}
+#globe-valve-desktop-layout-lab .lab-setpoint{white-space:nowrap;color:var(--quiet);font-size:12px}
+#globe-valve-desktop-layout-lab .lab-setpoint strong{color:var(--ink);font-variant-numeric:tabular-nums}
+#globe-valve-desktop-layout-lab .lab-figure{margin:0 auto;width:min(100%,660px);background:var(--surface);border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+#globe-valve-desktop-layout-lab .lab-scene{position:relative;direction:ltr}
+#globe-valve-desktop-layout-lab canvas{width:100%;height:auto;display:block}
+#globe-valve-desktop-layout-lab .lab-readout{display:flex;align-items:baseline;gap:8px;min-width:0}
+#globe-valve-desktop-layout-lab .lab-action-control{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;font-weight:bold}
+#globe-valve-desktop-layout-lab [data-action]{flex:none}
 @media (max-width:380px){
-  #globe-valve-pressure-presets-lab .lab-signal{padding-inline:8px}
-  #globe-valve-pressure-presets-lab .lab-readout{gap:2px;flex-direction:column;align-items:flex-end;text-align:right}
-  #globe-valve-pressure-presets-lab .lab-readout label{font-size:11px}
-  #globe-valve-pressure-presets-lab [data-pressure]{font-size:16px}
+  #globe-valve-desktop-layout-lab .lab-signal{padding-inline:8px}
+  #globe-valve-desktop-layout-lab .lab-readout{gap:2px;flex-direction:column;align-items:flex-end;text-align:right}
+  #globe-valve-desktop-layout-lab .lab-readout label{font-size:11px}
+  #globe-valve-desktop-layout-lab [data-pressure]{font-size:16px}
 }
-#globe-valve-pressure-presets-lab .lab-scales{width:min(100%,660px);margin:10px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#globe-valve-pressure-presets-lab .lab-scale{border:1px solid var(--edge);background:var(--surface);border-radius:8px;padding:8px 10px}
-#globe-valve-pressure-presets-lab .lab-scale-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:12px}
-#globe-valve-pressure-presets-lab .lab-scale-head output{font:bold 18px Arial,sans-serif;font-variant-numeric:tabular-nums}
-#globe-valve-pressure-presets-lab meter{--meter-fill:#0757a8;display:block;width:100%;height:9px;appearance:none;border:0;border-radius:4px;background:#dce7ee;overflow:hidden}
-#globe-valve-pressure-presets-lab .valve-scale{--meter-fill:#9a5917}
-#globe-valve-pressure-presets-lab meter::-webkit-meter-bar{height:9px;border:0;border-radius:4px;background:#dce7ee}
-#globe-valve-pressure-presets-lab meter::-webkit-meter-optimum-value{background:var(--meter-fill);border-radius:4px}
-#globe-valve-pressure-presets-lab meter::-moz-meter-bar{background:var(--meter-fill);border-radius:4px}
-#globe-valve-pressure-presets-lab .lab-scale-ticks{display:flex;justify-content:space-between;color:var(--quiet);font:10px Arial,sans-serif;margin-top:3px}
-@media(max-width:420px){#globe-valve-pressure-presets-lab .lab-scales{grid-template-columns:1fr}}
-#globe-valve-pressure-presets-lab .lab-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;padding:0;margin:10px 0 0;color:var(--quiet);font-size:12px}
-#globe-valve-pressure-presets-lab .lab-legend li{display:flex;align-items:center;gap:7px;white-space:nowrap}
-#globe-valve-pressure-presets-lab .lab-legend li span{position:relative;width:24px;border-top:2px dashed #536577}
-#globe-valve-pressure-presets-lab .lab-legend .legend-supply{border-color:#0757a8}
-#globe-valve-pressure-presets-lab .lab-legend li span::after{content:&#x27;&#x27;;position:absolute;right:0;top:-4px;border-left:5px solid #536577;border-top:3px solid transparent;border-bottom:3px solid transparent}
-#globe-valve-pressure-presets-lab [data-announcement]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#globe-valve-pressure-presets-lab .lab-legend .legend-supply::after{border-left-color:#0757a8}
+#globe-valve-desktop-layout-lab .lab-scales{width:min(100%,660px);margin:10px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#globe-valve-desktop-layout-lab .lab-scale{border:1px solid var(--edge);background:var(--surface);border-radius:8px;padding:8px 10px}
+#globe-valve-desktop-layout-lab .lab-scale-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:12px}
+#globe-valve-desktop-layout-lab .lab-scale-head output{font:bold 18px Arial,sans-serif;font-variant-numeric:tabular-nums}
+#globe-valve-desktop-layout-lab meter{--meter-fill:#0757a8;display:block;width:100%;height:9px;appearance:none;border:0;border-radius:4px;background:#dce7ee;overflow:hidden}
+#globe-valve-desktop-layout-lab .valve-scale{--meter-fill:#9a5917}
+#globe-valve-desktop-layout-lab meter::-webkit-meter-bar{height:9px;border:0;border-radius:4px;background:#dce7ee}
+#globe-valve-desktop-layout-lab meter::-webkit-meter-optimum-value{background:var(--meter-fill);border-radius:4px}
+#globe-valve-desktop-layout-lab meter::-moz-meter-bar{background:var(--meter-fill);border-radius:4px}
+#globe-valve-desktop-layout-lab .lab-scale-ticks{display:flex;justify-content:space-between;color:var(--quiet);font:10px Arial,sans-serif;margin-top:3px}
+@media(max-width:420px){#globe-valve-desktop-layout-lab .lab-scales{grid-template-columns:1fr}}
+#globe-valve-desktop-layout-lab .lab-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;padding:0;margin:10px 0 0;color:var(--quiet);font-size:12px}
+#globe-valve-desktop-layout-lab .lab-legend li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#globe-valve-desktop-layout-lab .lab-legend li span{position:relative;width:24px;border-top:2px dashed #536577}
+#globe-valve-desktop-layout-lab .lab-legend .legend-supply{border-color:#0757a8}
+#globe-valve-desktop-layout-lab .lab-legend li span::after{content:&#x27;&#x27;;position:absolute;right:0;top:-4px;border-left:5px solid #536577;border-top:3px solid transparent;border-bottom:3px solid transparent}
+#globe-valve-desktop-layout-lab [data-announcement]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#globe-valve-desktop-layout-lab .lab-legend .legend-supply::after{border-left-color:#0757a8}
+@media (min-width: 760px) {
+  #globe-valve-desktop-layout-lab .lab-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 660px) minmax(200px, 260px);
+    align-items: start;
+    justify-content: center;
+    gap: 16px;
+  }
+  #globe-valve-desktop-layout-lab .lab-figure {width: 100%; margin: 0}
+  #globe-valve-desktop-layout-lab .lab-scales {width: 100%; margin: 0; grid-template-columns: 1fr}
+  #globe-valve-desktop-layout-lab .lab-legend {justify-content: flex-start; margin-top: 14px}
+}
 &lt;/style&gt;
 &lt;script&gt;
 (() =&gt; {
-const root = document.getElementById(&#x27;globe-valve-pressure-presets-lab&#x27;);
+const root = document.getElementById(&#x27;globe-valve-desktop-layout-lab&#x27;);
 const find = (name) =&gt; root.querySelector(&#x27;[data-&#x27; + name + &#x27;]&#x27;);
 const machine = find(&#x27;machine&#x27;);
 const action = find(&#x27;action&#x27;);
-const pressure = root.querySelector(&#x27;#globe-valve-pressure-presets-signal&#x27;);
+const pressure = root.querySelector(&#x27;#globe-valve-desktop-layout-signal&#x27;);
 const presets = [...root.querySelectorAll(&#x27;[data-preset]&#x27;)];
 const transitionDuration = 2000;
 const presetRampDuration = 1500;
