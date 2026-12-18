@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "4700 masoneilan positioner"
-description: "4700 masoneilan positioner"
+title: "7400 masoneilan positioner"
+description: "7400 masoneilan positioner"
 categories: [simulation]
 tags: [simulation, instrumentation]
 redirect_from:
