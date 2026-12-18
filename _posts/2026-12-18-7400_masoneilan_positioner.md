@@ -21,7 +21,9 @@ redirect_from:
   loading="lazy"
   title="Direct Pilot Simulator">
 </iframe>
+
 # pilot types
+
 <iframe
   src="/assets/simulations/masoneilan-7400-direct-pilot.html"
   style="width:100%; height:950px; border:0;"
@@ -37,6 +39,7 @@ redirect_from:
 </iframe>
 
 # bypass spool
+
 <iframe
   src="/assets/simulations/masoneilan-7400-bypass-spool.html"
   style="width:100%; height:clamp(310px, calc(54vw + 135px), 560px); border:0;"
