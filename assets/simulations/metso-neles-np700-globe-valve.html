@@ -2150,7 +2150,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   syncTheme();
 })();
 &lt;/script&gt;
-&lt;div id=&quot;globe-valve-mode-buttons-lab&quot; dir=&quot;ltr&quot; lang=&quot;en&quot;&gt;
+&lt;div id=&quot;globe-valve-live-scales-lab&quot; dir=&quot;ltr&quot; lang=&quot;en&quot;&gt;
   &lt;header class=&quot;lab-title&quot;&gt;
     &lt;strong&gt;Positioner and Globe Valve Simulator&lt;/strong&gt;
     &lt;bdi&gt;Metso Neles NP700&lt;/bdi&gt;
@@ -2173,14 +2173,14 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; data-action aria-label=&quot;changeover piece, Direct. Switch to Reverse.&quot;&gt;Direct&lt;/button&gt;
       &lt;/div&gt;
       &lt;div class=&quot;lab-readout&quot;&gt;
-        &lt;label for=&quot;globe-valve-mode-buttons-signal&quot;&gt;Instrument Air Signal&lt;/label&gt;
-        &lt;output for=&quot;globe-valve-mode-buttons-signal&quot; data-pressure dir=&quot;ltr&quot;&gt;3.0 &lt;small&gt;psi&lt;/small&gt;&lt;/output&gt;
+        &lt;label for=&quot;globe-valve-live-scales-signal&quot;&gt;Instrument Air Signal&lt;/label&gt;
+        &lt;output for=&quot;globe-valve-live-scales-signal&quot; data-pressure dir=&quot;ltr&quot;&gt;3.0 &lt;small&gt;psi&lt;/small&gt;&lt;/output&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;div dir=&quot;ltr&quot;&gt;
       &lt;div class=&quot;lab-slider&quot;&gt;
-        &lt;input class=&quot;form-range&quot; id=&quot;globe-valve-mode-buttons-signal&quot; type=&quot;range&quot; min=&quot;3&quot; max=&quot;15&quot; step=&quot;0.1&quot; value=&quot;3&quot;&gt;
-        &lt;output for=&quot;globe-valve-mode-buttons-signal&quot; class=&quot;lab-setpoint&quot;&gt;Setpoint &lt;strong data-setpoint&gt;3.0 psi&lt;/strong&gt;&lt;/output&gt;
+        &lt;input class=&quot;form-range&quot; id=&quot;globe-valve-live-scales-signal&quot; type=&quot;range&quot; min=&quot;3&quot; max=&quot;15&quot; step=&quot;0.1&quot; value=&quot;3&quot;&gt;
+        &lt;output for=&quot;globe-valve-live-scales-signal&quot; class=&quot;lab-setpoint&quot;&gt;Setpoint &lt;strong data-setpoint&gt;3.0 psi&lt;/strong&gt;&lt;/output&gt;
       &lt;/div&gt;
       &lt;div class=&quot;lab-ticks viz-row&quot; role=&quot;group&quot; aria-label=&quot;Pressure presets&quot;&gt;
         &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-preset=&quot;3&quot; aria-pressed=&quot;true&quot;&gt;3 psi&lt;/button&gt;
@@ -2204,7 +2204,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;strong id=&quot;neles-valve-scale-title&quot;&gt;Valve Opening&lt;/strong&gt;
             &lt;output data-travel dir=&quot;ltr&quot;&gt;0%&lt;/output&gt;
           &lt;/div&gt;
-          &lt;meter class=&quot;valve-scale&quot; data-valve-meter dir=&quot;ltr&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;0&quot; aria-labelledby=&quot;neles-valve-scale-title&quot;&gt;&lt;/meter&gt;
+          &lt;div class=&quot;lab-meter&quot; data-valve-meter role=&quot;meter&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot; aria-labelledby=&quot;neles-valve-scale-title&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;lab-scale-ticks&quot; dir=&quot;ltr&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;0%&lt;/span&gt;&lt;span&gt;25%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;75%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;
         &lt;/section&gt;
         &lt;section class=&quot;lab-scale&quot; aria-labelledby=&quot;neles-instrument-scale-title&quot;&gt;
@@ -2212,7 +2212,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;strong id=&quot;neles-instrument-scale-title&quot;&gt;Instrument Signal&lt;/strong&gt;
             &lt;output data-instrument-percent dir=&quot;ltr&quot;&gt;0%&lt;/output&gt;
           &lt;/div&gt;
-          &lt;meter data-instrument-meter dir=&quot;ltr&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;0&quot; aria-labelledby=&quot;neles-instrument-scale-title&quot;&gt;&lt;/meter&gt;
+          &lt;div class=&quot;lab-meter&quot; data-instrument-meter role=&quot;meter&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot; aria-labelledby=&quot;neles-instrument-scale-title&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;lab-scale-ticks&quot; dir=&quot;ltr&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;0%&lt;/span&gt;&lt;span&gt;25%&lt;/span&gt;&lt;span&gt;50%&lt;/span&gt;&lt;span&gt;75%&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;
         &lt;/section&gt;
       &lt;/div&gt;
@@ -2225,78 +2225,88 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;span class=&quot;sr-only&quot; aria-live=&quot;polite&quot; data-announcement&gt;&lt;/span&gt;
 &lt;/div&gt;
 &lt;style&gt;
-#globe-valve-mode-buttons-lab .lab-configuration{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}
-#globe-valve-mode-buttons-lab .lab-configuration [role=&quot;group&quot;]{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-#globe-valve-mode-buttons-lab .lab-configuration [hidden]{display:none}
-#globe-valve-mode-buttons-lab [data-spring-control] span{font-size:13px;font-weight:bold}
-#globe-valve-mode-buttons-lab{--surface:#fbfdff;--ink:#172a38;--quiet:#405868;--edge:#bfced9;color-scheme:light;background:#f2f7fb;padding:12px;border-radius:12px;box-sizing:border-box;font-family:Arial,sans-serif;color:var(--ink);width:100%;margin-inline:auto}
-#globe-valve-mode-buttons-lab *{box-sizing:border-box}
-#globe-valve-mode-buttons-lab .lab-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-#globe-valve-mode-buttons-lab .lab-title strong{font-size:clamp(16px,3vw,23px)}
-#globe-valve-mode-buttons-lab .lab-title bdi{font:600 13px Arial,sans-serif;color:var(--quiet)}
-#globe-valve-mode-buttons-lab .lab-signal{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:10px 15px 8px;margin-bottom:13px}
-#globe-valve-mode-buttons-lab .lab-signal-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#globe-valve-mode-buttons-lab .lab-signal-title label{font-weight:bold;font-size:13px}
-#globe-valve-mode-buttons-lab [data-pressure]{font:bold 23px Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-#globe-valve-mode-buttons-lab [data-pressure] small{font-size:12px;font-weight:600}
-#globe-valve-mode-buttons-lab .lab-ticks{display:flex;justify-content:space-between;margin-block-start:5px}
-#globe-valve-mode-buttons-lab .lab-slider{display:flex;align-items:center;gap:12px;margin-block:4px 0}
-#globe-valve-mode-buttons-lab .lab-slider input{display:block;flex:1;min-width:0;margin:0;touch-action:pan-y}
-#globe-valve-mode-buttons-lab .lab-setpoint{white-space:nowrap;color:var(--quiet);font-size:12px}
-#globe-valve-mode-buttons-lab .lab-setpoint strong{color:var(--ink);font-variant-numeric:tabular-nums}
-#globe-valve-mode-buttons-lab .lab-figure{margin:0 auto;width:min(100%,660px);background:var(--surface);border:1px solid var(--edge);border-radius:13px;overflow:hidden}
-#globe-valve-mode-buttons-lab .lab-scene{position:relative;direction:ltr}
-#globe-valve-mode-buttons-lab canvas{width:100%;height:auto;display:block}
-#globe-valve-mode-buttons-lab .lab-readout{display:flex;align-items:baseline;gap:8px;min-width:0}
-#globe-valve-mode-buttons-lab .lab-action-control{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;font-weight:bold}
-#globe-valve-mode-buttons-lab [data-action]{flex:none}
-@media (max-width:380px){
-  #globe-valve-mode-buttons-lab .lab-signal{padding-inline:8px}
-  #globe-valve-mode-buttons-lab .lab-readout{gap:2px;flex-direction:column;align-items:flex-end;text-align:right}
-  #globe-valve-mode-buttons-lab .lab-readout label{font-size:11px}
-  #globe-valve-mode-buttons-lab [data-pressure]{font-size:16px}
+#globe-valve-live-scales-lab .lab-configuration{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}
+#globe-valve-live-scales-lab .lab-configuration [role=&quot;group&quot;]{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#globe-valve-live-scales-lab .lab-configuration [hidden]{display:none}
+#globe-valve-live-scales-lab [data-spring-control] span{font-size:13px;font-weight:bold}
+#globe-valve-live-scales-lab{--surface:#fbfdff;--ink:#172a38;--quiet:#405868;--edge:#bfced9;color-scheme:light;background:#f2f7fb;padding:12px;border-radius:12px;box-sizing:border-box;font-family:Arial,sans-serif;color:var(--ink);width:100%;margin-inline:auto}
+#globe-valve-live-scales-lab *{box-sizing:border-box}
+#globe-valve-live-scales-lab .lab-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#globe-valve-live-scales-lab .lab-title strong{font-size:clamp(16px,3vw,23px)}
+#globe-valve-live-scales-lab .lab-title bdi{font:600 13px Arial,sans-serif;color:var(--quiet)}
+#globe-valve-live-scales-lab .lab-signal{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:10px 15px 8px;margin-bottom:13px}
+#globe-valve-live-scales-lab .lab-signal-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#globe-valve-live-scales-lab .lab-signal-title label{font-weight:bold;font-size:13px}
+#globe-valve-live-scales-lab [data-pressure]{font:bold 23px Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#globe-valve-live-scales-lab [data-pressure] small{font-size:12px;font-weight:600}
+#globe-valve-live-scales-lab .lab-ticks{display:flex;justify-content:space-between;margin-block-start:5px}
+#globe-valve-live-scales-lab .lab-slider{display:flex;align-items:center;gap:12px;margin-block:4px 0}
+#globe-valve-live-scales-lab .lab-slider input{display:block;flex:1;min-width:0;margin:0;touch-action:pan-y}
+#globe-valve-live-scales-lab .lab-slider .form-range {
+  color: #000;
+  --form-range-track: linear-gradient(to right,
+    var(--viz-series-1, #0757a8) 0% var(--setpoint-fill, 0%),
+    var(--edge) var(--setpoint-fill, 0%) 100%);
 }
-#globe-valve-mode-buttons-lab .lab-scales{width:min(100%,660px);margin:10px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#globe-valve-mode-buttons-lab .lab-scale{border:1px solid var(--edge);background:var(--surface);border-radius:8px;padding:8px 10px}
-#globe-valve-mode-buttons-lab .lab-scale-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:12px}
-#globe-valve-mode-buttons-lab .lab-scale-head output{font:bold 18px Arial,sans-serif;font-variant-numeric:tabular-nums}
-#globe-valve-mode-buttons-lab meter{--meter-fill:#0757a8;display:block;width:100%;height:9px;appearance:none;border:0;border-radius:4px;background:#dce7ee;overflow:hidden}
-#globe-valve-mode-buttons-lab .valve-scale{--meter-fill:#9a5917}
-#globe-valve-mode-buttons-lab meter::-webkit-meter-bar{height:9px;border:0;border-radius:4px;background:#dce7ee}
-#globe-valve-mode-buttons-lab meter::-webkit-meter-optimum-value{background:var(--meter-fill);border-radius:4px}
-#globe-valve-mode-buttons-lab meter::-moz-meter-bar{background:var(--meter-fill);border-radius:4px}
-#globe-valve-mode-buttons-lab .lab-scale-ticks{display:flex;justify-content:space-between;color:var(--quiet);font:10px Arial,sans-serif;margin-top:3px}
-@media(max-width:420px){#globe-valve-mode-buttons-lab .lab-scales{grid-template-columns:1fr}}
-#globe-valve-mode-buttons-lab .lab-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;padding:0;margin:10px 0 0;color:var(--quiet);font-size:12px}
-#globe-valve-mode-buttons-lab .lab-legend li{display:flex;align-items:center;gap:7px;white-space:nowrap}
-#globe-valve-mode-buttons-lab .lab-legend li span{position:relative;width:24px;border-top:2px dashed #536577}
-#globe-valve-mode-buttons-lab .lab-legend .legend-supply{border-color:#0757a8}
-#globe-valve-mode-buttons-lab .lab-legend li span::after{content:&#x27;&#x27;;position:absolute;right:0;top:-4px;border-left:5px solid #536577;border-top:3px solid transparent;border-bottom:3px solid transparent}
-#globe-valve-mode-buttons-lab [data-announcement]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#globe-valve-mode-buttons-lab .lab-legend .legend-supply::after{border-left-color:#0757a8}
+#globe-valve-live-scales-lab .lab-setpoint{white-space:nowrap;color:var(--quiet);font-size:12px}
+#globe-valve-live-scales-lab .lab-setpoint strong{color:var(--ink);font-variant-numeric:tabular-nums}
+#globe-valve-live-scales-lab .lab-figure{margin:0 auto;width:min(100%,660px);background:var(--surface);border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+#globe-valve-live-scales-lab .lab-scene{position:relative;direction:ltr}
+#globe-valve-live-scales-lab canvas{width:100%;height:auto;display:block}
+#globe-valve-live-scales-lab .lab-readout{display:flex;align-items:baseline;gap:8px;min-width:0}
+#globe-valve-live-scales-lab .lab-action-control{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;font-weight:bold}
+#globe-valve-live-scales-lab [data-action]{flex:none}
+@media (max-width:380px){
+  #globe-valve-live-scales-lab .lab-signal{padding-inline:8px}
+  #globe-valve-live-scales-lab .lab-readout{gap:2px;flex-direction:column;align-items:flex-end;text-align:right}
+  #globe-valve-live-scales-lab .lab-readout label{font-size:11px}
+  #globe-valve-live-scales-lab [data-pressure]{font-size:16px}
+}
+#globe-valve-live-scales-lab .lab-scales{width:min(100%,660px);margin:10px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#globe-valve-live-scales-lab .lab-scale{border:1px solid var(--edge);background:var(--surface);border-radius:8px;padding:8px 10px}
+#globe-valve-live-scales-lab .lab-scale-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:12px}
+#globe-valve-live-scales-lab .lab-scale-head output{font:bold 18px Arial,sans-serif;font-variant-numeric:tabular-nums}
+#globe-valve-live-scales-lab .lab-meter {
+  --meter-fill: var(--viz-series-1, #0757a8);
+  height: 9px;
+  border-radius: 4px;
+  background: linear-gradient(to right,
+    var(--meter-fill) 0% var(--meter-level, 0%),
+    var(--edge) var(--meter-level, 0%) 100%);
+}
+#globe-valve-live-scales-lab [data-valve-meter]{--meter-fill:#9a5917}
+#globe-valve-live-scales-lab .lab-scale-ticks{display:flex;justify-content:space-between;color:var(--quiet);font:10px Arial,sans-serif;margin-top:3px}
+@media(max-width:420px){#globe-valve-live-scales-lab .lab-scales{grid-template-columns:1fr}}
+#globe-valve-live-scales-lab .lab-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;padding:0;margin:10px 0 0;color:var(--quiet);font-size:12px}
+#globe-valve-live-scales-lab .lab-legend li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#globe-valve-live-scales-lab .lab-legend li span{position:relative;width:24px;border-top:2px dashed #536577}
+#globe-valve-live-scales-lab .lab-legend .legend-supply{border-color:#0757a8}
+#globe-valve-live-scales-lab .lab-legend li span::after{content:&#x27;&#x27;;position:absolute;right:0;top:-4px;border-left:5px solid #536577;border-top:3px solid transparent;border-bottom:3px solid transparent}
+#globe-valve-live-scales-lab [data-announcement]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#globe-valve-live-scales-lab .lab-legend .legend-supply::after{border-left-color:#0757a8}
 @media (min-width: 760px) {
-  #globe-valve-mode-buttons-lab .lab-overview {
+  #globe-valve-live-scales-lab .lab-overview {
     display: grid;
     grid-template-columns: minmax(0, 660px) minmax(200px, 260px);
     align-items: start;
     justify-content: center;
     gap: 16px;
   }
-  #globe-valve-mode-buttons-lab .lab-figure {width: 100%; margin: 0}
-  #globe-valve-mode-buttons-lab .lab-scales {width: 100%; margin: 0; grid-template-columns: 1fr}
-  #globe-valve-mode-buttons-lab .lab-legend {justify-content: flex-start; margin-top: 14px}
+  #globe-valve-live-scales-lab .lab-figure {width: 100%; margin: 0}
+  #globe-valve-live-scales-lab .lab-scales {width: 100%; margin: 0; grid-template-columns: 1fr}
+  #globe-valve-live-scales-lab .lab-legend {justify-content: flex-start; margin-top: 14px}
 }
 &lt;/style&gt;
 &lt;script&gt;
 (() =&gt; {
-const root = document.getElementById(&#x27;globe-valve-mode-buttons-lab&#x27;);
+const root = document.getElementById(&#x27;globe-valve-live-scales-lab&#x27;);
 const find = (name) =&gt; root.querySelector(&#x27;[data-&#x27; + name + &#x27;]&#x27;);
 const machine = find(&#x27;machine&#x27;);
 const action = find(&#x27;action&#x27;);
 const actuatorButtons = [...root.querySelectorAll(&#x27;[data-actuator]&#x27;)];
 const springControl = find(&#x27;spring-control&#x27;);
 const springButtons = [...springControl.querySelectorAll(&#x27;[data-spring-position]&#x27;)];
-const pressure = root.querySelector(&#x27;#globe-valve-mode-buttons-signal&#x27;);
+const pressure = root.querySelector(&#x27;#globe-valve-live-scales-signal&#x27;);
 const presets = [...root.querySelectorAll(&#x27;[data-preset]&#x27;)];
 const transitionDuration = 2000;
 const presetRampDuration = 1500;
@@ -2640,16 +2650,21 @@ function drawScene() {
   drawProcessValve(ctx,lift);
 }
 
+function renderMeter(meter, percent) {
+  meter.style.setProperty(&#x27;--meter-level&#x27;, percent + &#x27;%&#x27;);
+  meter.setAttribute(&#x27;aria-valuenow&#x27;, String(percent));
+}
+
 function renderTravel() {
   const reading = appliedPressure.toFixed(1) + &#x27; &#x27;;
   const numberNode = find(&#x27;pressure&#x27;).firstChild;
   if (numberNode.nodeValue !== reading) numberNode.nodeValue = reading;
   const instrumentPercent = (appliedPressure - 3) / 12 * 100;
   find(&#x27;instrument-percent&#x27;).textContent = Math.round(instrumentPercent) + &#x27;%&#x27;;
-  find(&#x27;instrument-meter&#x27;).value = instrumentPercent;
+  renderMeter(find(&#x27;instrument-meter&#x27;), instrumentPercent);
   const percent = Math.max(travel &gt; 0 ? 1 : 0, Math.min(travel &lt; 1 ? 99 : 100, Math.round(travel*100)));
   find(&#x27;travel&#x27;).textContent = percent + &#x27;%&#x27;;
-  find(&#x27;valve-meter&#x27;).value = travel * 100;
+  renderMeter(find(&#x27;valve-meter&#x27;), travel * 100);
   const spring = travel === 0 ? &#x27;compressed&#x27; : travel === 1 ? &#x27;extended&#x27; : &#x27;partially extended&#x27;;
   const actuatorDescription = singleActing()
     ? &#x27;single-acting actuator with &#x27; + springPosition + &#x27; spring and &#x27; + connectedOutlet() + &#x27; connected&#x27;
@@ -2681,6 +2696,8 @@ function updatePressureSelection() {
   const value = signal.toFixed(1) + &#x27; psi&#x27;;
   find(&#x27;setpoint&#x27;).textContent = value;
   pressure.setAttribute(&#x27;aria-valuetext&#x27;, value + &#x27; setpoint&#x27;);
+  const fill = (signal - Number(pressure.min)) / (Number(pressure.max) - Number(pressure.min));
+  pressure.style.setProperty(&#x27;--setpoint-fill&#x27;, (fill * 100) + &#x27;%&#x27;);
   presets.forEach(button =&gt; button.setAttribute(&#x27;aria-pressed&#x27;, String(Number(button.dataset.preset) === signal)));
 }
 
