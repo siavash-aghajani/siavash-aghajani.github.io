@@ -17,9 +17,12 @@ redirect_from:
 
 <iframe
   src="/assets/simulations/metso-neles-np700-globe-valve.html"
-  style="width:100%; height:100%; border:0;"
+  title="Metso Neles NP700 Globe Valve Simulator"
+  width="100%"
+  height="900"
   loading="lazy"
-  title="Direct Pilot Simulator">
+  style="display: block; border: 0;">
+
 </iframe>
 
 
