@@ -1,0 +1,25 @@
+---
+layout: post
+title: "4700 masoneilan positioner"
+description: "4700 masoneilan positioner"
+categories: [simulation]
+tags: [simulation, instrumentation]
+redirect_from:
+  - /2026/12/18/
+---
+* Kramdown table of contents
+{:toc .toc}
+
+# what is it?
+
+
+<iframe
+  src="/assets/simulators/masoneilan-7400-direct-pilot.html"
+  style="width:100%; height:950px; border:0;"
+  loading="lazy"
+  title="Direct Pilot Simulator">
+</iframe>
+
+[Direct Pilot Simulator](/simulators/masoneilan-7400-direct-pilot.html)
+
+[Reverse Pilot Simulator](/simulators/masoneilan-7400-reverse-pilot.html)
