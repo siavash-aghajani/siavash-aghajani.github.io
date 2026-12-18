@@ -50,9 +50,10 @@ button{border:1px solid #cbd9df;border-radius:7px;background:white;color:#233c4b
 </div>
 </main>
 <script>
-'use strict';
+(()=>{'use strict';
 const DIRECT=true;
-const $=id=>document.getElementById(id);
+const root=document;
+const $=id=>root.querySelector('#'+id);
 const clamp=v=>Math.max(0,Math.min(1,v));
 const num=v=>Number(v.toFixed(3));
 const rect=(x,y,w,h,fill,extra='')=>`<rect x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" fill="${fill}" ${extra}/>`;
@@ -61,17 +62,22 @@ function flow(d,color,v=1){return v>0?path(d,`class="flow" stroke="${color}" str
 function spring(end){return path('M41 150 '+Array.from({length:14},(_,i)=>'L'+num(41+(end-41)*(i+1)/14)+' '+(i%2===0?194:149)).join(' '),'stroke="#b8c2cb" stroke-width="2.6" fill="none" stroke-linejoin="round"')}
 function render(p){
  const t=(p-3)/12,d=(DIRECT?30:19)*t,x=117+d;
+ // Rigid link rotates about the fixed pivot (207,12).
+ // Its contact face x=270 follows the moving needle at y=167.
+ const contactX=63+d,contactY=155;
+ const angle=Math.atan2(contactY,contactX)-Math.acos(63/Math.hypot(contactX,contactY));
+ const bellowsTravel=-45*Math.tan(angle);
  const o=DIRECT?clamp((x-122)/25):1-t;
  const e=DIRECT?clamp((158-x-16)/25):t;
  let s=`<defs>
  <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edd5a1"/><stop offset=".5" stop-color="#bf9553"/><stop offset="1" stop-color="#876030"/></linearGradient>
  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset=".5" stop-color="#b5bdc6"/><stop offset="1" stop-color="#65717e"/></linearGradient>
  </defs><g transform="translate(0 26)">`;
- s+=flow('M17 12V57H45','#0284c7')+rect(45,35,18,44,'url(#steel)','rx="3"')+rect(61,40,142+16*t,34,'#59646d');
- for(let i=0;i<10;i++)s+=rect(64+i*(14+1.6*t),35,9,44,'#303941','rx="3" stroke="#687681"');
- s+=rect(201+16*t,35,8,44,'url(#steel)','rx="2"');
+ s+=flow('M17 12V57H45','#0284c7')+rect(45,35,18,44,'url(#steel)','rx="3"')+rect(61,40,142+bellowsTravel,34,'#59646d');
+ for(let i=0;i<10;i++)s+=rect(64+i*(14+bellowsTravel/10),35,9,44,'#303941','rx="3" stroke="#687681"');
+ s+=rect(201+bellowsTravel,35,8,44,'url(#steel)','rx="2"');
  s+='<path d="M32 57H43" stroke="#0284c7" stroke-width="2.5" fill="none"/><path d="M48 57L39 52V62Z" fill="#0284c7"/>';
- s+=path(`M207 12 L309 10 L${285+d} 101 L${280+d} 180 L${270+d} 180 L${270+d} 164 L${207+16*t} 60 Z`,'fill="url(#steel)" stroke="#74818b" stroke-width="2"');
+ s+=`<g transform="rotate(${num(angle*180/Math.PI)} 207 12)">`+path('M207 12 L309 10 L285 101 L280 193 L270 193 L270 164 L207 60 Z','fill="url(#steel)" stroke="#74818b" stroke-width="2"')+'</g>';
  s+='<circle cx="207" cy="12" r="6" fill="#64748b" stroke="#c4cbd0"/>';
  s+=rect(23,119,237,105,'url(#brass)','rx="6" stroke="#866337"')+rect(40,133,200,77,'#35414b','rx="2"')+rect(240,126,20,91,'url(#brass)','rx="3" stroke="#96733e"')+rect(239,160,22,24,'#35414b');
  s+=path('M40 172 H17 V244','stroke="#35414b" stroke-width="16" stroke-linejoin="round" fill="none"');
@@ -96,10 +102,10 @@ function render(p){
  $('outval').textContent=Math.round(o*100)+'%'; $('exhval').textContent=Math.round(e*100)+'%';
  $('outbar').style.width=(o*100)+'%';$('exhbar').style.width=(e*100)+'%';
 
- for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',String(Number(b.dataset.p)===p));
+ for(const b of root.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',String(Number(b.dataset.p)===p));
 }
 $('pressure').addEventListener('input',e=>render(Number(e.target.value)));
-for(const b of document.querySelectorAll('[data-p]'))b.addEventListener('click',()=>{$('pressure').value=b.dataset.p;render(Number(b.dataset.p));});
+for(const b of root.querySelectorAll('[data-p]'))b.addEventListener('click',()=>{$('pressure').value=b.dataset.p;render(Number(b.dataset.p));});
 // Animate SVG attributes directly, independently of CSS animation preferences.
 let flowPaths=[], phase=0, previousTime=null;
 function updateFlowPaths(){
@@ -117,4 +123,5 @@ function animateFlow(now){
 $('motion').addEventListener('change',()=>{previousTime=null;});
 render(Number($('pressure').value));
 requestAnimationFrame(animateFlow);
+})();
 </script></body></html>
