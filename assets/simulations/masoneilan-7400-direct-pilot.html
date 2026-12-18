@@ -35,7 +35,7 @@ button{border:1px solid #cbd9df;border-radius:7px;background:white;color:#233c4b
 <div class="layout">
 <section class="panel figure" aria-label="نمای شماتیک پایلوت">
 <svg id="diagram" viewBox="0 0 360 310" role="img" aria-label="Bellows, Bell Crank and Direct pilot cross-section"></svg>
-<div class="legend"><span class="key"><i style="--color:#38bdf8"></i>SUPPLY</span><span class="key"><i style="--color:#2563eb"></i>OUT</span><span class="key"><i style="--color:#ea580c"></i>EXH</span></div>
+<div class="legend"><span class="key"><i style="--color:#0284c7"></i>INSTRUMENT AIR</span><span class="key"><i style="--color:#38bdf8"></i>SUPPLY</span><span class="key"><i style="--color:#2563eb"></i>OUT</span><span class="key"><i style="--color:#ea580c"></i>EXH</span></div>
 </section>
 <section class="panel controls">
 <div class="controlhead"><label for="pressure">سیگنال ورودی</label><output id="reading" for="pressure">15 PSI</output></div>
@@ -68,9 +68,10 @@ function render(p){
  <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edd5a1"/><stop offset=".5" stop-color="#bf9553"/><stop offset="1" stop-color="#876030"/></linearGradient>
  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset=".5" stop-color="#b5bdc6"/><stop offset="1" stop-color="#65717e"/></linearGradient>
  </defs><g transform="translate(0 26)">`;
- s+=flow('M17 35V57H45','#38bdf8')+rect(45,35,18,44,'url(#steel)','rx="3"')+rect(61,40,142+16*t,34,'#59646d');
+ s+=flow('M17 12V57H45','#0284c7')+rect(45,35,18,44,'url(#steel)','rx="3"')+rect(61,40,142+16*t,34,'#59646d');
  for(let i=0;i<10;i++)s+=rect(64+i*(14+1.6*t),35,9,44,'#303941','rx="3" stroke="#687681"');
  s+=rect(201+16*t,35,8,44,'url(#steel)','rx="2"');
+ s+='<path d="M32 57H43" stroke="#0284c7" stroke-width="2.5" fill="none"/><path d="M48 57L39 52V62Z" fill="#0284c7"/>';
  s+=path(`M207 12 L309 10 L${285+d} 101 L${280+d} 180 L${270+d} 180 L${270+d} 164 L${207+16*t} 60 Z`,'fill="url(#steel)" stroke="#74818b" stroke-width="2"');
  s+='<circle cx="207" cy="12" r="6" fill="#64748b" stroke="#c4cbd0"/>';
  s+=rect(23,119,237,105,'url(#brass)','rx="6" stroke="#866337"')+rect(40,133,200,77,'#35414b','rx="2"')+rect(240,126,20,91,'url(#brass)','rx="3" stroke="#96733e"')+rect(239,160,22,24,'#35414b');
@@ -89,7 +90,7 @@ function render(p){
   // Exterior exhaust indication only: exact internal reverse drilling has not been verified.
   if(e>0)s+=flow('M262 181L269 190L282 214','#f97316',e);
  }
- s+=`<g font-family="Arial,sans-serif" font-size="12" font-weight="bold"><text x="${DIRECT?140:164}" y="265" text-anchor="middle" fill="#0284c7">SUPPLY</text><text x="17" y="265" fill="#2563eb">OUT</text><text x="280" y="232" fill="#c2410c">EXH</text><text x="140" y="108" text-anchor="middle" fill="#334155">${DIRECT?'Direct Pilot':'Reverse Pilot'}</text></g></g><path d="M115 23V56 M280 23V36" stroke="#94a3b8" stroke-width="1.2" fill="none"/><g fill="#273944" font-family="Arial,sans-serif" font-size="13" font-weight="bold"><text x="115" y="17" text-anchor="middle">Bellows</text><text x="280" y="17" text-anchor="middle">Bell Crank</text></g>`;
+ s+=`<g font-family="Arial,sans-serif" font-size="12" font-weight="bold"><text x="${DIRECT?140:164}" y="265" text-anchor="middle" fill="#0284c7">SUPPLY</text><text x="17" y="265" fill="#2563eb">OUT</text><text x="280" y="232" fill="#c2410c">EXH</text><text x="140" y="108" text-anchor="middle" fill="#334155">${DIRECT?'Direct Pilot':'Reverse Pilot'}</text></g></g><path d="M140 23V56 M280 23V36" stroke="#94a3b8" stroke-width="1.2" fill="none"/><g fill="#273944" font-family="Arial,sans-serif" font-size="13" font-weight="bold"><text x="140" y="17" text-anchor="middle">Bellows</text><text x="280" y="17" text-anchor="middle">Bell Crank</text></g><g fill="#0369a1" font-family="Arial,sans-serif" text-anchor="middle"><text x="43" y="13" font-size="11.5" font-weight="bold">Instrument Air</text><text x="43" y="26" font-size="10.5">${p.toFixed(1)} PSI</text></g>`;
  $('diagram').innerHTML=s;
  $('reading').textContent=p.toFixed(1)+' PSI';
  $('outval').textContent=Math.round(o*100)+'%'; $('exhval').textContent=Math.round(e*100)+'%';
