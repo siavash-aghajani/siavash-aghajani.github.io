@@ -82,12 +82,12 @@ function render(p){
   if(o>0)s+=flow(`M140 225 H${num(122+12.5*o)} V199 H46 L40 172 H17 V245`,'#60a5fa',o);
   if(e>0)s+=flow(`M140 225 H${num(158-12.5*e)} V199 H231 V181 H260 L278 208`,'#f97316',e);
  }else{
-  s+=rect(155,207,19,39,'#35414b')+rect(125,133,15,77,'url(#brass)','stroke="#9e7034"')+rect(185,133,15,77,'url(#brass)','stroke="#9e7034"')+rect(140,143,45,57,'url(#brass)','stroke="#9e7034"')+rect(125,159,75,26,'#35414b')+rect(155,184,19,26,'#35414b')+spring(80+d);
+  s+=rect(155,207,19,39,'#35414b')+rect(125,133,15,77,'url(#brass)')+rect(185,133,15,77,'url(#brass)')+rect(140,143,45,57,'url(#brass)')+rect(125,159,75,26,'#35414b')+rect(155,184,19,26,'#35414b')+spring(80+d);
   s+=`<g transform="translate(${num(d)} 0)">`+path('M81 172 L94 153 H106 V166 H200 V154 H210 V166 H270 V177 H210 V190 H200 V177 H106 V191 H94Z','fill="url(#steel)" stroke="#55616d" stroke-width="1.2"')+'</g>';
   s+=flow('M164 245V181','#38bdf8');
   if(o>0){s+=flow(`M164 181 H${num(115.5+d/2)} V202 H45`,'#60a5fa',o)+flow('M45 202L40 172H17V245','#60a5fa',o);}
-  // Exterior exhaust indication only: exact internal reverse drilling has not been verified.
-  if(e>0)s+=flow('M262 181L269 190L282 214','#f97316',e);
+  // Schematic internal exhaust path, continuous with the existing exterior exhaust.
+  if(e>0)s+=flow(`M164 181 H${num(200+d/2)} V202 H231 L239 181 H262 L269 190 L282 214`,'#f97316',e);
  }
  s+=`<g font-family="Arial,sans-serif" font-size="12" font-weight="bold"><text x="${DIRECT?140:164}" y="265" text-anchor="middle" fill="#0284c7">SUPPLY</text><text x="17" y="265" fill="#2563eb">OUT</text><text x="280" y="232" fill="#c2410c">EXH</text><text x="140" y="108" text-anchor="middle" fill="#334155">${DIRECT?'Direct Pilot':'Reverse Pilot'}</text></g></g><path d="M140 23V56 M280 23V36" stroke="#94a3b8" stroke-width="1.2" fill="none"/><g fill="#273944" font-family="Arial,sans-serif" font-size="13" font-weight="bold"><text x="140" y="17" text-anchor="middle">Bellows</text><text x="280" y="17" text-anchor="middle">Bell Crank</text></g><g fill="#0369a1" font-family="Arial,sans-serif" text-anchor="middle"><text x="43" y="13" font-size="11.5" font-weight="bold">Instrument Air</text><text x="43" y="26" font-size="10.5">${p.toFixed(1)} PSI</text></g>`;
  $('diagram').innerHTML=s;
