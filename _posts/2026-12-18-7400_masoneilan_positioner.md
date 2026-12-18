@@ -11,7 +11,9 @@ redirect_from:
 {:toc .toc}
 
 # masoneilan 7400 positioner
-
+</div>
+شبیه ساز پوزیشنر پنوماتیکی ماسونلاین 7400، بررسی پایلوت دایرکت و ریورس و اسپول بای‌پس،
+<div dir="rtl"> 
 
 <iframe
   src="/assets/simulations/masoneilan-7400-control-valve.html"
@@ -41,3 +43,15 @@ redirect_from:
   loading="lazy"
   title="Direct Pilot Simulator">
 </iframe>
+
+### کلمات کلیدی مرتبط
+
+- پوزیشنر ماسونلاین 7400
+- آموزش ابزار دقیق
+- تعمیرات پوزیشنر پنوماتیکی
+- Masoneilan 7400 Positioner
+- Direct and Reverse Action
+- Pilot Valve
+- Bypass Spool
+- Pneumatic Valve Positioner
+- Control Valve Simulator
