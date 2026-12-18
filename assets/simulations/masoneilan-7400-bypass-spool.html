@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masoneilan 7400 — Bypass Spool</title>
+<style>
+:root{color-scheme:light dark;--background:#fff;--foreground:#262626;--muted-foreground:#687078;--yellow:#d7ad53;--blue:#0788cf;--orange:#e87927;--purple:#8555c5;--border:#d4d8dc;--primary:#25282a;--primary-foreground:#fff}
+@media(prefers-color-scheme:dark){:root{--background:#171717;--foreground:#f2f2f2;--muted-foreground:#9ea5ab;--yellow:#d8b260;--blue:#46aaf1;--orange:#f6a05a;--purple:#b99af5;--border:#505050;--primary:#eee;--primary-foreground:#222}}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--background);color:var(--foreground);font:15px Arial,Tahoma,sans-serif}
+main{width:100%;max-width:760px;margin:0 auto}
+.viz-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;padding:9px 16px;min-height:44px;background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+</style>
+</head>
+<body><main>
+<div id="spool7400-routes" style="display:grid;gap:12px">
+  <style>
+    #spool7400-routes .housing{fill:color-mix(in srgb,var(--foreground) 15%,var(--background));stroke:var(--muted-foreground);stroke-width:1}
+    #spool7400-routes .bore{fill:var(--background);stroke:var(--muted-foreground);stroke-width:1}
+    #spool7400-routes .move{transition:transform .32s ease}
+    #spool7400-routes .flow{fill:none;stroke-width:3;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:6 4}
+    #spool7400-routes .signal{stroke:var(--blue)}
+    #spool7400-routes .output{stroke:var(--orange)}
+    #spool7400-routes .supply{stroke:var(--purple)}
+    #spool7400-routes svg text{fill:var(--foreground);font-family:Arial,sans-serif;font-size:15px}
+    #spool7400-routes .label-line{stroke:var(--muted-foreground);stroke-width:1;fill:none}
+    @media(prefers-reduced-motion:reduce){#spool7400-routes .move{transition:none}}
+  </style>
+  <div class="viz-row">
+    <button class="btn" type="button" aria-pressed="true" data-mode="normal">Positioner</button>
+    <button class="btn" type="button" aria-pressed="false" data-mode="bypass">Bypass</button>
+  </div>
+  <svg viewBox="0 0 440 235" style="display:block;width:100%;height:auto" role="img" aria-label="مدل شماتیک اسپول چهار اورینگ با مسیرهای هوا در حالت نرمال و بای پس">
+    <defs>
+      <linearGradient id="spoolRouteBrass" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="color-mix(in srgb,var(--yellow) 44%,var(--foreground))"/>
+        <stop offset=".35" stop-color="color-mix(in srgb,var(--yellow) 58%,var(--background))"/>
+        <stop offset=".6" stop-color="color-mix(in srgb,var(--yellow) 34%,var(--background))"/>
+        <stop offset="1" stop-color="color-mix(in srgb,var(--yellow) 42%,var(--foreground))"/>
+      </linearGradient>
+      <pattern id="spoolRouteHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0V6" stroke="var(--muted-foreground)" stroke-width=".6" opacity=".55"/>
+      </pattern>
+      <marker id="spoolRouteBlue" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 2.5L0 5Z" fill="var(--blue)"/></marker>
+      <marker id="spoolRouteOrange" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 2.5L0 5Z" fill="var(--orange)"/></marker>
+      <marker id="spoolRoutePurple" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 2.5L0 5Z" fill="var(--purple)"/></marker>
+    </defs>
+    <g text-anchor="middle">
+      <text x="85" y="23">Pilot OUT</text><path class="label-line" d="M85 28V61"/>
+      <text x="170" y="16">Instrument</text><text x="170" y="31">Signal</text><path class="label-line" d="M170 35V61"/>
+      <text x="306" y="23">Supply</text><path class="label-line" d="M306 28V61"/>
+      <text x="125" y="221">Actuator</text><path class="label-line" d="M125 204V195"/>
+      <text x="190" y="221">Bellows</text><path class="label-line" d="M190 204V195"/>
+      <text x="270" y="221">Pilot Supply</text><path class="label-line" d="M270 204V195"/>
+    </g>
+    <rect x="10" y="83" width="341" height="85" rx="3" class="housing"/>
+    <rect x="10" y="83" width="341" height="85" rx="3" fill="url(#spoolRouteHatch)"/>
+    <rect x="13" y="101" width="338" height="49" class="bore"/>
+    <path d="M79 61H91V103H79Z M164 61H176V103H164Z M300 61H312V103H300Z M119 148H131V195H119Z M184 148H196V195H184Z M264 148H276V195H264Z" class="bore"/>
+    <g id="spool-route-moving" class="move">
+      <rect x="411" y="88" width="10" height="75" rx="2" fill="var(--muted-foreground)" stroke="var(--foreground)" stroke-width="1"/>
+      <path d="M51 102H64Q72 104 79 116H126Q134 115 140 104L145 102H151Q159 104 166 116H219Q227 115 233 104L240 102H246Q254 104 261 116H304Q312 115 318 104L325 102H431V149H325L318 147Q312 136 304 135H261Q254 147 246 149H240L233 147Q227 136 219 135H166Q159 147 151 149H145L140 147Q134 136 126 135H79Q72 147 64 149H51Z" fill="url(#spoolRouteBrass)" stroke="var(--muted-foreground)" stroke-width="1"/>
+      <g fill="#292929" stroke="#161616" stroke-width=".5">
+        <rect x="55" y="101" width="10" height="49" rx="3"/>
+        <rect x="140" y="101" width="10" height="49" rx="3"/>
+        <rect x="235" y="101" width="10" height="49" rx="3"/>
+        <rect x="320" y="101" width="10" height="49" rx="3"/>
+      </g>
+    </g>
+    <g id="normal-air-paths">
+      <path class="flow output" d="M85 62V109H125V115"/><path class="flow output" d="M125 136V190" marker-end="url(#spoolRouteOrange)"/>
+      <path class="flow signal" d="M170 62V109H190V115"/><path class="flow signal" d="M190 136V190" marker-end="url(#spoolRouteBlue)"/>
+      <path class="flow supply" d="M306 62V109H270V115"/><path class="flow supply" d="M270 136V190" marker-end="url(#spoolRoutePurple)"/>
+    </g>
+    <g id="bypass-air-paths" style="display:none">
+      <path class="flow signal" d="M170 62V109H125V110"/><path class="flow signal" d="M125 141V190" marker-end="url(#spoolRouteBlue)"/>
+      <path class="flow signal" d="M170 109H190V110"/><path class="flow signal" d="M190 141V190" marker-end="url(#spoolRouteBlue)"/>
+    </g>
+
+  </svg>
+  <div dir="rtl" aria-live="polite" id="spool-route-status">خروجی پایلوت به اکچویتور متصل است.</div>
+  <script>
+    (()=>{const r=document.getElementById('spool7400-routes'),m=r.querySelector('#spool-route-moving'),n=r.querySelector('#normal-air-paths'),b=r.querySelector('#bypass-air-paths'),s=r.querySelector('#spool-route-status'),buttons=r.querySelectorAll('button[data-mode]');
+    for(const button of buttons)button.addEventListener('click',()=>{const bypass=button.dataset.mode==='bypass';m.setAttribute('transform',bypass?'translate(-35 0)':'translate(0 0)');n.style.display=bypass?'none':'';b.style.display=bypass?'':'none';s.textContent=bypass?'سیگنال ابزار دقیق مستقیماً به خروجی اکچویتور متصل است.':'خروجی پایلوت به اکچویتور متصل است.';for(const btn of buttons)btn.setAttribute('aria-pressed',String(btn===button));});
+    const flows=Array.from(r.querySelectorAll('path.flow'));
+    let start=null;
+    function animateAir(now){
+      if(start===null)start=now;
+      const offset=-((now-start)*0.035%10);
+      for(const path of flows)path.setAttribute('stroke-dashoffset',offset.toFixed(2));
+      requestAnimationFrame(animateAir);
+    }
+    requestAnimationFrame(animateAir);
+    })();
+  </script>
+</div>
+
+</main></body></html>
