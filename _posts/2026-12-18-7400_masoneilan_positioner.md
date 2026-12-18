@@ -34,6 +34,4 @@ redirect_from:
   title="reverse Pilot Simulator">
 </iframe>
 
-# [Direct Pilot Simulator](/assets/simulations/masoneilan-7400-direct-pilot.html)
-
-# [Reverse Pilot Simulator](/assets/simulations/masoneilan-7400-reverse-pilot.html)
+#[Direct Pilot Simulator](/assets/simulations/masoneilan-7400-direct-pilot.html)
