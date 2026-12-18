@@ -21,33 +21,9 @@ redirect_from:
   width="100%"
   height="900"
   loading="lazy"
-  style="display: block; border: 0;">
 
 </iframe>
 
-<script>
-(() => {
-  const frame = document.getElementById('neles-simulator');
-
-  frame.addEventListener('load', () => {
-    const doc = frame.contentDocument;
-    const simulator = doc?.getElementById('codex-visualization');
-    if (!simulator) return;
-
-    const fit = () => {
-      const contentHeight = parseFloat(simulator.style.height);
-      if (!Number.isFinite(contentHeight) || contentHeight <= 0) return;
-
-      const body = frame.contentWindow.getComputedStyle(doc.body);
-      const padding = parseFloat(body.paddingTop) + parseFloat(body.paddingBottom);
-      frame.height = String(Math.ceil(contentHeight + padding));
-    };
-
-    new ResizeObserver(fit).observe(simulator);
-    fit();
-  });
-})();
-</script>
 
 کلمات کلیدی فارسی
 
