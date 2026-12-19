@@ -22,7 +22,7 @@ Learn how a quick exhaust valve works with an interactive pneumatic valve simula
   width="100%"
   height="1200"
   loading="lazy"
-  style="border:0; display:block;"
+  style="border:0; display:block; max-width:750px"
   onload="this.style.height =
     this.contentDocument.querySelector('main').offsetHeight + 'px';">
 </iframe>
