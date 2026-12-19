@@ -34,13 +34,11 @@ select{background:white;color:#243746;padding:9px;border:1px solid #bdc9d2;borde
 .note{font-size:12px;color:#536978;line-height:1.5;text-align:center;margin:16px 0 0}
 
 .status{margin:8px 0 12px}
-.view-controls{display:flex;gap:4px;margin:8px 0 10px}
-.view-controls button{font-weight:600;min-height:44px;background:white;border-color:#d5dce3;color:#465c6b}
-.view-controls button[aria-pressed="true"]{background:#e8f3fa;border-color:#168bd0;color:#095b88}
-.panels[data-view="without"],.panels[data-view="with"]{grid-template-columns:minmax(0,1fr);max-width:390px;margin-inline:auto}
-.panels[data-view="without"] .panel:nth-child(2),.panels[data-view="with"] .panel:nth-child(1){display:none}
-.panels[data-view="without"] .head,.panels[data-view="with"] .head{font-size:13px}
-.panels[data-view="without"] .data,.panels[data-view="with"] .data{font-size:13px;padding:10px}
+@media(min-width:700px){
+main{padding:10px 12px}
+.panel svg{max-width:310px;margin-inline:auto}
+.zoom svg{max-width:380px}
+}
 @media(max-width:480px){
 main{padding:8px}
 h1{font-size:20px}
@@ -66,12 +64,7 @@ button{font-size:11px;min-height:46px}
 <h1>Quick Exhaust Valve</h1>
 <div class="controls"><button data-act="open" class="open">▶ OPEN BOTH</button><button data-act="close" class="close">■ CLOSE BOTH</button><button data-act="reset">↻ RESET</button></div>
 <div class="status" id="wstatus" dir="rtl" aria-live="polite">ابتدا هر دو ولو را باز کنید و سپس فرمان CLOSE را بزنید.</div>
-<div class="view-controls" role="group" aria-label="Diagram view">
-<button type="button" data-view="both" aria-pressed="true">Compare</button>
-<button type="button" data-view="without" aria-pressed="false">Without QEV</button>
-<button type="button" data-view="with" aria-pressed="false">With QEV</button>
-</div>
-<div class="panels" id="wp" data-view="both"></div>
+<div class="panels" id="wp"></div>
 <div class="legend"><span><i style="background:#168bd0"></i>Supply air</span><span><i style="background:#e87822"></i>Exhaust air</span><span><i style="background:#c79b56"></i>Diaphragm</span></div>
 <div class="opts"><label for="wspeed">Animation speed</label><select id="wspeed"><option value="1">1× Normal</option><option value=".35">0.35× Slow motion</option><option value=".15">0.15× Detail</option></select></div>
 
@@ -162,11 +155,6 @@ e('wp').innerHTML=make(0,false)+make(1,true);
 e('wdetail').innerHTML=`<svg viewBox="0 0 320 258" role="img" aria-label="Enlarged quick exhaust diaphragm cross section"><g transform="translate(70 37) scale(.92)">${qev('large')}</g><g font-family="Arial" font-size="11" fill="#3c5264"><text x="8" y="128">1 · IN</text><text x="197" y="17" text-anchor="middle">2 · ACTUATOR</text><text x="253" y="128">3 · EXH</text></g><text x="153" y="245" text-anchor="middle" fill="#927039" font-size="12" id="zoomstatus">DIAPHRAGM</text></svg>`;
 const a=(id,prop,val)=>e(id).setAttribute(prop,val);
 const setStatus=text=>{e('wstatus').textContent=text;e('detailstatus').textContent=text};
-const viewButtons=[...root.querySelectorAll('button[data-view]')];
-viewButtons.forEach(btn=>btn.addEventListener('click',()=>{
- e('wp').dataset.view=btn.dataset.view;
- viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-}));
 
 function draw(t){
 for(let i=0;i<2;i++){
