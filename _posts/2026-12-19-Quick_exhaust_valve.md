@@ -23,8 +23,6 @@ Learn how a quick exhaust valve works with an interactive pneumatic valve simula
   height="1200"
   loading="lazy"
   style="border:0; display:block;"
-  onload="this.style.height =
-    this.contentDocument.querySelector('main').offsetHeight + 'px';">
 </iframe>
 
 A quick exhaust valve reduces pneumatic actuator response time by allowing compressed air to escape directly to the atmosphere instead of returning through the solenoid valve and pneumatic tubing.
