@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Exhaust Valve Simulator | Pneumatic On/Off Valves</title>
+<meta name="description" content="Interactive quick exhaust valve simulator comparing pneumatic on/off valves with and without a quick exhaust valve. Explore diaphragm motion, air supply, exhaust paths and closing time.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quick Exhaust Valve Simulator">
+<meta property="og:description" content="Compare pneumatic valve closing behavior and explore the internal diaphragm and exhaust paths in an interactive simulation.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#243746;font-family:Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px}
+h1{font-size:clamp(20px,3vw,26px);margin:0}
+.controls{display:flex;gap:6px;margin:12px 0}
+button{flex:1;background:#edf1f5;color:#334b5d;border:1px solid #bdc9d2;border-radius:6px;min-height:44px;font-size:12px;font-weight:bold;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #168bd0;outline-offset:2px}
+.open{background:#08795d;border-color:#08795d;color:white}.close{background:#b44335;border-color:#b44335;color:white}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panel{background:white;border:1px solid #d5dce3;border-radius:9px;overflow:hidden}
+.head{padding:10px 6px;font-size:12px;font-weight:bold;border-bottom:1px solid #e0e5e9}
+.head small{display:block;color:#637786;font-weight:normal;margin-top:5px;font-size:11px}
+svg{display:block;width:100%;height:auto}
+.data{padding:10px;font-size:12px;border-top:1px solid #e0e5e9}
+.metric{display:flex;justify-content:space-between;margin:7px 0;gap:3px}
+.track{height:5px;background:#e0e7ed;border-radius:5px;overflow:hidden}.fill{height:100%;width:0;background:#168cd0}
+.opts{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:13px;color:#465c6b}
+select{background:white;color:#243746;padding:9px;border:1px solid #bdc9d2;border-radius:5px;font-size:16px}
+.status{font-size:13px;line-height:1.6;text-align:center;padding:11px;background:#f0f5f8;border-radius:7px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#465c6b;margin:12px 0}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:50%}
+.zoom{margin-top:16px;border-top:1px solid #d5dce3;padding-top:12px}.zoom h2{font-size:16px;margin:0}.zoom svg{max-width:480px;margin:auto}
+.note{font-size:12px;color:#536978;line-height:1.5;text-align:center;margin:16px 0 0}
+@media(max-width:390px){main{padding:7px}.panels{gap:5px}.head{font-size:10px}.head small{font-size:9px}.data{font-size:10px;padding:5px}button{font-size:10px}}
+</style>
+</head>
+<body>
+<main id="qwhite">
+<h1>Quick Exhaust Valve</h1>
+<div class="controls"><button data-act="open" class="open">▶ OPEN BOTH</button><button data-act="close" class="close">■ CLOSE BOTH</button><button data-act="reset">↻ RESET</button></div>
+<div class="panels" id="wp"></div>
+<div class="legend"><span><i style="background:#168bd0"></i>Supply air</span><span><i style="background:#e87822"></i>Exhaust air</span><span><i style="background:#c79b56"></i>Diaphragm</span></div>
+<div class="opts"><label for="wspeed">Animation speed</label><select id="wspeed"><option value="1">1× Normal</option><option value=".35">0.35× Slow motion</option><option value=".15">0.15× Detail</option></select></div>
+<div class="status" id="wstatus" dir="rtl" aria-live="polite">ابتدا هر دو ولو را باز کنید و سپس فرمان CLOSE را بزنید.</div>
+<div class="zoom"><h2>Quick Exhaust · Cutaway</h2>
+<div class="controls"><button data-act="open" class="open">▶ OPEN</button><button data-act="close" class="close">■ CLOSE</button><button data-act="reset">↻ RESET</button></div>
+<div id="wdetail"></div>
+</div>
+<p class="note">Educational schematic. Pressure, geometry and closing times are illustrative; not for equipment sizing or safety verification.</p>
+<noscript>Enable JavaScript to run the interactive simulation.</noscript>
+</main>
+<script>
+(()=>{
+const root=document.getElementById('qwhite'),e=id=>root.querySelector('#'+id);
+const air='#168bd0',ex='#e87822',gray='#7e909d';
+let cmd=false,run=false,last=0,diaph=1;
+const p=[0,0],x=[0,0],time=[0,0],done=[null,null];
+function qev(id){
+return `<defs><pattern id="hat${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#d2dbe2"/><path d="M0 0 V5" stroke="#8596a3" stroke-width="1"/></pattern>
+<linearGradient id="rub${id}" x2="0" y2="1"><stop stop-color="#f0ce99"/><stop offset="1" stop-color="#ac8047"/></linearGradient></defs>
+<path d="M0 0 H180 V200 H0Z" fill="#f3f7fa"/>
+<g fill="url(#hat${id})" stroke="#536978" stroke-width="1.2" stroke-linejoin="round"><path d="M0 0 H126 V31 H39 V61 H53 V79 H0Z"/><path d="M150 0 H180 V91 H110 V61 H150Z"/><path d="M0 132 H53 V147 H39 V171 H150 V150 H112 V121 H180 V200 H0Z"/></g>
+<path d="M-9 79 H0 V132 H-9 M126 -10 V0 H150 V-10 M180 91 H191 V121 H180" stroke="#8195a3" fill="none" stroke-width="1.4"/>
+<g id="in${id}" opacity="0" fill="none" stroke-linecap="round"><path d="M-12 104 Q52 104 65 93 Q69 82 66 66 Q65 39 85 39 Q111 39 128 44 Q138 48 138 29 V-13" stroke="${air}" stroke-width="8" opacity=".3"/><path id="ind${id}" d="M-12 104 Q52 104 65 93 Q69 82 66 66 Q65 39 85 39 Q111 39 128 44 Q138 48 138 29 V-13" stroke="${air}" stroke-width="3" stroke-dasharray="6 8"/></g>
+<g id="out${id}" opacity="0" fill="none" stroke-linecap="round"><path d="M138 -13 V28 Q138 51 115 64 Q97 77 103 91 Q110 107 135 106 H205" stroke="${ex}" stroke-width="16" opacity=".3"/><path id="outd${id}" d="M138 -13 V28 Q138 51 115 64 Q97 77 103 91 Q110 107 135 106 H205" stroke="${ex}" stroke-width="4" stroke-dasharray="6 9"/></g>
+<path id="mem${id}" d="" fill="url(#rub${id})" stroke="#8e6632" stroke-width="1.5" stroke-linejoin="round"/><path id="memdetail${id}" d="" fill="none" stroke="#73552f" stroke-width="1.3"/>`;
+}
+function make(i,q){
+const main=q?'M78 86 V243':'M78 86 V329 H150';
+return `<section class="panel"><div class="head" style="color:${q?'#08795d':'#ad5d27'}">${q?'WITH QUICK EXHAUST':'WITHOUT QUICK EXHAUST'}<small>${q?'Direct actuator mount':'Remote solenoid exhaust'}</small></div>
+<svg viewBox="0 0 310 482" role="img" aria-label="${q?'Direct mounted quick exhaust':'Remote solenoid exhaust'}">
+<defs>
+<linearGradient id="wm${i}"><stop stop-color="#8fa3b3"/><stop offset=".23" stop-color="#eef3f6"/><stop offset=".46" stop-color="#a7bac8"/><stop offset=".72" stop-color="#d1dce4"/><stop offset="1" stop-color="#8197a7"/></linearGradient>
+<linearGradient id="wb${i}" x2=".8" y2="1"><stop stop-color="#d4dfe7"/><stop offset=".5" stop-color="#a0b2bf"/><stop offset="1" stop-color="#647d90"/></linearGradient>
+<pattern id="wh${i}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#c6d3dd"/><path d="M0 0 V6" stroke="#7890a0" stroke-width="1.25"/></pattern>
+<pattern id="ws${i}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c6aa7d"/><circle cx="2" cy="2" r=".8" fill="#806746"/></pattern></defs>
+<text x="78" y="13" text-anchor="middle" fill="#087bb7" font-size="12" font-weight="bold">AIR 6 bar</text>
+<path d="M78 19 V42" stroke="${air}" stroke-width="5"/>
+<rect x="48" y="42" width="62" height="44" rx="4" fill="url(#wm${i})" stroke="#657f90"/>
+<rect x="54" y="49" width="48" height="30" rx="2" fill="#edf3f7" stroke="#8fa2b1"/>
+<rect id="coil${i}" x="18" y="47" width="29" height="34" rx="3" fill="#778b99" stroke="#526d80"/>
+<path d="M21 73 Q25 50 32 62 T44 51" fill="none" stroke="#f4f7fa" stroke-width="2"/>
+<path id="solin${i}" d="M78 50 V76 M73 70 L78 76 L83 70" fill="none" stroke="${air}" stroke-width="2.8" opacity=".15"/>
+<path id="solout${i}" d="M78 76 V64 H102 M96 59 L102 64 L96 69" fill="none" stroke="${ex}" stroke-width="2.8"/>
+<path d="M110 64 H124" stroke="${gray}" stroke-width="4"/>
+<rect x="124" y="57" width="12" height="14" rx="2" fill="url(#ws${i})"/>
+<g id="soljet${i}" stroke="${ex}" stroke-width="2" stroke-dasharray="4 8" fill="none" opacity="0"><path d="M138 64 H178"/><path d="M138 61 L172 55"/><path d="M138 67 L172 76"/></g>
+<text x="115" y="28" fill="#3c5264" font-size="12">3/2 SOLENOID</text>
+<path d="${main}" stroke="#8c9da9" stroke-width="8" stroke-linejoin="round" fill="none"/>
+<path d="${main}" stroke="#e5edf3" stroke-width="5" stroke-linejoin="round" fill="none"/>
+<path id="main${i}" d="${main}" stroke="${gray}" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<path id="mainflow${i}" d="${main}" stroke="${air}" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 9" opacity="0" fill="none"/>
+<text x="92" y="137" font-size="11" fill="#617989">${q?'Supply line':'Long exhaust path'}</text>
+${q?`<text x="81" y="219" text-anchor="middle" fill="#927039" font-size="12" font-weight="bold">QUICK EXHAUST</text>
+<g transform="translate(145 243) rotate(90) scale(.625)">${qev('small')}</g>
+<path d="M145 329 H150" stroke="#93a6b4" stroke-width="18"/>
+<path d="M144 329 H166" stroke="#edf4f8" stroke-width="12"/>
+<path id="jointflow" d="M144 329 H166" stroke="${air}" stroke-width="6" opacity="0"/>
+<text x="105" y="236" font-size="11" fill="#42667b">1</text><text x="137" y="318" font-size="11" fill="#42667b">2</text><text x="109" y="370" font-size="11" fill="#b6611e">3</text>
+<g id="blast" opacity="0" stroke="${ex}" fill="none" stroke-linecap="round" stroke-width="3.5" stroke-dasharray="5 9"><path d="M68 361 L34 421"/><path d="M73 361 L56 431"/><path d="M79 361 V435"/><path d="M85 361 L102 431"/><path d="M91 361 L126 421"/></g>
+<text x="79" y="455" text-anchor="middle" font-size="11" fill="#b6611e" font-weight="bold">FREE EXHAUST</text>`:`
+<text x="89" y="263" font-size="11" fill="#b6611e">Narrow tubing</text><text x="89" y="277" font-size="10" fill="#b6611e">through solenoid</text>`}
+<rect x="150" y="219" width="141" height="127" rx="11" fill="url(#wm${i})" stroke="#687f90"/>
+<rect x="158" y="228" width="125" height="109" rx="4" fill="#f0f5f8" stroke="#95a7b5"/>
+<rect id="ch${i}" x="161" y="290" width="119" height="44" fill="${air}" opacity="0"/>
+<path id="spring${i}" stroke="#526b7e" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<rect x="145" y="321" width="15" height="16" rx="2" fill="#9eafbc"/>
+<path d="M145 329 H161" fill="none" stroke="#e6eff5" stroke-width="9"/>
+<path id="duct${i}" d="M145 329 H172" fill="none" stroke="${gray}" stroke-width="${q?6:3}"/>
+<text x="221" y="210" font-size="12" text-anchor="middle" fill="#3c5264">ACTUATOR</text>
+<path d="M196 346 L185 364 H197 L208 346 M243 346 L256 364 H244 L231 346" fill="url(#wm${i})" stroke="#8ba1b0"/>
+<rect x="193" y="354" width="54" height="23" rx="3" fill="url(#wh${i})" stroke="#869bab"/>
+<rect x="213" y="354" width="14" height="23" fill="#edf3f7"/>
+<path d="M133 399 H163 Q177 374 199 374 H241 Q266 379 279 399 H302 V428 H278 Q256 450 220 450 Q181 450 162 428 H133Z" fill="url(#wb${i})" stroke="#647d90" stroke-width="1.3"/>
+<rect x="130" y="393" width="11" height="41" rx="2" fill="url(#wm${i})" stroke="#879cab"/>
+<rect x="296" y="393" width="11" height="41" rx="2" fill="url(#wm${i})" stroke="#879cab"/>
+<path d="M141 405 H168 Q187 410 192 430 Q202 438 220 438 Q238 438 247 427 H235 V415 H203 V421 H196 Q190 402 177 400 H166 V405Z" fill="#d4eee5" stroke="#7ea69e"/>
+<path d="M183 399 Q193 382 207 382 H232 Q254 382 271 403 Q278 405 296 405 V420 H277 Q263 420 258 410 H237 V415 H204 V406 H193Z" fill="#eaf1f5" stroke="#8198a8"/>
+<path d="M170 397 Q188 397 201 415 H210 V423 H197 Q185 407 170 405Z M231 415 H251 Q265 422 271 428 L262 435 Q252 425 245 423 H231Z" fill="url(#wh${i})" stroke="#8da2b1"/>
+<rect x="199" y="413" width="11" height="8" fill="#ba9b69" stroke="#98723f"/><rect x="231" y="413" width="11" height="8" fill="#ba9b69" stroke="#98723f"/>
+<path id="process${i}" d="M142 413 H168 Q185 413 196 429 Q206 439 220 432 V402 Q247 391 270 413 H295" fill="none" stroke="#13966f" stroke-width="4" stroke-dasharray="6 8" opacity="0"/>
+<g id="moving${i}"><rect x="216" y="277" width="8" height="130" fill="url(#wm${i})" stroke="#849ba9" stroke-width=".6"/><rect x="160" y="277" width="121" height="11" rx="2" fill="url(#wm${i})" stroke="#647d90"/><rect x="162" y="281" width="117" height="3" fill="#6a8294"/><path d="M210 402 H230 L235 409 L231 414 H209 L205 409Z" fill="url(#wm${i})" stroke="#627d90"/></g>
+<text id="press${i}" x="222" y="319" font-size="12" text-anchor="middle" fill="#0b679a">0.0 bar</text><text id="state${i}" x="220" y="467" text-anchor="middle" font-size="12" fill="#b44335" font-weight="bold">CLOSED</text>
+</svg>
+<div class="data"><div class="metric"><span>Pressure</span><b id="p${i}">0.0 bar</b></div><div class="track"><div class="fill" id="pbar${i}"></div></div><div class="metric"><span>Valve travel</span><b id="v${i}">0%</b></div><div class="track"><div class="fill" id="vbar${i}" style="background:#13966f"></div></div><div class="metric"><span>Closing time</span><b id="t${i}" style="color:${q?'#08795d':'#b6611e'}">—</b></div></div></section>`;
+}
+e('wp').innerHTML=make(0,false)+make(1,true);
+e('wdetail').innerHTML=`<svg viewBox="0 0 320 258" role="img" aria-label="Enlarged quick exhaust diaphragm cross section"><g transform="translate(70 37) scale(.92)">${qev('large')}</g><g font-family="Arial" font-size="11" fill="#3c5264"><text x="8" y="128">1 · IN</text><text x="197" y="17" text-anchor="middle">2 · ACTUATOR</text><text x="253" y="128">3 · EXH</text></g><text x="153" y="245" text-anchor="middle" fill="#927039" font-size="12" id="zoomstatus">DIAPHRAGM</text></svg>`;
+const a=(id,prop,val)=>e(id).setAttribute(prop,val);
+function draw(t){
+for(let i=0;i<2;i++){
+const q=i===1,pr=p[i],xx=x[i],dy=-24*xx,py=277+dy,flow=cmd?pr<.999:pr>.001,c=cmd?air:ex;
+a('moving'+i,'transform',`translate(0 ${dy})`);
+a('ch'+i,'y',py+11);a('ch'+i,'height',334-py-11);a('ch'+i,'opacity',pr*.27);
+let spring='M220 229 V233';for(let n=0;n<10;n++)spring+=` L${n%2?235:205} ${233+(py-5-233)*(n+1)/10}`;spring+=' L220 '+(py-5);a('spring'+i,'d',spring);
+a('coil'+i,'fill',cmd?'#168f76':'#778b99');a('solin'+i,'opacity',cmd?1:.15);a('solout'+i,'opacity',cmd?.15:1);a('soljet'+i,'opacity',!cmd&&flow&&(!q||time[i]<.16)?Math.max(.15,pr):0);a('soljet'+i,'stroke-dashoffset',-t*.035);
+a('main'+i,'stroke',q&&!cmd?gray:cmd?air:flow?ex:gray);
+a('mainflow'+i,'stroke',c);a('mainflow'+i,'opacity',flow&&(cmd||!q||time[1]<.16)?1:0);a('mainflow'+i,'stroke-dashoffset',(cmd?-1:1)*t*.045);
+a('duct'+i,'stroke',pr>0?(cmd?air:ex):gray);a('process'+i,'opacity',xx);a('process'+i,'stroke-dashoffset',-t*.04);
+e('p'+i).textContent=e('press'+i).textContent=(6*pr).toFixed(1)+' bar';e('v'+i).textContent=Math.round(100*xx)+'%';e('pbar'+i).style.width=100*pr+'%';e('vbar'+i).style.width=100*xx+'%';
+e('t'+i).textContent=done[i]!==null?done[i].toFixed(2)+' s':time[i]>0&&!cmd?time[i].toFixed(2)+' s':'—';
+e('state'+i).textContent=xx>.995?'OPEN':xx<.005?'CLOSED':cmd?'OPENING':'CLOSING';a('state'+i,'fill',xx>.995?'#08795d':xx<.005?'#b44335':'#ad731a');
+}
+const shifting=54+diaph*23,lip=diaph*6;
+const mem=`M${shifting} 78 L${shifting} 63 Q${shifting+1} 57 ${shifting+13+lip} 41 L${shifting+17+lip} 45 Q${shifting+7} 60 ${shifting+7} 65 V77 H${shifting+34} V133 H${shifting+7} V145 Q${shifting+8} 152 ${shifting+19+lip} 166 L${shifting+15+lip} 171 Q${shifting+2} 156 ${shifting} 147Z`;
+for(const id of ['small','large']){
+a('mem'+id,'d',mem);a('memdetail'+id,'d',`M${shifting+4} 81 V130`);
+a('in'+id,'opacity',cmd&&p[1]<.999&&diaph>.8?1:0);a('out'+id,'opacity',!cmd&&p[1]>.005&&diaph<.2?1:0);
+a('ind'+id,'stroke-dashoffset',-t*.07);a('outd'+id,'stroke-dashoffset',-t*.12);
+}
+const vent=!cmd&&p[1]>.005&&diaph<.2;
+a('blast','opacity',vent?Math.min(1,p[1]*1.3):0);a('blast','stroke-dashoffset',-t*.13);
+a('jointflow','stroke',cmd?air:ex);a('jointflow','opacity',p[1]>.005?1:0);
+e('zoomstatus').textContent=cmd?'1 → 2  |  PORT 3 CLOSED':p[1]>.005?'2 → 3  |  PORT 1 CLOSED':'QUICK EXHAUST DIAPHRAGM';
+}
+let frameId=null;
+function schedule(){if(frameId===null){last=0;frameId=requestAnimationFrame(tick)}}
+function tick(t){
+frameId=null;
+const dt=last?Math.min(.05,Math.max(0,(t-last)/1000))*Number(e('wspeed').value):0;last=t;
+if(run){
+diaph+=((cmd?1:0)-diaph)*Math.min(1,dt*22);
+for(let i=0;i<2;i++){
+if(cmd){p[i]=Math.min(1,p[i]+dt/1.65)}
+else if(p[i]>0){time[i]+=dt;p[i]=Math.max(0,p[i]-dt/(i===1?.9:4.2))}
+x[i]=Math.min(1,Math.max(0,(p[i]-.10)/.82));
+if(!cmd&&x[i]===0&&done[i]===null)done[i]=time[i];
+}
+if(cmd&&p.every(v=>v>=1)){run=false;diaph=1;e('wstatus').textContent='پورت ۳ بسته است. هر دو ولو باز هستند؛ اکنون CLOSE را بزنید.'}
+if(!cmd&&p.every(v=>v<=0)){run=false;diaph=0;e('wstatus').textContent='هوای اکچویتور سمت راست از پورت ۲ مستقیماً وارد پورت ۳ شد و سریع‌تر تخلیه شد.'}
+}draw(t);
+if(run)frameId=requestAnimationFrame(tick);
+}
+const actions={
+open:()=>{cmd=true;run=true;done.fill(null);time.fill(0);e('wstatus').textContent='پورت ۳ بسته می‌شود و مسیر ۱ به ۲ باز است.';schedule()},
+close:()=>{if(!cmd)return;cmd=false;run=true;done.fill(null);time.fill(0);e('wstatus').textContent='با افت فشار پورت ۱، دیافراگم جابه‌جا شده و مسیر مستقیم ۲ به ۳ باز می‌شود.';schedule()},
+reset:()=>{cmd=false;run=false;p.fill(0);x.fill(0);time.fill(0);done.fill(null);diaph=1;if(frameId!==null)cancelAnimationFrame(frameId);frameId=null;e('wstatus').textContent='برای شروع، هر دو ولو را باز کنید.';draw(0)}
+};
+root.querySelectorAll('button[data-act]').forEach(btn=>btn.onclick=actions[btn.dataset.act]);
+draw(0);
+})();
+</script>
+</body>
+</html>
