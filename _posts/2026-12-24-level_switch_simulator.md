@@ -16,7 +16,7 @@ redirect_from:
   src="/assets/simulations/magnetrol-level-switch.html"
   title="Level Switch Simulator"
   loading="lazy"
-  style="width: 100%; height: 720px; border: 0;">
+  style="width: 100%; height: 900px; border: 0;">
 </iframe>
 
 
