@@ -13,20 +13,12 @@ redirect_from:
 # level switch
 
 <iframe
-  id="magnetrol-simulator"
   src="/assets/simulations/magnetrol-level-switch.html"
   title="Level Switch Simulator"
   loading="lazy"
   style="width: 100%; height: 720px; border: 0;">
 </iframe>
 
-<style>
-@media (max-width: 620px) {
-  #magnetrol-simulator {
-    height: 1100px;
-  }
-}
-</style>
 
 
 tags:
