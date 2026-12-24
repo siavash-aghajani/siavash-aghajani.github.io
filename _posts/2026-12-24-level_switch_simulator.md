@@ -20,6 +20,13 @@ redirect_from:
 </iframe>
 
 
+<style>
+@media (max-width: 620px) {
+  #magnetrol-simulator {
+    height: 1100px;
+  }
+}
+</style>
 
 tags:
   - Magnetrol
