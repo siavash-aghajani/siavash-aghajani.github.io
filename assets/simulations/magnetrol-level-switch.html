@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Magnetrol Level Switch</title>
+<style>
+:root{color-scheme:light;--background:#f9fbfc;--foreground:#172731;--muted:#e9eef1;--muted-foreground:#60717d;--border:#c6d1d8;--blue:#2563eb;--orange:#e77922;--red:#c52c36;--font-size-base:15px}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--background);font:15px/1.5 Tahoma,Arial,sans-serif}
+#magnetrol-demo{max-width:780px;margin:auto}h2{font:600 22px/1.3 Arial,sans-serif;margin:0;text-align:left}
+.btn{font:600 14px Arial,sans-serif;cursor:pointer;background:#fff;color:var(--foreground);border:1px solid var(--border);border-radius:8px;padding:12px 8px;min-height:44px}
+.btn[aria-pressed=true]{background:#075985;border-color:#075985;color:#fff}
+.form-range{display:block;width:100%;margin:0;height:32px;accent-color:#147faa}
+.text-small{font-size:13px}.btn:focus-visible,.form-range:focus-visible{outline:2px solid #147faa;outline-offset:2px}
+@media(max-width:620px){body{padding:10px}h2{font-size:19px}}
+</style></head><body>
+<div id="magnetrol-demo">
+<style>
+#magnetrol-demo{display:grid;gap:14px;color:var(--foreground)}
+#magnetrol-demo .ms-layout{display:grid;grid-template-columns:minmax(0,420px) minmax(185px,1fr);gap:16px;align-items:start}
+#magnetrol-demo .ms-controls{display:grid;gap:13px}
+#magnetrol-demo .ms-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#magnetrol-demo .ms-range{display:grid;gap:2px}
+#magnetrol-demo .ms-scale{display:flex;justify-content:space-between}
+#magnetrol-demo .ms-diagram{display:block;width:100%;height:auto;max-width:480px;margin:auto}
+#magnetrol-demo .ms-terminals{width:100%;height:auto;display:block;max-width:330px;margin:auto}
+#magnetrol-demo .ms-alarm{color:var(--foreground);padding:8px;text-align:center;border-radius:8px;background:var(--muted)}
+#magnetrol-demo .ms-alarm.active{background:color-mix(in srgb,var(--red,#dc2626) 17%,transparent);color:var(--red,#dc2626)}
+#magnetrol-demo .ms-mode{display:flex;gap:6px;flex-wrap:wrap}
+#magnetrol-demo .ms-mode button{flex:1}
+#magnetrol-demo .ms-detail{width:100%;height:auto;max-width:330px;margin:auto;display:block}
+#magnetrol-demo .ms-detail text{font-family:Arial,sans-serif;fill:var(--foreground)}
+#magnetrol-demo [hidden]{display:none!important}
+#magnetrol-demo #ms-arm{transition:transform .18s ease-out}
+#magnetrol-demo.hg-mode #ms-arm{transition:none}
+@media(prefers-reduced-motion:reduce){#magnetrol-demo #ms-arm,#magnetrol-demo #ms-hg-body{transition:none}}
+#magnetrol-demo .ms-diagram text,#magnetrol-demo .ms-terminals text{font-family:Arial,sans-serif;fill:var(--foreground)}
+#magnetrol-demo .ms-diagram .muted{fill:var(--muted-foreground)}
+@media(max-width:620px){#magnetrol-demo .ms-layout{grid-template-columns:1fr}#magnetrol-demo .ms-controls{gap:12px}}
+</style>
+<h2>Magnetrol – Float Level Switch</h2>
+<div class="ms-mode" role="group" aria-label="Contact type">
+<button class="btn" type="button" data-type="micro" aria-pressed="true">Microswitch</button>
+<button class="btn" type="button" data-type="mercury" aria-pressed="false">Mercury switch</button>
+</div>
+<div class="ms-mode" role="group" aria-label="Alarm mode">
+<button class="btn" type="button" data-mode="high" aria-pressed="true">LSH · High</button>
+<button class="btn" type="button" data-mode="low" aria-pressed="false">LSL · Low</button>
+</div>
+<div class="ms-layout">
+<svg class="ms-diagram" viewBox="0 -22 438 468" role="img" aria-label="Magnetic float-operated level switch cutaway">
+<defs>
+<linearGradient id="ms-metal" x1="0" x2="1"><stop stop-color="#6e7d89"/><stop offset=".27" stop-color="#d8e0e5"/><stop offset=".57" stop-color="#f0f3f5"/><stop offset="1" stop-color="#84939d"/></linearGradient>
+<linearGradient id="ms-float" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f9fafb"/><stop offset=".55" stop-color="#a8b4bf"/><stop offset="1" stop-color="#647481"/></linearGradient>
+<linearGradient id="ms-liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5ab9ec" stop-opacity=".75"/><stop offset="1" stop-color="#1166a4" stop-opacity=".9"/></linearGradient>
+<clipPath id="ms-tankclip"><rect x="14" y="205" width="116" height="218" rx="22"/></clipPath>
+<clipPath id="ms-cageclip"><rect x="198" y="215" width="66" height="207" rx="22"/></clipPath>
+</defs>
+<text id="ms-magstate" x="290" y="-7" text-anchor="middle" font-size="15" font-weight="500">Magnet Released</text>
+<!-- Process vessel and external cage piping -->
+<rect x="10" y="201" width="124" height="226" rx="25" fill="url(#ms-metal)" stroke="#647481" stroke-width="1.5"/>
+<rect x="14" y="205" width="116" height="218" rx="22" fill="var(--background)"/>
+<rect id="ms-tankwater" x="14" y="310" width="116" height="113" fill="url(#ms-liquid)" clip-path="url(#ms-tankclip)"/>
+<path d="M132 229H196 M132 409H196" stroke="#82929f" stroke-width="22"/>
+<path d="M130 229H198 M130 409H198" stroke="var(--background)" stroke-width="12"/>
+<path d="M130 409H198" stroke="#287cb2" stroke-width="12"/>
+<g fill="url(#ms-metal)" stroke="#647481"><rect x="137" y="216" width="9" height="26" rx="2"/><rect x="181" y="216" width="9" height="26" rx="2"/><rect x="137" y="396" width="9" height="26" rx="2"/><rect x="181" y="396" width="9" height="26" rx="2"/></g>
+<rect x="193" y="211" width="76" height="216" rx="26" fill="url(#ms-metal)" stroke="#647481" stroke-width="1.5"/>
+<rect x="198" y="215" width="66" height="207" rx="22" fill="var(--background)"/>
+<rect id="ms-cagewater" x="198" y="310" width="66" height="112" fill="url(#ms-liquid)" clip-path="url(#ms-cageclip)"/>
+<path id="ms-waterline1" d="" stroke="#78cbf5" stroke-width="2"/><path id="ms-waterline2" d="" stroke="#78cbf5" stroke-width="2"/>
+<!-- Setpoint and level scale -->
+
+<path id="ms-setline" d="" stroke="var(--orange,#e77922)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text id="ms-setlabel" x="142" y="286" font-size="13" fill="var(--foreground)">SP</text>
+<!-- Upper pressure seal and dry switch enclosure -->
+<rect x="175" y="8" width="258" height="198" rx="13" fill="var(--muted)" stroke="var(--border)" stroke-width="1.5"/>
+<text x="425" y="25" font-size="13" text-anchor="end" font-weight="500">Switch housing</text>
+<rect x="222" y="12" width="18" height="204" rx="8" fill="url(#ms-metal)" stroke="#647481" stroke-width="1"/>
+<rect x="226" y="16" width="10" height="199" rx="4" fill="var(--background)" />
+<rect x="188" y="200" width="86" height="11" rx="3" fill="url(#ms-metal)" stroke="#647481"/>
+<rect x="188" y="212" width="86" height="8" rx="2" fill="url(#ms-metal)" stroke="#647481"/>
+<!-- The rod and sleeve move with the float -->
+<g id="ms-moving">
+<rect x="229" y="184" width="4" height="211" rx="2" fill="#8496a1"/>
+<rect x="226.5" y="170" width="9" height="29" rx="2" fill="#253b4c" stroke="#8495a0" stroke-width="1"/>
+<ellipse cx="231" cy="404" rx="25" ry="18" fill="url(#ms-float)" stroke="#697983" stroke-width="1.5"/>
+<path d="M207 404H255" stroke="#798994" stroke-width=".7" opacity=".8"/>
+</g>
+<path id="ms-sleevelead" d="" stroke="var(--muted-foreground)" fill="none" stroke-width="1"/>
+<text id="ms-sleevetext" x="177" y="100" font-size="13" text-anchor="end">Attraction sleeve</text>
+<path d="M220 26H198V9H146" stroke="var(--muted-foreground)" fill="none"/>
+<text x="145" y="13" font-size="12" text-anchor="end">Non-magnetic tube</text>
+<!-- Switch arm, magnet, return spring -->
+<g id="ms-assembly">
+<path id="ms-spring" d="" stroke="#8c9da7" stroke-width="2.3" stroke-linejoin="round" fill="none"/>
+<g id="ms-fixed-micro">
+<rect x="354" y="-22" width="38" height="33" rx="3" fill="#263741" stroke="#758997"/>
+<rect x="358" y="-18" width="30" height="25" rx="2" fill="#e1e6e9"/>
+<rect id="ms-plunger" x="347" y="-7" width="13" height="5" rx="1" fill="#a5b3bc"/>
+<g stroke="#a57f48" stroke-width="1.6" fill="none"><path d="M362 -5V10M382 -13H392M382 2H392"/></g>
+<g fill="#a57f48"><circle cx="362" cy="-5" r="1.8"/><circle cx="382" cy="-13" r="1.8"/><circle cx="382" cy="2" r="1.8"/></g>
+<path id="ms-mini-contact" d="M362 -5L382 2" stroke="#49677e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<g font-size="12" font-weight="500"><text x="397" y="-9">NO</text><text x="397" y="6">NC</text></g>
+</g>
+<g id="ms-arm">
+<path d="M249 -8L315 15L325 7L354 -5" fill="none" stroke="#768895" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="243" y="-16" width="27" height="24" rx="3" fill="#a84643" stroke="#702a2a" stroke-width="1"/>
+<path d="M256 -16V8" stroke="#f4cfcc" stroke-width="1"/>
+</g>
+<g id="ms-main-hg" visibility="hidden" transform="translate(347 -10) scale(.43) translate(-125 -70)">
+<defs><clipPath id="ms-mini-clip"><rect id="ms-mini-clip-shape" x="48" y="52" width="154" height="36" rx="15" transform="rotate(25 125 70)"/></clipPath></defs>
+<g id="ms-mini-glass" transform="rotate(25 125 70)">
+<rect x="45" y="49" width="160" height="42" rx="19" fill="#43565c" fill-opacity=".92" stroke="#a2c2ca" stroke-width="3"/>
+<rect x="48" y="52" width="154" height="36" rx="15" fill="#8bc7d7" fill-opacity=".12"/>
+</g>
+<g clip-path="url(#ms-mini-clip)">
+<path id="ms-mini-mercury" d="M115 120V80Q115 72 122 72H195Q203 72 203 80V120Z" fill="#ffcc00" stroke="#ffe985" stroke-width="2"/>
+</g>
+<g id="ms-mini-electrodes" transform="rotate(25 125 70)">
+<g stroke="#d4af75" stroke-width="4" stroke-linecap="round"><path d="M76 90V75M125 90V76M174 90V75"/></g>
+<g stroke="#b84a40" stroke-width="4" stroke-linecap="round"><path d="M76 90V105M125 90V105M174 90V105"/></g>
+</g>
+</g>
+<circle cx="318" cy="16" r="5" fill="#d0dbe0" stroke="#667985"/>
+<path d="M318 21V35H341" stroke="#83939c" fill="none" stroke-width="2"/>
+<text x="349" y="49" font-size="12" text-anchor="middle">Return spring</text>
+<path d="M244 -19L266 -31H287" stroke="var(--muted-foreground)" fill="none"/>
+<text x="290" y="-29" font-size="13">Magnet</text>
+</g>
+<path id="ms-floatlead" d="" stroke="var(--muted-foreground)" fill="none" stroke-width="1"/>
+<text id="ms-floatlabel" x="296" y="350" font-size="14">Float</text>
+<text x="72" y="442" text-anchor="middle" font-size="14" font-weight="500">Vessel</text>
+<text x="231" y="442" text-anchor="middle" font-size="14" font-weight="500">External cage</text>
+</svg>
+<div class="ms-controls">
+<div class="ms-range">
+<div class="ms-head"><label for="ms-level">سطح مایع</label><strong id="ms-levelval">50%</strong></div>
+<input class="form-range" type="range" min="0" max="100" value="50" id="ms-level" dir="ltr">
+</div>
+<div class="ms-range">
+<div class="ms-head"><label for="ms-setpoint">نقطه عملکرد</label><strong id="ms-spval">70%</strong></div>
+<input class="form-range" type="range" min="15" max="85" value="70" id="ms-setpoint" dir="ltr">
+</div>
+<div class="ms-head text-small"><span>Reset</span><strong id="ms-resetval">65%</strong></div>
+<div class="ms-alarm" id="ms-alarm" aria-live="polite">NORMAL</div>
+<svg class="ms-detail" id="ms-micro-detail" viewBox="0 0 250 125" role="img" aria-label="Microswitch internal moving contact and pushbutton">
+<text x="125" y="13" font-size="13" text-anchor="middle" font-weight="500">Micro Switch</text>
+<rect x="58" y="28" width="145" height="72" rx="7" fill="#27333d" stroke="#8394a0" stroke-width="2"/>
+<rect x="65" y="35" width="131" height="58" rx="3" fill="#e1e6e9"/>
+<rect x="65" y="27" width="14" height="9" fill="#e1e6e9"/>
+<path d="M92 69V110 M165 47H219 M167 80H219" stroke="#b38648" stroke-width="4" fill="none"/>
+<g fill="#b38648"><circle cx="92" cy="69" r="4"/><circle cx="165" cy="47" r="4"/><circle cx="167" cy="80" r="4"/></g>
+<g id="ms-detail-contact" transform="rotate(8.321 92 69)">
+<path d="M68 69H168" stroke="#718491" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<circle cx="92" cy="69" r="3" fill="#b38648"/>
+<g id="ms-detail-plunger">
+<rect x="69" y="23" width="6" height="41" rx="2" fill="#a2afb8" stroke="#6b7b85" stroke-width=".8"/>
+<rect x="63" y="16" width="18" height="9" rx="2" fill="#a2afb8" stroke="#6b7b85" stroke-width=".9"/>
+</g>
+<text x="92" y="121" font-size="11" text-anchor="middle">COM</text>
+<text x="224" y="50" font-size="11">NO</text><text x="224" y="84" font-size="11">NC</text>
+</svg>
+<svg class="ms-detail" id="ms-hg-detail" viewBox="0 0 250 167" role="img" aria-label="Tilting sealed glass mercury capsule with three electrodes" hidden>
+<defs><clipPath id="ms-hg-clip"><rect x="48" y="52" width="154" height="36" rx="15" transform="rotate(25 125 70)" id="ms-hg-clip-shape"/></clipPath><linearGradient id="ms-hg-metal" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f2f5f7"/><stop offset=".18" stop-color="#a8b7c3"/><stop offset=".65" stop-color="#637481"/><stop offset="1" stop-color="#a7b3bd"/></linearGradient></defs>
+<text x="125" y="14" font-size="13" text-anchor="middle" font-weight="500">Mercury tilt switch</text>
+<g id="ms-hg-body" transform="rotate(25 125 70)">
+<rect x="45" y="49" width="160" height="42" rx="19" fill="#8bc7d7" fill-opacity=".12" stroke="#7fa8b1" stroke-width="2"/>
+<rect x="48" y="52" width="154" height="36" rx="15" fill="var(--background)" fill-opacity=".55"/>
+</g>
+<g clip-path="url(#ms-hg-clip)" pointer-events="none">
+<path id="ms-hg-pool" d="M115 120V80Q115 72 122 72H195Q203 72 203 80V120Z" fill="#ff8c00" stroke="#ffd19a" stroke-width="1.1"/>
+</g>
+<g id="ms-hg-electrodes" transform="rotate(25 125 70)">
+<path d="M60 54H190" stroke="#d4e7ed" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+<g stroke="#b28b51" stroke-width="3.5" stroke-linecap="round"><path d="M76 90V75M125 90V76M174 90V75"/></g>
+<g fill="#8b9aa3"><rect x="70" y="88" width="12" height="8" rx="3"/><rect x="119" y="88" width="12" height="8" rx="3"/><rect x="168" y="88" width="12" height="8" rx="3"/></g>
+<path d="M76 96V105M125 96V105M174 96V105" stroke="#b84a40" stroke-width="3" stroke-linecap="round"/>
+<g font-size="13" font-weight="500" text-anchor="middle"><text x="76" y="119">6</text><text x="125" y="119">5</text><text x="174" y="119">4</text></g>
+</g>
+<text id="ms-hg-state" x="125" y="160" text-anchor="middle" font-size="13">5–4 CLOSED · 5–6 OPEN</text>
+</svg>
+<svg class="ms-terminals" viewBox="0 0 250 115" role="img" aria-label="SPDT microswitch contact diagram">
+<text x="125" y="15" text-anchor="middle" font-size="13" font-weight="500" id="ms-circuit-title">Microswitch · SPDT</text>
+<g stroke="var(--muted-foreground)" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M25 67H85 M174 42H208 M174 94H208"/><path id="ms-contact" d="M85 67L174 94" stroke="var(--blue,#2563eb)" stroke-width="4"/></g>
+<g fill="var(--foreground)"><circle cx="85" cy="67" r="4"/><circle cx="174" cy="42" r="4"/><circle cx="174" cy="94" r="4"/></g>
+<g font-size="13"><text id="ms-comlabel" x="25" y="59">COM</text><text id="ms-nolabel" x="216" y="46">NO</text><text id="ms-nclabel" x="216" y="98">NC</text></g>
+<g font-size="12"><text id="ms-no" x="170" y="32" text-anchor="end">OPEN</text><text id="ms-nc" x="170" y="112" text-anchor="end">CLOSED</text></g>
+</svg>
+
+</div>
+</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('magnetrol-demo');
+const $=s=>root.querySelector(s), set=(id,attr,v)=>$(id).setAttribute(attr,v);
+const level=$('#ms-level'), point=$('#ms-setpoint');
+let mode='high', contactType='micro', attracted=false;
+let hgCurrent=null,hgTarget=null,hgFrame=0,hgSerial=0;
+let microAngle=null,microTarget=null,microSerial=0;
+const releasedAngle=Math.asin(11/76)*180/Math.PI, pressedAngle=Math.asin(-22/76)*180/Math.PI;
+function drawMicro(angle){
+ const y=69-20*Math.tan(angle*Math.PI/180)-2.5;
+ set('#ms-detail-contact','transform','rotate('+angle.toFixed(3)+' 92 69)');
+ set('#ms-detail-plunger','transform','translate(0 '+(y-64).toFixed(3)+')');
+ microAngle=angle;
+}
+function moveMicro(pressed,show){
+ const target=pressed?pressedAngle:releasedAngle;
+ if(target===microTarget&&show)return;
+ microTarget=target;
+ const serial=++microSerial;
+ if(microAngle===null||!show||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){drawMicro(target);return;}
+ const start=microAngle;
+ let t0=null;
+ function frame(now){
+  if(serial!==microSerial)return;
+  if(t0===null)t0=now;
+  const u=Math.min(1,(now-t0)/210),ease=u*u*(3-2*u);
+  drawMicro(start+(target-start)*ease);
+  if(u<1)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}
+function drawHg(angle){
+ const rotation='rotate('+angle.toFixed(3)+' 125 70)';
+ for(const id of ['#ms-hg-body','#ms-hg-clip-shape','#ms-hg-electrodes','#ms-mini-glass','#ms-mini-clip-shape','#ms-mini-electrodes'])set(id,'transform',rotation);
+ const armAngle=(angle+25)*.4, r=armAngle*Math.PI/180;
+ const cx=318+29*Math.cos(r)+26*Math.sin(r),cy=16+29*Math.sin(r)-26*Math.cos(r);
+ set('#ms-main-hg','transform',`translate(${cx.toFixed(3)} ${cy.toFixed(3)}) scale(.43) translate(-125 -70)`);
+ if(contactType==='mercury')set('#ms-arm','transform','rotate('+armAngle.toFixed(3)+' 318 16)');
+ const center=125+angle*1.35, a=center-44,b=center+44;
+ const surface=72+3*(1-Math.abs(angle)/25);
+ const pool=`M${a} 120V${surface+7}Q${a} ${surface} ${a+7} ${surface}H${b-7}Q${b} ${surface} ${b} ${surface+7}V120Z`;
+ set('#ms-hg-pool','d',pool);
+ set('#ms-mini-mercury','d',pool);
+ hgCurrent=angle;
+}
+function moveHg(target,show){
+ if(hgTarget===target&&show)return;
+ hgTarget=target;
+ const serial=++hgSerial;
+ if(hgFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(hgFrame);
+ if(hgCurrent===null||!show||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){drawHg(target);return;}
+ const start=hgCurrent;
+ let t0=null;
+ function frame(now){
+  if(serial!==hgSerial)return;
+  if(t0===null)t0=now;
+  const u=Math.min(1,(now-t0)/540),ease=u*u*(3-2*u);
+  drawHg(start+(target-start)*ease);
+  if(u<1)hgFrame=requestAnimationFrame(frame);else hgFrame=0;
+ }
+ hgFrame=requestAnimationFrame(frame);
+}
+const y=v=>414-1.6*v;
+function update(reset=false){
+ const l=+level.value, s=+point.value, high=mode==='high';
+ const upper=high?s:s+5, lower=high?s-5:s;
+ if(reset)attracted=l>=upper;
+ else if(l>=upper)attracted=true;else if(l<=lower)attracted=false;
+ const alarm=high?attracted:!attracted;
+ const ly=y(l), sy=y(s), my=184-1.6*upper, fy=404-1.6*l, sleeve=184-1.6*l;
+ set('#ms-tankwater','y',ly);set('#ms-tankwater','height',423-ly);
+ set('#ms-cagewater','y',ly);set('#ms-cagewater','height',422-ly);
+ set('#ms-waterline1','d','M15 '+ly+'H129');set('#ms-waterline2','d','M199 '+ly+'H263');
+ set('#ms-moving','transform','translate(0 '+(-1.6*l)+')');
+ set('#ms-setline','d','M15 '+sy+'H197');set('#ms-setlabel','y',sy-5);
+ $('#ms-setlabel').textContent='SP '+s+'%';
+ set('#ms-sleevelead','d','M226 '+sleeve+'H190L181 '+Math.max(33,sleeve));
+ set('#ms-sleevetext','y',Math.max(33,sleeve)+4);
+ set('#ms-floatlead','d','M257 '+fy+'H290');set('#ms-floatlabel','y',fy+5);
+ set('#ms-assembly','transform','translate(0 '+my+')');
+ const angle=attracted?0:20;
+ const mercury=contactType==='mercury';
+ root.classList.toggle('hg-mode',mercury);
+ $('#ms-micro-detail').toggleAttribute('hidden',mercury);
+ $('#ms-hg-detail').toggleAttribute('hidden',!mercury);
+ set('#ms-fixed-micro','visibility',mercury?'hidden':'visible');
+ set('#ms-main-hg','visibility',mercury?'visible':'hidden');
+ set('#ms-plunger','x',attracted?351:347);
+ set('#ms-mini-contact','d',attracted?'M362 -5L382 -13':'M362 -5L382 2');
+ moveMicro(attracted,!mercury);
+ const hgAngle=attracted?-25:25;
+ moveHg(hgAngle,mercury);
+ $('#ms-hg-state').textContent=attracted?'5–6 CLOSED · 5–4 OPEN':'5–4 CLOSED · 5–6 OPEN';
+ $('#ms-circuit-title').textContent=mercury?'Mercury · SPDT':'Microswitch · SPDT';
+ $('#ms-comlabel').textContent=mercury?'5':'COM';
+ $('#ms-nolabel').textContent=mercury?'6':'NO';
+ $('#ms-nclabel').textContent=mercury?'4':'NC';
+ if(!mercury)set('#ms-arm','transform','rotate('+angle+' 318 16)');
+ const start=attracted?320:315;
+ let sp='M'+start+' 20H'+(start+4);
+ for(let i=0;i<10;i++)sp+='L'+(start+4+(i+1)*(359-start-4)/10)+' '+(i%2?25:15);
+ sp+='L365 20';set('#ms-spring','d',sp);
+ set('#ms-contact','d',attracted?'M85 67L174 42':'M85 67L174 94');
+ $('#ms-no').textContent=attracted?'CLOSED':'OPEN';
+ $('#ms-nc').textContent=attracted?'OPEN':'CLOSED';
+ $('#ms-levelval').textContent=l+'%';$('#ms-spval').textContent=s+'%';
+ $('#ms-resetval').textContent=(high?lower:upper)+'%';
+ $('#ms-magstate').textContent=attracted?'Magnet Attracted':'Magnet Released';
+ $('#ms-alarm').textContent=alarm?(high?'HIGH LEVEL ALARM':'LOW LEVEL ALARM'):'NORMAL';
+ $('#ms-alarm').classList.toggle('active',alarm);
+}
+level.addEventListener('input',()=>update());point.addEventListener('input',()=>update(true));
+for(const b of root.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{
+ mode=b.dataset.mode;point.value=mode==='high'?70:30;
+ for(const x of root.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',String(x===b));
+ update(true);
+});
+for(const b of root.querySelectorAll('[data-type]'))b.addEventListener('click',()=>{
+ contactType=b.dataset.type;
+ for(const x of root.querySelectorAll('[data-type]'))x.setAttribute('aria-pressed',String(x===b));
+ update();
+});
+update(true);
+})();
+</script>
+
+</body></html>
