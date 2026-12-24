@@ -178,7 +178,13 @@ for(const y of [283,355,426]){const g=add(q('burners'),'g',{transform:'translate
 for(const e of q('gaspaths').querySelectorAll('path'))lines.push({e,category:'gas'});lines.push({e:q('stack'),category:'gas'},{e:q('mixed-out'),category:'steam'});
 for(const [id,category] of [['inletpaths','inletgas'],['bypasspaths','bypassgas'],['boilerinpaths','gas']])for(const e of q(id).querySelectorAll('path'))lines.push({e,category});
 function clearInterlock(){q('interlock').hidden=true;q('interlock').textContent='';}
-q('guillotine').addEventListener('change',()=>{clearInterlock();if(q('guillotine').value==='closed')q('diverter').value='bypass';});
+q('guillotine').addEventListener('change',()=>{
+ if(q('guillotine').value==='closed'&&q('diverter').value==='boiler'){
+  q('guillotine').value='open';
+  q('interlock').textContent='INTERLOCK — Guillotine cannot close: diverter damper is still routing gas to the boiler. Select BYPASS first.';
+  q('interlock').hidden=false;
+ }else clearInterlock();
+});
 q('diverter').addEventListener('change',()=>{
  if(q('guillotine').value==='closed'&&q('diverter').value==='boiler'){
   q('diverter').value='bypass';
