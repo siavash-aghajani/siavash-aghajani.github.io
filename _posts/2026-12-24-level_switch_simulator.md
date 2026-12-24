@@ -13,12 +13,22 @@ redirect_from:
 # level switch
 
 <iframe
-  src="/assets/simulations/magnetrol-level-switch.html"
-  title="Level Switch Simulator"
-  loading="lazy"
-  style="width: 100%; height: 900px; border: 0;">
+  id="level-switch-frame"
+  src="/assets/simulators/magnetrol.html"
+  width="100%"
+  height="1000"
+  scrolling="no"
+  style="border:0;"
+  onload="
+    const f = this;
+    const b = f.contentDocument.body;
+    const fit = () => {
+      f.style.height = (b.offsetHeight + 20) + 'px';
+    };
+    fit();
+    new ResizeObserver(fit).observe(b);
+  ">
 </iframe>
-
 
 <style>
 @media (max-width: 620px) {
