@@ -14,7 +14,7 @@ redirect_from:
 
 <iframe
   id="level-switch-frame"
-  src="/assets/simulations/magnetrol.html"
+  src="/assets/simulations/magnetrol-level-switch.html"
   width="100%"
   height="1000"
   scrolling="no"
