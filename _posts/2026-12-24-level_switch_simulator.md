@@ -14,7 +14,7 @@ redirect_from:
 
 <iframe
   id="level-switch-frame"
-  src="/assets/simulators/magnetrol.html"
+  src="/assets/simulations/magnetrol.html"
   width="100%"
   height="1000"
   scrolling="no"
@@ -26,8 +26,7 @@ redirect_from:
       f.style.height = (b.offsetHeight + 20) + 'px';
     };
     fit();
-    new ResizeObserver(fit).observe(b);
-  ">
+    new ResizeObserver(fit).observe(b);">
 </iframe>
 
 <style>
