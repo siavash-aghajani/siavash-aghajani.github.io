@@ -194,7 +194,7 @@ const root=document.getElementById('magnetrol-demo');
 const $=s=>root.querySelector(s), set=(id,attr,v)=>$(id).setAttribute(attr,v);
 const level=$('#ms-level'), point=$('#ms-setpoint');
 let mode='high', contactType='micro', attracted=false;
-let hgCurrent=null,hgTarget=null,hgFrame=0,hgSerial=0;
+let hgCurrent=null,hgTarget=null,hgFrame=0,hgSerial=0,hgWasVisible=false;
 let microAngle=null,microTarget=null,microSerial=0;
 const releasedAngle=Math.asin(11/76)*180/Math.PI, pressedAngle=Math.asin(-22/76)*180/Math.PI;
 function drawMicro(angle){
@@ -235,11 +235,12 @@ function drawHg(angle){
  hgCurrent=angle;
 }
 function moveHg(target,show){
- if(hgTarget===target&&show)return;
+ if(hgTarget===target&&show&&hgWasVisible)return;
+ hgWasVisible=show;
  hgTarget=target;
  const serial=++hgSerial;
  if(hgFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(hgFrame);
- if(hgCurrent===null||!show||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){drawHg(target);return;}
+ if(hgCurrent===null||!show){drawHg(target);return;}
  const start=hgCurrent;
  let t0=null;
  function frame(now){
