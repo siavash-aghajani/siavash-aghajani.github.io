@@ -1647,7 +1647,7 @@ body{background:#f4f7fa!important;}
 #deaerator-demo .diagram{width:100%;display:block}
 #deaerator-demo .diagram text{font-family:Arial,sans-serif;fill:var(--foreground);font-size:21px;font-weight:500}
 #deaerator-demo .diagram .small{font-size:19px}
-#deaerator-demo .flow{fill:none;stroke-dasharray:10 12;stroke-linecap:round;animation:da-flow 1s linear infinite}
+#deaerator-demo .flow{fill:none;stroke-dasharray:10 12;stroke-linecap:round;animation:none}
 #deaerator-demo .pipe{fill:none;stroke:var(--metal);stroke-width:14;stroke-linejoin:round;stroke-linecap:round;opacity:.65}
 #deaerator-demo .pipe-core{fill:none;stroke:#dbe8f0;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
 #deaerator-demo .shell{fill:url(#da-metal);stroke:var(--metal);stroke-width:3}
@@ -1661,9 +1661,9 @@ body{background:#f4f7fa!important;}
 #deaerator-demo .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px}
 #deaerator-demo .legend span{display:inline-flex;gap:7px;align-items:center}
 #deaerator-demo .legend i{width:22px;border-top:3px dashed;display:inline-block}
-@keyframes da-flow{to{stroke-dashoffset:-44}}
+
 @media(max-width:480px){#deaerator-demo .control-grid{grid-template-columns:1fr}#deaerator-demo .readings{gap:4px}#deaerator-demo .diagram text{font-size:25px}#deaerator-demo .diagram .small{font-size:24px}}
-@media(prefers-reduced-motion:reduce){#deaerator-demo .flow{animation:none}}
+
 #deaerator-demo .viz-row,
 #deaerator-demo .viz-row label,
 #deaerator-demo .viz-row span,
@@ -1823,7 +1823,20 @@ for(let y of [205,252,299])for(let i=0;i<5;i++){let x=255+i*28;down.push(add(q('
 for(let i=0;i<18;i++)gas.push(add(q('head-gas'),'circle',{r:i%3===0?3.5:2.5,fill:'var(--gas)',opacity:.5}));
 for(let i=0;i<18;i++)tankGas.push(add(q('tank-gas'),'circle',{r:3,fill:'var(--gas)',opacity:.7}));
 let level=.5, heat=.95, residual=.1, time=0, angle=0, last=performance.now(), report=0;
-const set=(el,name,v)=>el.setAttribute(name,v), flows=(el,v,base=4)=>{set(el,'opacity',v>.005?Math.min(1,.35+v):0);set(el,'stroke-width',1+base*v);el.style.animationDuration=Math.max(.35,1.8-1.4*v)+'s'};
+const set=(el,name,v)=>el.setAttribute(name,v);
+const flowPhase=new WeakMap();
+let flowDt=0;
+const flows=(el,v,base=4)=>{
+  set(el,'opacity',v>.005?Math.min(1,.35+v):0);
+  set(el,'stroke-width',1+base*v);
+  const pattern=el.getAttribute('stroke-dasharray')||'10 12';
+  const cycle=pattern.trim().split(/[ ,]+/).reduce((sum,n)=>sum+Number(n),0)||22;
+  const phase=((flowPhase.get(el)||0)+flowDt*(24+65*clamp(v)))%cycle;
+  flowPhase.set(el,phase);
+  el.style.setProperty('stroke-dasharray',pattern);
+  el.setAttribute('stroke-dashoffset',(-phase).toFixed(3));
+  el.style.setProperty('stroke-dashoffset',(-phase).toFixed(3)+'px','important');
+};
 let integral=.5, demand=.5, branch='B', signal=100-50*.5/.65, lastFeed=.5;
 const kp=2.8, ki=.10;
 const mode=q('mode');
@@ -1836,7 +1849,7 @@ mode.addEventListener('change',()=>{
  }else q('feed').value=signal.toFixed(1);
 });
 const frame=now=>{
- const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+ const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;flowDt=dt;
  let out=+q('out').value/100,s=.75,v=1;
  // Illustrative capacities: condensate branch 65%, DM branch 115% of normalized demand (illustrative reserve).
  if(mode.value==='auto'){
