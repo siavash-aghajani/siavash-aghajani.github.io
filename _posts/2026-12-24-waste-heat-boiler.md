@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "level switch simulator"
-description: "simulate two types of level switch-mercury switch and microswitch"
+title: "waste heat boiler simulator"
+description: "simulate waste heat boiler"
 categories: [simulation]
 tags: [simulation, instrumentation]
 redirect_from:
