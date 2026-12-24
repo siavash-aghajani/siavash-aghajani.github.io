@@ -17,7 +17,7 @@ redirect_from:
 
 <iframe
   id="whb-frame"
-  src="/assets/simulation/waste-heat-boiler.html"
+  src="/assets/simulations/waste-heat-boiler.html"
   title="Waste Heat Boiler Simulator"
   width="100%"
   height="950"
