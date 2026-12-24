@@ -14,7 +14,7 @@ redirect_from:
 
 <iframe
   id="magnetrol-simulator"
-  src="/assets/simulators/magnetrol-level-switch.html"
+  src="/assets/simulations/magnetrol-level-switch.html"
   title="Magnetrol Level Switch Simulator"
   loading="lazy"
   style="width: 100%; height: 720px; border: 0;">
