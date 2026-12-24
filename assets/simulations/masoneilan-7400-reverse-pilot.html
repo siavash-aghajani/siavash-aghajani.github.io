@@ -1,127 +1,120 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Masoneilan 7400 — Reverse Pilot</title>
+<html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Masoneilan 7400 — Reverse Pilot</title><style>body{margin:0;background:#f2f5f6;}*{box-sizing:border-box}</style></head><body>
+<div id="mas-pilot-pair">
 <style>
-:root{color-scheme:light;--ink:#172731;--muted:#60717d;--line:#dce4e8;--blue:#38bdf8;--out:#2563eb;--exh:#ea580c}
-*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.65 Tahoma,Arial,sans-serif}
-main{max-width:1100px;margin:auto;padding:24px}header{display:flex;flex-direction:column;gap:3px;margin-bottom:17px}
-h1{font:700 clamp(20px,4vw,32px)/1.2 Arial,sans-serif;margin:0;direction:ltr;text-align:left;letter-spacing:-.03em}
-header p{margin:0;color:var(--muted);font-size:13px;text-align:left}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;direction:ltr;align-items:start}
-.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;box-shadow:0 3px 14px #23374b08}
-.figure{padding:9px 10px 12px}.figure svg{width:100%;height:auto;display:block;background:#f9fbfc;border-radius:8px;direction:ltr}.controls{direction:rtl}
-.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font:600 12px Arial,sans-serif;margin-top:12px}
-.key{display:inline-flex;gap:6px;align-items:center}.key i{width:22px;border-top:3px dashed var(--color)}
-.controlhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-#reading{font:700 29px Arial,sans-serif;color:#075985;direction:ltr}
-input[type=range]{width:100%;accent-color:#147faa;direction:ltr;height:30px;margin:0}
-.scale{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font:12px Arial,sans-serif}
-.presets{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:18px 0 22px;direction:ltr}
-button{border:1px solid #cbd9df;border-radius:7px;background:white;color:#233c4b;padding:10px 5px;cursor:pointer;font:600 13px Arial,sans-serif}button:hover{background:#e8f4fa}button[aria-pressed=true]{background:#075985;color:white;border-color:#075985}button:focus-visible,input:focus-visible{outline:2px solid #167dad;outline-offset:3px}
-.metric{padding:13px 0;border-top:1px solid #e7ecef}.metric-head{display:flex;justify-content:space-between;direction:ltr;font:600 13px Arial,sans-serif;margin-bottom:9px}.metric-head output{font-size:18px}
-.bar{height:8px;background:#e7edf0;border-radius:10px;overflow:hidden;direction:ltr}.bar>span{display:block;height:100%;width:0;border-radius:inherit;transition:width .12s}
-#outbar{background:var(--out)}#exhbar{background:var(--exh)}#outval{color:var(--out)}#exhval{color:var(--exh)}
-.toggle{display:flex;align-items:center;gap:7px;font-size:13px;margin:14px 0}
-.flow{stroke-dasharray:10 6;stroke-linecap:butt;stroke-linejoin:round;fill:none}
-@media(prefers-reduced-motion:reduce){.bar>span{transition:none}}
-@media(max-width:720px){main{padding:12px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:13px}.figure{padding:7px}.controls{padding:15px}header{margin-bottom:12px}}
-</style>
-</head>
-<body><main>
-<header><h1>Masoneilan 7400 — Reverse Pilot</h1><p>Interactive pneumatic positioner model</p></header>
-<div class="layout">
-<section class="panel figure" aria-label="نمای شماتیک پایلوت">
-<svg id="diagram" viewBox="0 0 360 310" role="img" aria-label="Bellows, Bell Crank and Reverse pilot cross-section"></svg>
-<div class="legend"><span class="key"><i style="--color:#0284c7"></i>INSTRUMENT AIR</span><span class="key"><i style="--color:#38bdf8"></i>SUPPLY</span><span class="key"><i style="--color:#2563eb"></i>OUT</span><span class="key"><i style="--color:#ea580c"></i>EXH</span></div>
-</section>
-<section class="panel controls">
-<div class="controlhead"><label for="pressure">سیگنال ورودی</label><output id="reading" for="pressure">3 PSI</output></div>
-<input type="range" id="pressure" min="3" max="15" step="0.1" value="3" aria-label="فشار سیگنال ورودی بر حسب PSI">
-<div class="scale"><span>3 PSI</span><span>9 PSI</span><span>15 PSI</span></div>
-<div class="presets" role="group" aria-label="مقادیر آماده فشار">
-<button data-p="3">3</button><button data-p="6">6</button><button data-p="9">9</button><button data-p="12">12</button><button data-p="15">15</button>
-</div>
-<div class="metric"><div class="metric-head"><span>OUT</span><output id="outval"></output></div><div class="bar"><span id="outbar"></span></div></div>
-<div class="metric"><div class="metric-head"><span>EXH</span><output id="exhval"></output></div><div class="bar"><span id="exhbar"></span></div></div>
-<label class="toggle"><input type="checkbox" id="motion" checked> حرکت خط‌چین‌های هوا</label>
-</section>
-</div>
-</main>
-<script>
-(()=>{'use strict';
-const DIRECT=false;
-const root=document;
-const $=id=>root.querySelector('#'+id);
-const clamp=v=>Math.max(0,Math.min(1,v));
-const num=v=>Number(v.toFixed(3));
-const rect=(x,y,w,h,fill,extra='')=>`<rect x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" fill="${fill}" ${extra}/>`;
-const path=(d,attr)=>`<path d="${d}" ${attr}/>`;
-function flow(d,color,v=1){return v>0?path(d,`class="flow" stroke="${color}" stroke-width="${num(.8+3.7*v)}" opacity="${num(.25+.75*v)}"`):''}
-function spring(end){return path('M41 150 '+Array.from({length:14},(_,i)=>'L'+num(41+(end-41)*(i+1)/14)+' '+(i%2===0?194:149)).join(' '),'stroke="#b8c2cb" stroke-width="2.6" fill="none" stroke-linejoin="round"')}
-function render(p){
- const t=(p-3)/12,d=(DIRECT?30:19)*t,x=117+d;
- // Rigid link rotates about the fixed pivot (207,12).
- // Its contact face x=270 follows the moving needle at y=167.
- const contactX=63+d,contactY=155;
- const angle=Math.atan2(contactY,contactX)-Math.acos(63/Math.hypot(contactX,contactY));
- const bellowsTravel=-45*Math.tan(angle);
- const o=DIRECT?clamp((x-122)/25):1-t;
- const e=DIRECT?clamp((158-x-16)/25):t;
- let s=`<defs>
- <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edd5a1"/><stop offset=".5" stop-color="#bf9553"/><stop offset="1" stop-color="#876030"/></linearGradient>
- <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset=".5" stop-color="#b5bdc6"/><stop offset="1" stop-color="#65717e"/></linearGradient>
- </defs><g transform="translate(0 26)">`;
- s+=flow('M17 12V57H45','#0284c7')+rect(45,35,18,44,'url(#steel)','rx="3"')+rect(61,40,142+bellowsTravel,34,'#59646d');
- for(let i=0;i<10;i++)s+=rect(64+i*(14+bellowsTravel/10),35,9,44,'#303941','rx="3" stroke="#687681"');
- s+=rect(201+bellowsTravel,35,8,44,'url(#steel)','rx="2"');
- s+='<path d="M32 57H43" stroke="#0284c7" stroke-width="2.5" fill="none"/><path d="M48 57L39 52V62Z" fill="#0284c7"/>';
- s+=`<g transform="rotate(${num(angle*180/Math.PI)} 207 12)">`+path('M207 12 L309 10 L285 101 L280 193 L270 193 L270 164 L207 60 Z','fill="url(#steel)" stroke="#74818b" stroke-width="2"')+'</g>';
- s+='<circle cx="207" cy="12" r="6" fill="#64748b" stroke="#c4cbd0"/>';
- s+=rect(23,119,237,105,'url(#brass)','rx="6" stroke="#866337"')+rect(40,133,200,77,'#35414b','rx="2"')+rect(240,126,20,91,'url(#brass)','rx="3" stroke="#96733e"')+rect(239,160,22,24,'#35414b');
- s+=path('M40 172 H17 V244','stroke="#35414b" stroke-width="16" stroke-linejoin="round" fill="none"');
- if(DIRECT){
-  s+=rect(122,207,36,39,'#35414b')+spring(85+d);
-  s+=`<g transform="translate(${num(d)} 0)">`+path('M87 172 L102 156 H117 V133 H133 V210 H117 V188 H102Z','fill="url(#steel)" stroke="#526273" stroke-width="1.2"')+rect(133,165,137,13,'url(#steel)','rx="2" stroke="#526273"')+'</g>';
-  s+=flow('M140 245V224','#38bdf8');
-  if(o>0)s+=flow(`M140 225 H${num(122+12.5*o)} V199 H46 L40 172 H17 V245`,'#60a5fa',o);
-  if(e>0)s+=flow(`M140 225 H${num(158-12.5*e)} V199 H231 V181 H260 L278 208`,'#f97316',e);
- }else{
-  s+=rect(155,207,19,39,'#35414b')+path('M125 133H140V143H185V133H200V159H125Z M125 185H155V200H140V210H125Z M174 185H200V210H185V200H174Z','fill="url(#brass)" stroke="none"')+spring(80+d);
-  s+=`<g transform="translate(${num(d)} 0)">`+path('M81 172 L94 153 H106 V166 H200 V154 H210 V166 H270 V177 H210 V190 H200 V177 H106 V191 H94Z','fill="url(#steel)" stroke="#55616d" stroke-width="1.2"')+'</g>';
-  s+=flow('M164 245V181','#38bdf8');
-  if(o>0){s+=flow(`M164 181 H${num(115.5+d/2)} V202 H45`,'#60a5fa',o)+flow('M45 202L40 172H17V245','#60a5fa',o);}
-  // Schematic internal exhaust path, continuous with the existing exterior exhaust.
-  if(e>0)s+=flow(`M164 181 H${num(200+d/2)} V202 H231 L239 181 H262 L269 190 L282 214`,'#f97316',e);
- }
- s+=`<g font-family="Arial,sans-serif" font-size="12" font-weight="bold"><text x="${DIRECT?140:164}" y="265" text-anchor="middle" fill="#0284c7">SUPPLY</text><text x="17" y="265" fill="#2563eb">OUT</text><text x="280" y="232" fill="#c2410c">EXH</text><text x="140" y="108" text-anchor="middle" fill="#334155">${DIRECT?'Direct Pilot':'Reverse Pilot'}</text></g></g><path d="M140 23V56 M280 23V36" stroke="#94a3b8" stroke-width="1.2" fill="none"/><g fill="#273944" font-family="Arial,sans-serif" font-size="13" font-weight="bold"><text x="140" y="17" text-anchor="middle">Bellows</text><text x="280" y="17" text-anchor="middle">Bell Crank</text></g><g fill="#0369a1" font-family="Arial,sans-serif" text-anchor="middle"><text x="43" y="13" font-size="11.5" font-weight="bold">Instrument Air</text><text x="43" y="26" font-size="10.5">${p.toFixed(1)} PSI</text></g>`;
- $('diagram').innerHTML=s;
- updateFlowPaths();
- $('reading').textContent=p.toFixed(1)+' PSI';
- $('outval').textContent=Math.round(o*100)+'%'; $('exhval').textContent=Math.round(e*100)+'%';
- $('outbar').style.width=(o*100)+'%';$('exhbar').style.width=(e*100)+'%';
+#mas-pilot-pair{--foreground:#172731;--muted-foreground:#60717d;--background:#f9fbfc;max-width:680px;margin:0 auto;padding:12px;box-sizing:border-box;font:15px/1.5 Tahoma,Arial,sans-serif}
+#mas-pilot-pair h3{margin:0;font:600 19px Arial,sans-serif}
+#mas-pilot-pair .form-range{width:100%;margin:0;accent-color:#147faa;min-height:32px}
+#mas-pilot-pair .text-small{font-size:12px}
+#mas-pilot-pair .tabular-nums{font-variant-numeric:tabular-nums;font-weight:600}
+#mas-pilot-pair{--supply:#38bdf8;--out:#60a5fa;--exh:#fb923c;--signal:#38bdf8;color:var(--foreground);display:grid;gap:16px}
+#mas-pilot-pair .pilot-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+#mas-pilot-pair .pilot-unit{display:grid;gap:6px;min-width:0}
+#mas-pilot-pair .pilot-unit svg{display:block;width:100%;height:auto;background:var(--background);border-radius:8px}
+#mas-pilot-pair .pilot-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;direction:ltr}
+#mas-pilot-pair .scale{display:flex;justify-content:space-between;direction:ltr}
+#mas-pilot-pair .air-key{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;direction:ltr}
+#mas-pilot-pair .air-key span{display:inline-flex;align-items:center;gap:5px}
+#mas-pilot-pair .air-key i{width:24px;border-top:3px dashed var(--k)}
+#mas-pilot-pair .air-flow{fill:none;stroke-dasharray:8 5;stroke-linecap:butt;stroke-linejoin:round;}
 
- for(const b of root.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',String(Number(b.dataset.p)===p));
-}
-$('pressure').addEventListener('input',e=>render(Number(e.target.value)));
-for(const b of root.querySelectorAll('[data-p]'))b.addEventListener('click',()=>{$('pressure').value=b.dataset.p;render(Number(b.dataset.p));});
-// Animate SVG attributes directly, independently of CSS animation preferences.
-let flowPaths=[], phase=0, previousTime=null;
-function updateFlowPaths(){
- flowPaths=Array.from($('diagram').querySelectorAll('path.flow'));
- for(const item of flowPaths)item.setAttribute('stroke-dashoffset',phase.toFixed(2));
-}
-function animateFlow(now){
- if(previousTime!==null && $('motion').checked){
-  phase=(phase-Math.min(100,Math.max(0,now-previousTime))*0.036)%16;
-  for(const item of flowPaths)item.setAttribute('stroke-dashoffset',phase.toFixed(2));
+@media(max-width:680px){#mas-pilot-pair .pilot-grid{grid-template-columns:1fr}}
+
+</style>
+<div class="pilot-grid">
+<section class="pilot-unit" data-direct="0">
+<div class="pilot-heading"><h3>Reverse Pilot</h3><span class="tabular-nums read">9.0 PSI</span></div>
+<svg viewBox="0 0 360 299" role="img" aria-label="Reverse pilot cross-section"></svg>
+<label for="mas-p-rev" dir="rtl">سیگنال ابزار دقیق</label>
+<input id="mas-p-rev" class="form-range" type="range" min="3" max="15" step=".1" value="9" dir="ltr"/>
+<div class="scale text-small"><span>3 PSI</span><span>9 PSI</span><span>15 PSI</span></div>
+</section>
+</div>
+<div class="air-key text-small"><span><i style="--k:var(--signal)"></i>INSTRUMENT AIR</span><span><i style="--k:var(--supply)"></i>SUPPLY</span><span><i style="--k:var(--out)"></i>OUT</span><span><i style="--k:var(--exh)"></i>EXH</span></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('mas-pilot-pair');
+const n=v=>Number(v.toFixed(3));
+const rect=(x,y,w,h,fill,extra='')=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill}" ${extra}/>`;
+const path=(d,attr)=>`<path d="${d}" ${attr}/>`;
+const flow=(d,c,v=1)=>v>.015?path(d,`class="air-flow" stroke="${c}" stroke-width="${n(1.7+4.0*v)}" opacity="${n(.72+.28*v)}" stroke-dasharray="8 5" stroke-dashoffset="0" fill="none" stroke-linecap="butt" stroke-linejoin="round"`):'';
+const lab=(x,y,str,extra='')=>`<text x="${x}" y="${y}" ${extra}>${str}</text>`;
+const spring=end=>path('M42 150 '+Array.from({length:14},(_,i)=>'L'+n(42+(end-42)*(i+1)/14)+' '+(i%2===0?194:149)).join(' '),'stroke="#b8c2cb" stroke-width="2.4" fill="none" stroke-linejoin="round"');
+function render(unit){
+ const direct=unit.dataset.direct==='1', p=+unit.querySelector('input').value,t=(p-3)/12,d=(direct?30:19)*t;
+ const o=direct?t:1-t,e=1-o;
+ const tag=direct?'mpd':'mpr', brass='url(#'+tag+'b)',steel='url(#'+tag+'s)',dark='#35414b';
+ const a=Math.atan2(155,63+d)-Math.acos(63/Math.hypot(63+d,155)), travel=-45*Math.tan(a);
+ let s=`<defs><linearGradient id="${tag}b" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#edd5a1"/><stop offset=".5" stop-color="#bf9553"/><stop offset="1" stop-color="#876030"/></linearGradient><linearGradient id="${tag}s" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#eef2f5"/><stop offset=".5" stop-color="#b5bdc6"/><stop offset="1" stop-color="#65717e"/></linearGradient></defs><g transform="translate(0 26)">`;
+ // Bellows and rigid bell crank, original orientation.
+ s+=flow('M17 12V57H45','#38bdf8')+rect(45,35,18,44,steel,'rx="3"')+rect(61,40,142+travel,34,'#59646d');
+ for(let i=0;i<10;i++)s+=rect(64+i*(14+travel/10),35,9,44,'#303941','rx="3" stroke="#687681"');
+ s+=rect(201+travel,35,8,44,steel,'rx="2"');
+ // Body, fixed cap, washer and radial exhaust bore beneath hex cap.
+ s+=rect(23,119,221,105,brass,'rx="6" stroke="#866337"')+rect(40,133,200,77,dark,'rx="2"');
+ s+=rect(224,123,17,10,brass,'stroke="#96733e"')+rect(224,210,17,13,brass,'stroke="#96733e"');
+ s+=rect(240,128,3,88,'#9b7950')+path('M243 125H253L261 133V211L253 219H243Z',`fill="${brass}" stroke="#96733e"`);
+ s+=rect(239,165,23,13,dark);
+ // Radial exhaust hole exits the lower wall of the collar, not along the plunger stem.
+ s+=rect(227,204,13,22,dark,'rx="2"')+rect(229,219,9,9,dark,'rx="2"');
+ s+=path('M40 172H17V244','stroke="#35414b" stroke-width="16" stroke-linejoin="round" fill="none"');
+ if(direct){
+  s+=rect(117,207,46,19,dark)+rect(131,224,18,20,dark)+spring(85+d);
+  // Fixed annular exhaust seat; the moving cone meets both lips on return.
+  s+=path('M183 133H190V159.923L183 154Z M183 190L190 183.538V210H183Z',`fill="${brass}"`);
+  s+=`<g transform="translate(${n(d)} 0)">`+path('M87 172L103 154H117V133H133V154H153L166 165H268Q270 165 270 167V176Q270 178 268 178H166L153 190H133V210H117V190H103Z',`fill="${steel}" stroke="#526273" stroke-width=".65"`)+'</g>';
+  s+=flow('M140 244V220','#38bdf8');
+  if(o>.025){
+   const xl=(117+117+d)/2;
+   s+=flow(`M140 220H${n(xl)}V199H46L40 172H17V249`,'#60a5fa',o);
+  }
+  if(e>.025){
+   const xr=(133+d+163)/2, g0=(153+d+183)/2;
+   const plugLower=x=>190-12*Math.max(0,Math.min(1,(x-(153+d))/13));
+   const y1=(190+plugLower(183))/2, y2=(183.538+plugLower(190))/2;
+   s+=flow(`M140 220H${n(xr)}V199H${n(g0)}L183 ${n(y1)} L190 ${n(y2)} L204 181.5H233.5V226L233.5 245`,'#fb923c',e);
+  }
+ }else{
+  s+=rect(155,207,19,37,dark);
+  // Cage with two opposed annular seats; fixed parts stay separate from the moving plug.
+  s+=path('M125 133H140V143H185V133H200V159H125Z M125 185H155V200H140V210H125Z M174 185H200V210H185V200H174Z',`fill="${brass}"`);
+  s+=spring(80+d);
+  s+=`<g transform="translate(${n(d)} 0)">`+path('M81 172L94 153H106V166H200V154H210V166H268Q270 166 270 168V175Q270 177 268 177H210V190H200V177H106V191H94Z',`fill="${steel}" stroke="#55616d" stroke-width=".65"`)+'</g>';
+  s+=flow('M164.5 244V181','#38bdf8');
+  if(o>.025){
+   const xl=(106+d+125)/2;
+   s+=flow(`M164.5 181H${n(xl)}V202H45L40 172H17V249`,'#60a5fa',o);
+  }
+  if(e>.025){
+   const xr=(200+200+d)/2;
+   s+=flow(`M164.5 181H${n(xr)}V202H233.5V226L233.5 245`,'#fb923c',e);
+  }
  }
- previousTime=now;
- requestAnimationFrame(animateFlow);
+ s+=`<g transform="rotate(${n(a*180/Math.PI)} 207 12)">`+path('M207 12L309 10L285 101L280 193L270 193L270 164L207 60Z',`fill="${steel}" stroke="#74818b" stroke-width="1.5"`)+'</g>';
+ s+='<circle cx="207" cy="12" r="6" fill="#64748b" stroke="#c4cbd0"/>';
+ s+=`<g font-family="Arial,sans-serif" font-size="12" font-weight="500" fill="var(--foreground)">${lab(17,263,'OUT','fill="var(--foreground)"')}${lab(direct?140:164,263,'SUPPLY','text-anchor="middle" fill="var(--foreground)"')}${lab(234,263,'EXH','text-anchor="middle" fill="var(--foreground)"')}</g></g>`;
+ s+=path('M140 23V56 M280 23V36','stroke="var(--muted-foreground)" stroke-width="1" fill="none"');
+ s+=`<g fill="var(--foreground)" font-family="Arial,sans-serif" font-size="12" font-weight="500">${lab(140,17,'Bellows','text-anchor="middle"')}${lab(280,17,'Bell Crank','text-anchor="middle"')}${lab(43,13,'Instrument Air','text-anchor="middle" fill="var(--foreground)"')}</g>`;
+ const svg=unit.querySelector('svg');
+ svg.innerHTML=s;
+ const flows=Array.from(svg.querySelectorAll('.air-flow'));
+ for(const f of flows){f.parentNode.appendChild(f);f.setAttribute('stroke-dashoffset',phase);}
+ unit.querySelector('.read').textContent=p.toFixed(1)+' PSI';
 }
-$('motion').addEventListener('change',()=>{previousTime=null;});
-render(Number($('pressure').value));
-requestAnimationFrame(animateFlow);
+let phase=0, previous=null;
+for(const unit of root.querySelectorAll('.pilot-unit')){
+ unit.querySelector('input').addEventListener('input',()=>render(unit));
+ render(unit);
+}
+function animate(now){
+ if(previous!==null) phase=(phase-Math.min(100,now-previous)*0.043)%26;
+ previous=now;
+ for(const f of root.querySelectorAll('.air-flow')) f.setAttribute('stroke-dashoffset',phase.toFixed(2));
+ requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
 })();
-</script></body></html>
+</script>
+
+</body></html>
