@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Drum Level Control Simulator | Single and Three Element</title>
+<meta name="description" content="Interactive waste heat boiler steam drum level control simulator with single-element and three-element control, FT151, LT152, FIC155, FV155 and adjustable steam demand.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-width:0;background:#f4f7fa;color:#172735;color-scheme:light;font:16px/1.45 Arial,Helvetica,sans-serif}
+body{max-width:1120px;margin:auto}
+h2{font-size:clamp(17px,2.4vw,25px);margin:0;font-weight:600}
+.form-select{font:inherit;min-height:38px;max-width:100%;width:100%;padding:6px 12px;border-radius:6px}
+.form-range{display:block;appearance:none;-webkit-appearance:none;height:30px;margin:0;padding:0;cursor:pointer}
+.form-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;background:#121212;border:1px solid #121212;border-radius:50%}
+.form-range::-moz-range-thumb{width:17px;height:17px;background:#121212;border:1px solid #121212;border-radius:50%}
+@media(max-width:500px){#drum152 .live{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="drum152" lang="en" dir="ltr">
+<style>
+#drum152{background:#f4f7fa;color:#172735;color-scheme:light;padding:12px;border-radius:10px;display:grid;gap:12px}
+#drum152 h2,#drum152 label,#drum152 output,#drum152 strong,#drum152 select{color:#172735!important;-webkit-text-fill-color:#172735;opacity:1}
+#drum152 .drumdiagram{width:100%;height:auto;display:block}
+#drum152 .drumdiagram text{font:500 17px Arial,sans-serif;fill:#172735}
+#drum152 .drumdiagram .sm{font-size:14px}
+#drum152 .drumdiagram .bubble{fill:#fcfdfe;stroke:#587183;stroke-width:1.6}
+#drum152 .drumdiagram .signal{fill:none;stroke:#215a83;stroke-width:2.4;stroke-dasharray:5 4;marker-end:url(#d152arr)}
+#drum152 .drumdiagram .tap{fill:none;stroke:#7a8a95;stroke-width:1.8}
+#drum152 .drumdiagram .pipe{fill:none;stroke:#8095a4;stroke-width:14;stroke-linejoin:round;stroke-linecap:round}
+#drum152 .drumdiagram .inner{fill:none;stroke:#e6edf2;stroke-width:10;stroke-linejoin:round;stroke-linecap:round}
+#drum152 .drumdiagram .flow{fill:none;stroke-width:4;stroke-dasharray:10 12;stroke-linecap:butt;stroke-linejoin:round;animation:none!important;transition:none!important}
+#drum152 .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+#drum152 .control{display:grid;gap:5px;min-width:0}
+#drum152 .control label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#drum152 input[type=range]{width:100%;background:linear-gradient(#74889a,#74889a) center/100% 5px no-repeat!important;opacity:1!important;min-height:28px;accent-color:#1979c9}
+#drum152 input[type=range]::-webkit-slider-runnable-track{background:#74889a!important;height:5px;border-radius:4px}
+#drum152 input[type=range]::-moz-range-track{background:#74889a!important;height:5px;border-radius:4px}
+#drum152 input[type=range]::-webkit-slider-thumb{margin-top:-6px}
+#drum152 .live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;border-top:1px solid #acbac4;padding-top:10px}
+#drum152 .live strong{display:block;font-size:1.25em;font-variant-numeric:tabular-nums}
+#drum152 .legend{display:flex;gap:9px 16px;flex-wrap:wrap;justify-content:center;font-size:13px}
+#drum152 .legend i{display:inline-block;width:25px;border-top:3px dashed;vertical-align:middle;margin-right:5px}
+@media(max-width:500px){#drum152{padding:7px}#drum152 .controls{grid-template-columns:1fr}#drum152 .live{grid-template-columns:repeat(3,minmax(0,1fr))}#drum152 .drumdiagram text{font-size:19px}#drum152 .drumdiagram .sm{font-size:16px}}
+#drum152 select.form-select,#drum152 select.form-select option{background-color:#e4ebf2!important;color:#172735!important;-webkit-text-fill-color:#172735!important;opacity:1!important;color-scheme:light}
+#drum152 select.form-select{border:1px solid #879baa}
+#drum152 input[type=range]::-webkit-slider-thumb{background:#121212!important;border-color:#121212!important}
+#drum152 input[type=range]::-moz-range-thumb{background:#121212!important;border-color:#121212!important}
+#drum152 .drumdiagram .activeinst .bubble{stroke:#587183;stroke-width:2.1}
+#drum152 .drumdiagram .element-on{fill:#ffd68b!important;stroke:#b46012!important;stroke-width:2.8!important}
+#drum152 .drumdiagram .signal{stroke:#215a83!important;stroke-width:2.4!important;stroke-opacity:1!important;opacity:1!important}
+#drum152 #d152-three,#drum152 #d152-single{opacity:1!important}
+#drum152 .drumdiagram .activeinst text{font-weight:600}
+#drum152 .drumdiagram .inactiveinst{opacity:.55}
+#drum152 .drumdiagram .alarm-on .bubble{fill:#c92430;stroke:#9b1320;stroke-width:2.6}
+#drum152 .drumdiagram .alarm-on .switch-tag{fill:#fff;font-weight:600}
+#drum152 .drumdiagram .alarm-on .threshold{fill:#bd1423;font-weight:600}
+</style>
+<h2>Steam Drum · Level Control</h2>
+<div class="controls">
+<div class="control"><label for="d152-mode">HS155 · Control strategy</label><select class="form-select" id="d152-mode"><option value="single">Single-element</option><option value="three" selected>Three-element</option></select></div>
+<div class="control"><label for="d152-operation">FV155 · Control mode</label><select class="form-select" id="d152-operation"><option value="auto" selected>Auto</option><option value="manual">Manual</option></select></div>
+</div>
+<svg class="drumdiagram" viewBox="0 -50 760 620" role="img" aria-label="Steam drum control with selectable level transmitters, feedwater flow controller, steam flow feedforward and outlet temperature indication">
+<defs>
+<linearGradient id="d152-metal" x2="0" y2="1"><stop stop-color="#b0c1ce"/><stop offset=".48" stop-color="#edf2f6"/><stop offset="1" stop-color="#9badba"/></linearGradient>
+<linearGradient id="d152-water" x2="0" y2="1"><stop stop-color="#74c9f1"/><stop offset="1" stop-color="#188aca"/></linearGradient>
+<clipPath id="d152-clip"><rect x="270" y="115" width="285" height="145" rx="72"/></clipPath>
+<marker id="d152arr" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#215a83"/></marker>
+</defs>
+<!-- Process steam and feedwater lines -->
+<g><path class="pipe" d="M415 108V60H735"/><path class="inner" d="M415 108V60H735"/><path id="d152-steamline" class="flow" stroke="#9464bd" d="M415 108V60H735"/>
+<path class="pipe" d="M20 490H415V270"/><path class="inner" d="M20 490H415V270"/><path id="d152-feedline" class="flow" stroke="#168bd3" d="M20 490H415V270"/></g>
+<rect x="260" y="105" width="305" height="165" rx="82" fill="url(#d152-metal)" stroke="#567080" stroke-width="2"/>
+<rect x="270" y="115" width="285" height="145" rx="72" fill="#fcfdff" stroke="#6b8191" stroke-width="1.5"/>
+<g clip-path="url(#d152-clip)">
+<rect id="d152-waterrect" x="270" y="187.5" width="285" height="72.5" fill="url(#d152-water)"/>
+<path id="d152-surface" d="M270 187.5H555" stroke="#158bd3" stroke-width="2"/>
+<path d="M270 187.5H555" stroke="#426981" stroke-width="1.3" stroke-dasharray="7 5"/>
+</g>
+<text x="378" y="147" text-anchor="middle">Steam drum</text>
+<text id="d152-levelsvg" x="412" y="222" text-anchor="middle" style="font-size:26px">50%</text>
+<text x="412" y="245" text-anchor="middle" class="sm">SP 50%</text>
+<!-- Level switches, shown at their respective level thresholds. -->
+<g id="d152-lsh" class="level-switch" role="img" aria-label="LSH153 high level switch at 80 percent">
+<circle class="bubble" cx="518" cy="144" r="23"/>
+<text class="sm switch-tag" x="518" y="141" text-anchor="middle">LSH</text>
+<text class="sm switch-tag" x="518" y="157" text-anchor="middle">153</text>
+<text class="sm threshold" x="487" y="149" text-anchor="end">80%</text>
+</g>
+<g id="d152-lsl" class="level-switch" role="img" aria-label="LSL153 low level switch at 20 percent">
+<circle class="bubble" cx="518" cy="231" r="23"/>
+<text class="sm switch-tag" x="518" y="228" text-anchor="middle">LSL</text>
+<text class="sm switch-tag" x="518" y="244" text-anchor="middle">153</text>
+<text class="sm threshold" x="487" y="236" text-anchor="end">20%</text>
+</g>
+<!-- Duplicate LT measurements, then HS selector -->
+<!-- Independent schematic process connection for each level transmitter. -->
+<g class="activeinst">
+<path d="M262 169H238V112H212" fill="none" stroke="#587183" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M262 206H212V204" fill="none" stroke="#587183" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="262" cy="169" r="3" fill="#587183"/>
+<circle cx="262" cy="206" r="3" fill="#587183"/>
+<circle class="bubble" cx="184" cy="112" r="28"/><circle class="bubble" cx="184" cy="204" r="28"/>
+<text x="184" y="108" text-anchor="middle" class="sm">LT152</text><text x="184" y="126" text-anchor="middle" class="sm">A</text>
+<text x="184" y="200" text-anchor="middle" class="sm">LT152</text><text x="184" y="218" text-anchor="middle" class="sm">B</text>
+<text id="d152-asvg" x="184" y="76" text-anchor="middle" class="sm">50%</text><text id="d152-bsvg" x="184" y="245" text-anchor="middle" class="sm">50%</text>
+<path id="d152-sigA" class="signal" d="M156 112H84V130"/><path id="d152-sigB" class="signal" d="M156 204H119V157H112"/>
+<circle class="bubble" cx="84" cy="157" r="28"/><text x="84" y="153" text-anchor="middle" class="sm">HS</text><text id="d152-hssvg" x="84" y="173" text-anchor="middle" class="sm">152A</text>
+<path class="signal" d="M84 185V234"/>
+<circle id="d152-lic-highlight" class="bubble element-on" cx="84" cy="264" r="30"/><text x="84" y="260" text-anchor="middle">LIC</text><text x="84" y="279" text-anchor="middle" class="sm">152</text>
+</g>
+<!-- Steam flow measurement and compensation -->
+<rect x="430" y="39" width="70" height="42" rx="7" fill="url(#d152-metal)" stroke="#708695"/>
+<path d="M437 60H444V48H454V71H464V48H474V71H484V60H495" stroke="#9464bd" fill="none" stroke-width="2.5"/>
+<text x="465" y="28" text-anchor="middle" class="sm">Superheater</text>
+<rect x="510" y="39" width="53" height="42" rx="7" fill="url(#d152-metal)" stroke="#708695"/>
+<path d="M516 60H557M536 43V53M536 53L526 63M536 53L546 63" stroke="#9464bd" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M529 57L526 63M536 57V64M543 57L546 63" stroke="#168bd3" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+<text x="536" y="8" text-anchor="middle" class="sm">Desuperheater</text>
+<text x="735" y="-25" text-anchor="end" class="sm">HP steam outlet</text>
+<g id="d152-steaminst" class="activeinst">
+<path class="tap" d="M585 60V102 M655 60V102 M725 60V102"/>
+<circle id="d152-steam-highlight" class="bubble element-on" cx="585" cy="128" r="26"/>
+<text x="585" y="125" text-anchor="middle" class="sm">FT</text><text x="585" y="142" text-anchor="middle" class="sm">151</text>
+<text id="d152-dpsvg" x="585" y="43" text-anchor="middle" class="sm">ΔP 36%</text>
+<circle class="bubble" cx="655" cy="128" r="26"/>
+<text x="655" y="125" text-anchor="middle" class="sm">PT</text><text x="655" y="142" text-anchor="middle" class="sm">180</text>
+<text id="d152-psvg" x="655" y="43" text-anchor="middle" class="sm">42.5 bar g</text>
+<circle class="bubble" cx="725" cy="128" r="26"/>
+<text x="725" y="125" text-anchor="middle" class="sm">TT</text><text x="725" y="142" text-anchor="middle" class="sm">155</text>
+<text id="d152-tsvg" x="725" y="43" text-anchor="middle" class="sm">380°C</text>
+<path class="signal" d="M585 154V180H610V202"/>
+<path class="signal" d="M655 154V202"/>
+<path class="signal" d="M725 154V180H705V202"/>
+<rect class="bubble" x="590" y="202" width="148" height="64" rx="6"/>
+<text x="664" y="220" text-anchor="middle" class="sm">FY151A</text>
+<text x="664" y="239" text-anchor="middle" class="sm">Flow Correction</text>
+<text id="d152-steamsvg" x="664" y="257" text-anchor="middle" class="sm">60 t/h</text>
+</g>
+<!-- Three-element: level and compensated steam flow establish the FIC setpoint. -->
+<g id="d152-three" class="activeinst">
+<path class="signal" d="M114 264H155V298H293V323"/>
+<path class="signal" d="M664 266V310H331V323"/>
+<path class="signal" d="M312 374V389H241V402"/>
+</g>
+<!-- Single-element: FIC regulates feedwater flow at a fixed setpoint. -->
+<g id="d152-single" class="activeinst">
+<path class="signal" d="M312 374V389H209V402"/>
+</g>
+<g id="d152-ficinst" class="activeinst">
+<text id="d152-fsp" x="216" y="329" text-anchor="middle" class="sm">FIC 155 SP 60 t/h</text>
+<path class="signal" d="M106 438H145V345H283"/>
+<circle class="bubble" cx="312" cy="345" r="29"/><text x="312" y="342" text-anchor="middle">FIC</text><text x="312" y="359" text-anchor="middle" class="sm">155</text>
+</g>
+<!-- Mode selector HS155 and common valve output -->
+<rect x="194" y="402" width="62" height="43" rx="4" fill="#fcfdfe" stroke="#587183" stroke-width="1.6"/>
+<circle cx="209" cy="408" r="3" fill="#215a83"/><circle cx="241" cy="408" r="3" fill="#215a83"/>
+<circle cx="225" cy="439" r="3" fill="#215a83"/>
+<path id="d152-selector" d="M225 439L241 408" stroke="#215a83" stroke-width="3" stroke-linecap="round"/>
+<text x="268" y="412" class="sm">HS155</text>
+<text id="d152-mode-label" x="268" y="434" class="sm">3-element</text>
+<path class="signal" d="M225 445V457"/>
+<!-- Economizer upstream of the steam drum -->
+<rect x="373" y="383" width="84" height="55" rx="7" fill="url(#d152-metal)" stroke="#708695"/>
+<path d="M415 438V429H402V420H428V411H402V402H428V393H415V383" stroke="#168bd3" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="468" y="415" class="sm">Economizer</text>
+<!-- Feedwater measurement and control valve -->
+<g id="d152-feedinst" class="activeinst"><path class="tap" d="M80 490V464"/><circle id="d152-feed-highlight" class="bubble element-on" cx="80" cy="438" r="26"/>
+<text x="80" y="435" text-anchor="middle">FT</text><text x="80" y="453" text-anchor="middle" class="sm">155</text></g>
+<g transform="translate(225 490)"><path id="d152-valve" d="M-19 -13L19 13V-13L-19 13Z" fill="#258dc7" stroke="#456375" stroke-width="2"/><path d="M0 0V-22M-19 -22Q0 -46 19 -22Z" fill="url(#d152-metal)" stroke="#607583" stroke-width="1.8"/></g>
+<text x="225" y="523" text-anchor="middle">FV155</text><text id="d152-valvesvg" x="225" y="543" text-anchor="middle" class="sm">60%</text>
+<text x="20" y="473" class="sm">BFW</text>
+<text id="d152-feedsvg" x="80" y="522" text-anchor="middle" class="sm">60 t/h</text>
+<text x="435" y="473" class="sm">Feedwater to drum</text>
+</svg>
+<div class="legend"><span><i style="border-color:#168bd3"></i>Feedwater</span><span><i style="border-color:#9464bd"></i>Steam</span><span><i style="border-color:#215a83"></i>Control signal</span></div>
+<div class="live"><div>LT152<strong id="d152-level">50%</strong></div><div>FT151 · Steam<strong id="d152-steam-live">60 t/h</strong></div><div>FV155 opening<strong id="d152-valve-live">60%</strong></div></div>
+<div class="control"><label for="d152-demand">Steam outlet demand <output id="d152-demand-v">60 t/h</output></label><input id="d152-demand" class="form-range" type="range" min="0" max="100" step="1" value="60"/></div>
+<div class="control" id="d152-manual-control" style="display:none"><label for="d152-manual-valve">FV155 · Manual valve opening <output id="d152-manual-v">60%</output></label><input id="d152-manual-valve" class="form-range" type="range" min="0" max="100" step="1" value="60"/></div>
+<script>
+(()=>{
+const root=document.getElementById('drum152'),q=n=>root.querySelector('#d152-'+n),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const set=(el,k,v)=>el.setAttribute(k,v);
+let inventory=50,pv=50,steam=60,steamSlow=60,steamCorrected=60,dpPct=36,feed=60,valve=60,trim=0,flowI=60,flowSP=60,last=performance.now(),report=0,mode=q('mode').value,operation=q('operation').value;
+const phase=new WeakMap();
+function flow(el,rate,dt){set(el,'opacity',rate>.2?1:0);let offset=((phase.get(el)||0)+dt*(18+rate*.7))%22;phase.set(el,offset);set(el,'stroke-dashoffset',-offset);el.style.setProperty('stroke-dashoffset',-offset+'px','important');set(el,'stroke-width',2.2+rate*.035);}
+function renderMode(){const three=mode==='three',manual=operation==='manual';q('manual-control').style.display=manual?'grid':'none';q('three').style.display='';q('single').style.display='';set(q('steaminst'),'class','activeinst');set(q('ficinst'),'class','activeinst');set(q('feedinst'),'class','activeinst');for(const name of ['lic-highlight','steam-highlight'])set(q(name),'class',three?'bubble element-on':'bubble');set(q('feed-highlight'),'class','bubble element-on');set(q('selector'),'d',three?'M225 439L241 408':'M225 439L209 408');q('mode-label').textContent=three?'3-element':'1-element';q('three').style.opacity=1;q('single').style.opacity=1;}
+function trackValve(){trim=feed-steamCorrected-1.6*(50-pv);const trackedSP=mode==='three'?feed:60;flowI=valve-.8*(trackedSP-feed);}
+q('mode').addEventListener('change',()=>{mode=q('mode').value;trackValve();renderMode();});
+q('operation').addEventListener('change',()=>{operation=q('operation').value;if(operation==='manual'){q('manual-valve').value=Math.round(valve);q('manual-v').textContent=Math.round(valve)+'%';}else{trackValve();}renderMode();});
+q('demand').addEventListener('input',()=>{q('demand-v').textContent=q('demand').value+' t/h';});
+q('manual-valve').addEventListener('input',()=>{q('manual-v').textContent=q('manual-valve').value+'%';});
+set(q('sigA'),'opacity',1);set(q('sigB'),'opacity',1);renderMode();
+function frame(now){
+const dt=clamp((now-last)/1000,0,.1);last=now;
+const demand=clamp(+q('demand').value,0,100),supply=1;
+steam+=(demand-steam)*dt*1.1;
+// Simplified pressure/temperature compensation at nominal calibration conditions.
+const pressureGauge=42.5,temperatureC=380;
+const densityRatio=((pressureGauge+1.01325)/(42.5+1.01325))*((380+273.15)/(temperatureC+273.15));
+dpPct=100*Math.pow(steam/100,2)/densityRatio;
+steamCorrected=100*Math.sqrt(Math.max(0,dpPct/100)*densityRatio);
+steamSlow+=(steam-steamSlow)*dt*.12;
+pv=clamp(inventory+.18*(steam-steamSlow),0,100);
+set(q('lsh'),'class',pv>80?'level-switch alarm-on':'level-switch');
+set(q('lsl'),'class',pv<20?'level-switch alarm-on':'level-switch');
+const err=50-pv;let command;
+if(operation==='manual'){
+ command=clamp(+q('manual-valve').value,0,100);flowSP=feed;
+}else if(demand===0){
+ // Simulation-only no-demand override in automatic operation.
+ flowSP=0;flowI=0;trim=0;command=0;
+}else{
+ if(mode==='three'){
+  trim=clamp(trim+.18*err*dt,-40,40);
+  flowSP=clamp(steamCorrected+1.6*err+trim,0,100);
+ }else{flowSP=60;}
+ const fe=flowSP-feed, raw=flowI+.8*fe;
+ if((raw>0&&raw<100)||(raw>=100&&fe<0)||(raw<=0&&fe>0))flowI=clamp(flowI+.8*fe*dt,0,100);
+ command=clamp(flowI+.8*fe,0,100);
+}
+valve+=(command-valve)*dt*2;if(command===0&&valve<.15)valve=0;feed+=(valve*supply-feed)*dt*1.1;if(valve===0&&feed<.15)feed=0;if(demand===0&&steam<.15)steam=0;
+inventory=clamp(inventory+(feed-steam)*dt*.10,0,100);
+const y=260-145*pv/100;set(q('waterrect'),'y',y);set(q('waterrect'),'height',260-y);set(q('surface'),'d','M270 '+y+'H555');
+flow(q('feedline'),feed,dt);flow(q('steamline'),steam,dt);
+q('valve').style.fill=valve>.5?'#258dc7':'#dce4e9';
+if(now-report>100){report=now;
+const l=Math.round(pv)+'%', f=Math.round(feed)+' t/h',st=Math.round(steamCorrected)+' t/h';q('dpsvg').textContent='ΔP '+Math.round(dpPct)+'%';q('psvg').textContent=pressureGauge.toFixed(1)+' bar g';q('tsvg').textContent=temperatureC+'°C';
+q('level').textContent=q('levelsvg').textContent=q('asvg').textContent=q('bsvg').textContent=l;
+q('steam-live').textContent=q('steamsvg').textContent=st;q('feedsvg').textContent=f;
+q('valvesvg').textContent=q('valve-live').textContent=Math.round(valve)+'%';q('fsp').textContent=operation==='manual'?'FIC 155 · Manual':'FIC 155 SP '+Math.round(flowSP)+' t/h';
+}
+}
+function animate(now){if(root.isConnected){frame(now);requestAnimationFrame(animate)}}
+requestAnimationFrame(animate);const timer=setInterval(()=>{if(!root.isConnected){clearInterval(timer);return;}const now=performance.now();if(!document.hidden&&now-last>100)frame(now)},50);
+})();
+</script>
+</div>
+
+</body>
+</html>
