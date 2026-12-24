@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waste Heat Boiler – Interactive Steam Temperature Control Simulator</title>
+<meta name="description" content="Interactive waste heat boiler simulator showing HRSG steam temperature control, TI151, TIC151, TV151, desuperheater, guillotine and diverter dampers, and bypass stack.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-width:0;background:#f4f7fa;color:#172b3b;color-scheme:light;font:16px/1.45 Arial,Helvetica,sans-serif}
+body{max-width:1120px;margin:auto}
+h2{font-size:clamp(17px,2.4vw,25px);margin:0;font-weight:600}
+.form-select{font:inherit;min-height:38px;max-width:100%;padding:6px 12px;border:1px solid #91a5b6;border-radius:6px}
+.form-range{display:block;appearance:none;-webkit-appearance:none;height:30px;margin:0;padding:0;cursor:pointer}
+.form-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;background:#1979c9;border:1px solid #145d98;border-radius:50%}
+.form-range::-moz-range-thumb{width:17px;height:17px;background:#1979c9;border:1px solid #145d98;border-radius:50%}
+.form-range:disabled{cursor:default}
+.form-range:disabled::-webkit-slider-thumb{background:#778c9c;border-color:#536575}
+.form-range:disabled::-moz-range-thumb{background:#778c9c;border-color:#536575}
+.text-small{font-size:14px}
+.tabular-nums{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+#whb-demo .temp-controls select{flex:0 0 auto}
+#whb-demo .controls select{width:100%}
+</style>
+</head>
+<body>
+<div id="whb-demo" lang="en" dir="ltr">
+<style>
+#whb-demo{color-scheme:light;--background:#f4f7fa;--foreground:#111;--water:#168bd3;--steam:#8756c6;--mix:#159eaa;--gas:#e77919;--metal:#5d7183;color:#111;background:#f4f7fa;padding:12px;border-radius:10px;display:grid;gap:14px;box-sizing:border-box}
+#whb-demo h2,#whb-demo label,#whb-demo span,#whb-demo output,#whb-demo strong,#whb-demo select{color:#111!important;-webkit-text-fill-color:#111;opacity:1}
+#whb-demo .diagram{display:block;width:100%;height:auto}
+#whb-demo .diagram text{font:500 19px Arial,sans-serif;fill:#172b3b}
+#whb-demo .diagram .small{font-size:16px}
+#whb-demo .shell{fill:url(#whb-metal);stroke:#5d7183;stroke-width:2}
+#whb-demo .flow{fill:none;stroke-width:4;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:10 12;animation:none!important;transition:none!important}
+#whb-demo .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px}
+#whb-demo .legend span{display:inline-flex;align-items:center;gap:6px}
+#whb-demo .legend i{width:24px;border-top:3px dashed;display:inline-block}
+#whb-demo .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+#whb-demo .control{display:grid;gap:5px;min-width:0}
+#whb-demo .control label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#whb-demo input{width:100%;accent-color:#1979c9}
+#whb-demo .readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;gap:8px}
+#whb-demo .reading{display:grid;gap:4px;padding-block:6px;border-bottom:1px solid #b8cbd9}
+#whb-demo .mode{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#whb-demo select{background:#e1eaf2}
+@media(max-width:500px){#whb-demo{padding:7px;gap:10px}#whb-demo .controls{grid-template-columns:1fr}#whb-demo .diagram text{font-size:24px}#whb-demo .diagram .small{font-size:21px}}
+#whb-demo input[type="range"]{background:linear-gradient(#74889a,#74889a) center/100% 5px no-repeat!important;opacity:1!important;min-height:28px}
+#whb-demo input[type="range"]::-webkit-slider-runnable-track{background:#74889a!important;height:5px;border-radius:4px}
+#whb-demo input[type="range"]::-moz-range-track{background:#74889a!important;height:5px;border-radius:4px}
+#whb-demo input[type="range"]::-webkit-slider-thumb{margin-top:-6px}
+#whb-demo input[type="range"]:disabled{opacity:1!important}
+#whb-demo .temp-controls{display:grid;gap:12px;border-top:1px solid #aebdc8;padding-top:12px}
+#whb-demo .temp-controls .mode label{line-height:1.55}
+#whb-demo #whb-temp{color:#18598b!important;-webkit-text-fill-color:#18598b;font-variant-numeric:tabular-nums}
+</style>
+<h2>Waste Heat Boiler · Steam Temperature Control</h2>
+<div class="controls">
+<div class="control"><label for="whb-diverter"><span>Diverter damper</span></label><select class="form-select" id="whb-diverter"><option value="boiler">Boiler</option><option value="bypass">Bypass stack</option></select></div>
+<div class="control"><label for="whb-guillotine"><span>Guillotine damper</span></label><select class="form-select" id="whb-guillotine"><option value="open">Open</option><option value="closed">Closed</option></select></div>
+<div id="whb-interlock" role="alert" hidden style="grid-column:1/-1;color:#b91c1c;background:#fee2e2;border:1px solid #ef4444;border-radius:6px;padding:10px;font-weight:500"></div>
+</div>
+<svg class="diagram" viewBox="-190 0 950 720" role="img" aria-label="Waste heat boiler natural circulation diagram">
+<defs>
+<linearGradient id="whb-metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b4c3ce"/><stop offset=".48" stop-color="#e7edf2"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
+<linearGradient id="whb-gasfill"><stop stop-color="#f4b78d"/><stop offset=".38" stop-color="#fce0bd"/><stop offset="1" stop-color="#fff0d6"/></linearGradient>
+<linearGradient id="whb-liquid" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#69c5ed"/><stop offset="1" stop-color="#188ccf"/></linearGradient>
+<linearGradient id="whb-flame"><stop stop-color="#ffdc4b"/><stop offset=".4" stop-color="#fb9b24"/><stop offset="1" stop-color="#ed511d"/></linearGradient>
+<clipPath id="whb-drum-clip"><rect x="304" y="82" width="236" height="100" rx="50"/></clipPath>
+<clipPath id="whb-duct-clip"><path d="M66 265L125 230H635V190H686V484H125L66 445Z"/></clipPath>
+</defs>
+<path d="M53 258L122 218H623V177H700V495H122L53 453Z" class="shell"/>
+<path id="whb-duct-fill" d="M66 265L125 230H635V190H686V484H125L66 445Z" fill="url(#whb-gasfill)" stroke="#8c9da8" stroke-width="1.5"/>
+<path d="M635 190V100H686V190" class="shell"/><path id="whb-mainstack-fill" d="M645 190V100H676V190" fill="#fff0d6" stroke="#91a2ae"/>
+<path class="flow" id="whb-stack" d="M659 452V91" stroke="#dc9236"/><path d="M629 99H692" stroke="#657786" stroke-width="5"/><text x="659" y="77" text-anchor="middle" class="small">Stack</text>
+<!-- Main inlet and bypass stack, upstream of burners -->
+<path d="M-180 287H-153V104H-17V287H66V423H-180Z" class="shell"/>
+<path d="M-180 300H-140V116H-30V300H66V410H-180Z" fill="#dce4e9" stroke="#738896" stroke-width="1.5"/>
+<path id="whb-bypass-fill" d="M-139 117H-31V299H-139Z" fill="#dce4e9"/>
+<path d="M-180 301H-31V409H-180Z" fill="#f7cfad"/>
+<path id="whb-inlet-fill" d="M-29 301H66V409H-29Z" fill="#f7cfad"/>
+<path d="M-160 104H-10" stroke="#657786" stroke-width="5"/>
+<text x="-85" y="74" text-anchor="middle" class="small">Bypass</text><text x="-85" y="94" text-anchor="middle" class="small">stack</text>
+<text x="-177" y="274" class="small">TEG inlet</text>
+<g id="whb-inletpaths" stroke="#dc761c"><path class="flow" d="M-180 327H-150"/><path class="flow" d="M-180 355H-150"/><path class="flow" d="M-180 383H-150"/></g>
+<g id="whb-bypasspaths" stroke="#dc761c"><path class="flow" d="M-150 327Q-114 327 -114 280V111"/><path class="flow" d="M-150 355Q-85 355 -85 280V111"/><path class="flow" d="M-150 383Q-56 383 -56 280V111"/></g>
+<g id="whb-boilerinpaths" stroke="#dc761c"><path class="flow" d="M-150 327H65"/><path class="flow" d="M-150 355H65"/><path class="flow" d="M-150 383H65"/></g>
+<!-- Pivoting blade sits across one branch or the other -->
+<g id="whb-divblade" transform="rotate(0 -30 300)">
+<path d="M-30 300H-140" stroke="#536775" stroke-width="11" stroke-linecap="round"/><path d="M-30 298H-139" stroke="#cedae1" stroke-width="3"/>
+</g>
+<circle cx="-30" cy="300" r="7" fill="#d5e0e7" stroke="#445a69" stroke-width="2"/>
+<path d="M-30 314L-75 451" stroke="#465b6a" stroke-width="1.3" fill="none"/>
+<text x="-75" y="471" text-anchor="middle" class="small">Diverter damper</text><text id="whb-divstate" x="-75" y="491" text-anchor="middle" class="small">BOILER</text>
+<!-- Guillotine slide on boiler branch -->
+<rect x="12" y="159" width="26" height="143" rx="3" fill="#d4dfe6" stroke="#667b8a" stroke-width="2"/>
+<path d="M5 300H45M5 410H45" stroke="#526a7a" stroke-width="3"/>
+<g id="whb-gateblade" transform="translate(0 0)">
+<rect x="19" y="187" width="12" height="112" rx="2" fill="#93a7b5" stroke="#405968" stroke-width="1.4"/>
+<path d="M25 168V187" stroke="#536775" stroke-width="3"/>
+</g>
+<text x="25" y="112" text-anchor="middle" class="small">Guillotine</text><text x="25" y="130" text-anchor="middle" class="small">damper</text><text id="whb-gatestate" x="25" y="150" text-anchor="middle" class="small">OPEN</text>
+<g id="whb-gaspaths" clip-path="url(#whb-duct-clip)" stroke="#dc761c"><path class="flow" d="M12 290H634"/><path class="flow" d="M12 340H634"/><path class="flow" d="M12 390H634"/><path class="flow" d="M12 440H634"/></g>
+
+<g id="whb-burners"></g>
+<path d="M134 266V207H91" stroke="#748491" fill="none" stroke-width="1.6"/>
+<text x="88" y="202" text-anchor="middle" class="small">Burners</text>
+<rect x="295" y="73" width="254" height="118" rx="59" class="shell"/><rect x="304" y="82" width="236" height="100" rx="50" fill="#fbfdff" stroke="#61798c"/>
+<g clip-path="url(#whb-drum-clip)"><rect id="whb-drumwater" x="304" y="132" width="236" height="50" fill="url(#whb-liquid)"/><path id="whb-drumline" d="M304 132H540" stroke="#168bd3" stroke-width="2"/><g id="whb-bubbles"></g></g>
+<text x="422" y="111" text-anchor="middle">Steam drum</text><text id="whb-level-text" x="422" y="161" text-anchor="middle">50%</text>
+<g id="whb-pipes"></g>
+<g id="whb-banks"></g>
+<text x="265" y="28" class="small">Saturated steam</text>
+<g class="small" text-anchor="middle">
+<rect x="184" y="339" width="117" height="25" rx="4" fill="#f4f7fa"/><text x="242" y="357">Superheater</text>
+<rect x="324" y="339" width="112" height="25" rx="4" fill="#f4f7fa"/><text x="380" y="357">Evaporator</text>
+<rect x="465" y="339" width="110" height="25" rx="4" fill="#f4f7fa"/><text x="520" y="357">Economizer</text></g>
+<text x="743" y="507" text-anchor="end" class="small">BFW inlet</text>
+<!-- Cooling water valve and spaced temperature instrumentation -->
+<g transform="translate(455 565)">
+ <path id="whb-tvbody" d="M-17 -12L17 12V-12L-17 12Z" fill="#168bd3" stroke="#456375" stroke-width="2"/>
+ <path d="M0 0V39M-15 39Q0 56 15 39Z" fill="#c6d6e0" stroke="#607583" stroke-width="1.7"/>
+</g>
+<text id="whb-tv-svg" x="455" y="545" text-anchor="middle">TV151 · 28%</text><text x="633" y="550" text-anchor="middle" class="small">Spray water</text>
+<rect x="365" y="648" width="70" height="38" rx="14" class="shell"/>
+<path id="whb-mixed-out" class="flow" d="M375 667H425" stroke="#8756c6"/>
+<path d="M400 649V659M392 660L400 655L408 660" stroke="#168bd3" stroke-width="2.5" fill="none"/>
+<text x="400" y="709" text-anchor="middle" class="small">Desuperheater</text>
+<text x="743" y="709" text-anchor="end" class="small">HP steam outlet</text>
+<defs><marker id="whb-sig-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#42586a"/></marker></defs>
+<path d="M681 667V638" stroke="#42586a" stroke-width="1.9" fill="none"/>
+<circle cx="681" cy="610" r="28" fill="#f4f7fa" stroke="#42586a" stroke-width="1.8"/>
+<text x="681" y="606" text-anchor="middle">TI</text><text x="681" y="625" text-anchor="middle">151</text>
+<path d="M653 610H595" stroke="#42586a" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#whb-sig-arrow)"/>
+<circle cx="565" cy="610" r="30" fill="#f4f7fa" stroke="#42586a" stroke-width="1.8"/>
+<text x="565" y="606" text-anchor="middle">TIC</text><text x="565" y="626" text-anchor="middle">151</text>
+<path d="M535 610H471" stroke="#42586a" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#whb-sig-arrow)"/>
+<text x="565" y="654" text-anchor="middle" class="small">SP 380°C</text>
+<text id="whb-temp-svg" x="735" y="691" text-anchor="end">380°C</text>
+</svg>
+<div class="legend"><span><i style="border-color:var(--water)"></i>Water</span><span><i style="border-color:var(--mix)"></i>Water / steam</span><span><i style="border-color:var(--steam)"></i>Steam</span><span><i style="border-color:var(--gas)"></i>Exhaust gas</span><span><i style="border-color:#42586a"></i>Control signal</span></div>
+
+<div class="temp-controls">
+ <div class="mode"><label for="whb-tic">TIC151 · Setpoint 380°C · PV <strong id="whb-temp" class="tabular-nums">380°C</strong></label><select class="form-select" id="whb-tic"><option value="auto">Auto</option><option value="manual">Manual</option></select></div>
+ <div class="control"><label for="whb-tv"><span>TV151 opening</span><output id="whb-tv-v">28%</output></label><input id="whb-tv" class="form-range" type="range" min="0" max="100" value="28" disabled/></div>
+ <div class="mode text-small"><span>Steam production: <strong id="whb-production">65%</strong></span><span id="whb-status">Temperature on target</span></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('whb-demo'),q=n=>root.querySelector('#whb-'+n),NS='http://www.w3.org/2000/svg';
+const add=(parent,tag,attributes)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attributes))e.setAttribute(k,v);parent.appendChild(e);return e;};
+const set=(el,k,v)=>el.setAttribute(k,v),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const colors={water:'#168bd3',steam:'#8756c6',mix:'#159eaa',gas:'#e77919'},lines=[];
+function pipe(d,color,category,group=q('pipes')){
+ for(const [stroke,w] of [['#5d7183',11],['#e4edf4',7]])add(group,'path',{d,fill:'none',stroke,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const e=add(group,'path',{d,class:'flow',stroke:colors[color]});lines.push({e,category});return e;
+}
+pipe('M350 73V39H214V250','steam','steam');
+
+pipe('M380 250V191','mix','circulate');
+pipe('M513 251V205H565V130H549','water','feed');
+pipe('M743 518H545V463','water','feed');
+pipe('M700 518V565H400V648','water','spray');
+pipe('M271 463V667H743','steam','steam');
+const banks=q('banks');
+pipe('M214 250V282H271V315H214V348H271V381H214V414H271V463','steam','steam',banks);
+for(const y of [244,450])add(banks,'rect',{x:324,y,width:113,height:18,rx:7,fill:'url(#whb-metal)',stroke:'#607585','stroke-width':2});
+const bottom=add(banks,'path',{d:'M437 459H332',class:'flow',stroke:colors.water});lines.push({e:bottom,category:'circulate'});
+for(let x of [336,359,382,405,428]){
+ for(let y=277;y<445;y+=14)add(banks,'path',{d:'M'+(x-8)+' '+y+'h16',stroke:'#869ba9','stroke-width':2});
+ pipe('M'+x+' 450V262','mix','circulate',banks);
+}
+for(let x of [491,513,545])for(let y=277;y<446;y+=14)add(banks,'path',{d:'M'+(x-8)+' '+y+'h16',stroke:'#869ba9','stroke-width':2});
+pipe('M545 463V430H491V395H545V360H491V325H545V290H513V251','water','feed',banks);
+const flames=[];
+for(const y of [283,355,426]){const g=add(q('burners'),'g',{transform:'translate(134 '+y+')'});add(g,'rect',{x:-14,y:-13,width:22,height:26,rx:3,fill:'#697e8b',stroke:'#405463'});flames.push(add(g,'path',{d:'M9 -11Q29 -17 52 0Q29 19 9 11Q16 0 9 -11Z',fill:'url(#whb-flame)'}));}
+for(const e of q('gaspaths').querySelectorAll('path'))lines.push({e,category:'gas'});lines.push({e:q('stack'),category:'gas'},{e:q('mixed-out'),category:'steam'});
+for(const [id,category] of [['inletpaths','inletgas'],['bypasspaths','bypassgas'],['boilerinpaths','gas']])for(const e of q(id).querySelectorAll('path'))lines.push({e,category});
+function clearInterlock(){q('interlock').hidden=true;q('interlock').textContent='';}
+q('guillotine').addEventListener('change',()=>{clearInterlock();if(q('guillotine').value==='closed')q('diverter').value='bypass';});
+q('diverter').addEventListener('change',()=>{
+ if(q('guillotine').value==='closed'&&q('diverter').value==='boiler'){
+  q('diverter').value='bypass';
+  q('interlock').textContent='INTERLOCK — Diverter cannot open toward the boiler: guillotine damper is CLOSED and the boiler gas path is blocked.';
+  q('interlock').hidden=false;
+ }else clearInterlock();
+});
+const bubbles=[];for(let i=0;i<12;i++)bubbles.push(add(q('bubbles'),'circle',{r:2.5+i%3,fill:'#f2fbff'}));
+let temp=380,drum=.5,production=.65,spray=.28,integral=.28,feed=.65,last=performance.now(),t=0,report=0;
+q('tic').addEventListener('change',()=>{q('tv').disabled=q('tic').value==='auto';q('tv').value=Math.round(spray*100);integral=spray});
+const phase=new WeakMap();
+function flow(el,v,dt){
+ v=clamp(v);set(el,'opacity',v>.005?Math.min(1,.35+v):0);set(el,'stroke-width',2.2+3.5*v);
+ const p=((phase.get(el)||0)+dt*(20+65*v))%22;phase.set(el,p);set(el,'stroke-dasharray','10 12');set(el,'stroke-dashoffset',-p);el.style.setProperty('stroke-dasharray','10px 12px','important');el.style.setProperty('stroke-dashoffset',-p+'px','important');
+}
+function frame(now){
+ const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;t+=dt;
+ const teg=.70,gateOpen=q('guillotine').value==='open',boiler=gateOpen&&q('diverter').value==='boiler',firing=boiler?.25:0,heat=boiler?clamp(.8*teg+.36*firing):0;
+ set(q('divblade'),'transform','rotate('+(boiler?0:-90)+' -30 300)');
+ set(q('gateblade'),'transform','translate(0 '+(gateOpen?0:112)+')');
+ set(q('duct-fill'),'fill',boiler?'url(#whb-gasfill)':'#e0e7eb');
+ set(q('mainstack-fill'),'fill',boiler?'#fff0d6':'#e0e7eb');
+ set(q('bypass-fill'),'fill',boiler?'#dce4e9':'#f7cfad');
+ set(q('inlet-fill'),'fill',boiler?'#f7cfad':'#dce4e9');
+ q('divstate').textContent=boiler?'BOILER':'BYPASS';
+ q('gatestate').textContent=gateOpen?'OPEN':'CLOSED';
+ production+=(heat-production)*dt*.55;
+ feed=production;drum=.5;
+ const rawTemp=260+205*heat+40*firing;
+ if(q('tic').value==='auto'){const e=temp-380,r=integral+e*.012;if((r>0&&r<1)||(r<=0&&e>0)||(r>=1&&e<0))integral=clamp(integral+e*.002*dt);spray+=(clamp(integral+e*.012)-spray)*dt*.8;}
+ else spray+=(+q('tv').value/100-spray)*dt*1.6;
+ temp+=(rawTemp-75*spray-temp)*dt*.45;
+ const ly=182-100*drum;set(q('drumwater'),'y',ly);set(q('drumwater'),'height',182-ly);set(q('drumline'),'d','M304 '+ly+'H540');
+ for(let i=0;i<bubbles.length;i++){set(bubbles[i],'cx',326+(i*61)%192);set(bubbles[i],'cy',182-((t*(15+35*heat)+i*17)%Math.max(1,182-ly)));set(bubbles[i],'opacity',heat>.02?.6:0);}
+ for(const fl of flames){set(fl,'opacity',firing>.005?Math.min(1,.25+firing):0);set(fl,'transform','scale('+(0.5+.65*firing)+' '+(0.9+.08*Math.sin(t*7))+')');}
+ const rates={feed,steam:production,circulate:heat*.9,spray:production>.03?spray:0,gas:boiler?teg:0,inletgas:teg,bypassgas:boiler?0:teg};for(const l of lines)flow(l.e,rates[l.category],dt);
+ q('tvbody').style.fill=spray>.01?colors.water:'#dce6ed';
+ if(now-report>100){report=now;
+ if(q('tic').value==='auto')q('tv').value=Math.round(spray*100);
+ q('tv-v').textContent=q('tv').value+'%';q('tv-svg').textContent='TV151 · '+Math.round(spray*100)+'%';
+ q('temp').textContent=q('temp-svg').textContent=Math.round(temp)+'°C';q('level-text').textContent=Math.round(drum*100)+'%';q('production').textContent=Math.round(production*100)+'%';q('status').textContent=!boiler?'Gas routed to bypass stack':Math.abs(temp-380)<3?'Temperature on target':temp>380?'Temperature above target':'Temperature below target';
+ }
+ }
+function animate(now){if(!root.isConnected)return;frame(now);if(typeof requestAnimationFrame==='function')requestAnimationFrame(animate);}
+if(typeof requestAnimationFrame==='function')requestAnimationFrame(animate);
+// Timer fallback for visible embedded pages when frame callbacks are delayed.
+const fallback=setInterval(()=>{if(!root.isConnected){clearInterval(fallback);return;}const now=performance.now();if(!document.hidden&&now-last>100)frame(now);},50);
+
+})();
+</script>
+</div>
+
+</body>
+</html>
