@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masoneilan 7400 — Zero &amp; Span Calibration</title>
+<style>html,body{margin:0;padding:0;background:#edf2f4;overflow-x:hidden;color-scheme:light}body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}</style>
+</head>
+<body>
+<div id="m74preview">
+<style>
+#m74preview *{box-sizing:border-box}#m74preview{margin:0;padding:0;background:#edf2f4;color:#203640;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden;color-scheme:light}#m74preview button,#m74preview input{-webkit-tap-highlight-color:transparent;font:inherit}#m74preview main{max-width:1120px;margin:auto;padding:12px;display:grid;gap:10px}#m74preview h1{font-size:clamp(18px,3vw,24px);margin:0;font-weight:650}#m74preview h2{font-size:15px;margin:0 0 6px}#m74preview header,#m74preview .row,#m74preview .titleline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#m74preview button{border:1px solid #aebfc8;background:#fafcfd;color:#203640;font-weight:600;min-height:38px;border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap;touch-action:manipulation}#m74preview button:hover{background:#dce8ed}#m74preview button[aria-pressed=true]{background:#285b72;color:white;border-color:#285b72}#m74preview button:disabled{opacity:.45;cursor:default}#m74preview button:focus-visible,#m74preview input:focus-visible{outline:2px solid #297fa4;outline-offset:2px}#m74preview button[hidden],#m74preview span[hidden],#m74preview div[hidden]{display:none!important}#m74preview .layout{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);gap:12px;align-items:start}#m74preview .drawing{background:#f6f8f9;border:1px solid #ccd8df;border-radius:8px;width:100%;display:block;max-height:510px}#m74preview svg text{font:500 17px Arial,sans-serif}#m74preview .white{fill:#fff6e6}#m74preview .dark{fill:#203744}#m74preview .control{display:grid;gap:8px;min-width:0}#m74preview .two,#m74preview .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#m74preview .three{grid-template-columns:repeat(3,minmax(0,1fr))}#m74preview .metric{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px 9px;background:#dfe9ed;border-radius:5px;flex-wrap:wrap}#m74preview .metric strong{font-size:19px;font-variant-numeric:tabular-nums;color:#183748}#m74preview .metric span{font-size:13px}#m74preview input[type=range]{width:100%;height:26px;margin:0;accent-color:#263e49;cursor:pointer}#m74preview .track{height:7px;background:#d0dde3;overflow:hidden;border-radius:4px}#m74preview .fill{height:100%;background:#286f90;transition:width .14s linear}#m74preview .adjust{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center}#m74preview .adjust+ .adjust{border-top:1px solid #cbd6db;padding-top:6px}#m74preview .adjust .name{font-weight:600;min-width:0;line-height:1.25}#m74preview .adjust button{padding-inline:7px}#m74preview .lock{grid-column:1/-1}#m74preview .index-value{display:block;color:#36505d;font-size:13px;font-variant-numeric:tabular-nums}#m74preview .index-locked{color:#176442;font-weight:600;font-size:13px;white-space:nowrap}#m74preview .adjust.islocked{grid-template-columns:1fr auto}#m74preview .checks>div{text-align:center;border-radius:5px;background:#e0e9ed;padding:5px 1px;font-size:13px}#m74preview .checks strong{display:block;font-variant-numeric:tabular-nums}#m74preview .pass{color:#156a40}#m74preview .fail{color:#a6232c}#m74preview .result{font-weight:650;text-align:center;padding:5px;background:#d7eee0;border-radius:5px}#m74preview .notes{border-top:1px solid #c4d2d9;padding-top:8px;font-size:14px;display:grid;gap:3px}#m74preview .guide{border-top:1px solid #c4d2d9;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}#m74preview .guide ol{margin:0;padding-inline-start:24px}#m74preview .guide li{margin:0 0 4px}#m74preview .guide li::marker{font-weight:750}#m74preview .views{display:flex;gap:5px}#m74preview .phase{font-weight:600;font-size:13px}#m74preview .tested{font-size:12px;color:#425d6a}@media(max-width:720px){#m74preview main{padding:7px;gap:7px}#m74preview .layout{grid-template-columns:1fr;gap:7px}#m74preview .drawing{max-height:380px}#m74preview .guide{grid-template-columns:1fr;gap:8px}#m74preview .control{gap:6px}#m74preview button{min-height:38px}#m74preview .metric{padding:4px 6px}#m74preview .metric strong{font-size:17px}#m74preview .adjust{grid-template-columns:minmax(0,1fr) 76px 76px}#m74preview .adjust.islocked{grid-template-columns:minmax(0,1fr) auto}#m74preview .adjust .name{font-size:14px}#m74preview .notes,#m74preview .guide{font-size:13px}#m74preview .checks>div{padding:4px 1px}#m74preview h1{font-size:19px}#m74preview .views button{min-height:34px}}
+
+ 
+/* Higher contrast for all simulator text and the pressure control. */
+#m74preview{color:#121e25!important}
+#m74preview :is(h1,h2,section,header,div,span,strong,b,li,button){font-weight:700!important}
+#m74preview :is(h1,h2,.name,.metric span,.metric strong,.phase,.index-value,.tested,.notes,.guide,.checks>div){color:#111c23!important;opacity:1!important}
+#m74preview button,#m74preview button:hover,#m74preview button:focus-visible,#m74preview button:active{color:#111c23!important;background:#f8fbfc!important;border-color:#8399a5!important;opacity:1!important}
+#m74preview button[aria-pressed=true],#m74preview button[aria-pressed=true]:hover,#m74preview button[aria-pressed=true]:active,#m74preview button[aria-pressed=true]:focus-visible{color:#fff!important;background:#234b5f!important;border-color:#234b5f!important}
+#m74preview button:disabled{color:#42545e!important;background:#dfe6e9!important;border-color:#a6b6bf!important;opacity:1!important;cursor:default}
+#m74preview .pass,#m74preview .index-locked{color:#07572e!important}
+#m74preview .fail{color:#961b22!important}
+#m74preview .drawing text{font-weight:700!important}
+#m74preview .drawing .white{fill:#fff!important}
+#m74preview .drawing .dark,#m74preview #travelScale text{fill:#101c23!important}
+#m74preview input[type=range]{appearance:none!important;-webkit-appearance:none!important;display:block!important;background:transparent!important;height:32px!important;opacity:1!important;accent-color:#172e3b!important;cursor:pointer}
+#m74preview input[type=range]::-webkit-slider-runnable-track{height:8px;background:#486270;border-radius:4px;border:0}
+#m74preview input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#132936;border:2px solid #fff;box-shadow:0 0 0 1px #132936;margin-top:-8px}
+#m74preview input[type=range]::-moz-range-track{height:8px;background:#486270;border-radius:4px;border:0}
+#m74preview input[type=range]::-moz-range-progress{height:8px;background:#486270;border-radius:4px}
+#m74preview input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#132936;border:2px solid #fff;box-shadow:0 0 0 1px #132936}
+#m74preview .track{height:9px;background:#a5b8c2!important}
+#m74preview .fill{background:#234f65!important}
+
+#m74preview .calibration-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:4px;direction:ltr}
+#m74preview .calibration-row #random{grid-column:1;justify-self:start;max-width:100%;min-width:0;white-space:normal;overflow-wrap:normal;padding-inline:5px;font-size:13px;line-height:1.2}
+#m74preview .calibration-row #phase{grid-column:2;justify-self:center;text-align:center;min-width:0;line-height:1.2}
+</style>
+
+<main id="app">
+<header><h1>Masoneilan 7400</h1><div class="views"><button id="frontBtn" aria-pressed="true" type="button">Front</button><button id="rearBtn" aria-pressed="false" type="button">Rear</button></div></header>
+<div class="layout">
+<svg class="drawing" viewBox="65 210 620 485" role="img" aria-label="Masoneilan 7400 pilot, bellows, spring lever, stroke index, feedback linkage, valve stem, plug and travel indicator">
+<defs>
+<linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0f3f5"/><stop offset=".48" stop-color="#adbac0"/><stop offset="1" stop-color="#85959f"/></linearGradient>
+<linearGradient id="rod"><stop stop-color="#647883"/><stop offset=".36" stop-color="#e4ebee"/><stop offset=".75" stop-color="#b6c4ca"/><stop offset="1" stop-color="#70848d"/></linearGradient>
+<linearGradient id="brass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ecd0a0"/><stop offset=".52" stop-color="#b18c52"/><stop offset="1" stop-color="#88683b"/></linearGradient>
+<linearGradient id="case" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#455662"/><stop offset="1" stop-color="#24343e"/></linearGradient>
+</defs>
+<g id="front">
+<rect x="89" y="229" width="559" height="229" rx="31" fill="#a9b5bd" stroke="#718590" stroke-width="4"/>
+<rect x="104" y="242" width="529" height="203" rx="21" fill="url(#case)" stroke="#d4dfe3" stroke-width="3"/>
+<g fill="#8195a0" stroke="#263b47" stroke-width="2"><circle cx="121" cy="260" r="6"/><circle cx="615" cy="260" r="6"/><circle cx="121" cy="425" r="6"/><circle cx="615" cy="425" r="6"/></g>
+<g id="gauges"></g>
+<path d="M225 318H272V344H225Q209 332 225 318Z" fill="url(#steel)" stroke="#84969f" stroke-width="2"/>
+<g id="bellows"></g>
+<path d="M244 430l18 -24h58v32h-76Z" fill="url(#brass)" stroke="#927344" stroke-width="2"/>
+<rect x="266" y="417" width="64" height="24" rx="5" fill="url(#brass)" stroke="#7b633e"/>
+<path id="pilotPin" stroke="#e0e8ec" stroke-width="7" stroke-linecap="round"/>
+<g id="crank"><path d="M337 306L489 249L501 257L425 320L410 340L356 350L350 438L332 438Z" fill="url(#steel)" stroke="#637b87" stroke-width="2" stroke-linejoin="round"/><path d="M341 308L487 253L418 317L355 344" fill="none" stroke="#e0e8ec" stroke-width="1.5" stroke-linejoin="round"/><circle cx="395" cy="332" r="13" fill="#c2cdd2" stroke="#657a86" stroke-width="2"/><circle cx="395" cy="332" r="5" fill="#344b57"/></g>
+<g id="springlever"><path d="M393 315L610 319L610 349H527L529 379H506L506 350H393Z" fill="url(#steel)" stroke="#607680" stroke-width="2"/><circle cx="395" cy="332" r="15" fill="#b5c5ce" stroke="#69808d" stroke-width="2"/></g>
+<path id="spring" fill="none" stroke="#71818a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path id="springlight" fill="none" stroke="#d9e3e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="lever">
+<rect x="394" y="310" width="233" height="49" rx="23" fill="url(#steel)" stroke="#60747f" stroke-width="2.5"/>
+<rect x="417" y="320" width="185" height="24" rx="12" fill="#31434f" stroke="#68808d"/>
+<g id="rack"></g><g fill="#243b47" text-anchor="middle" font-size="12"><text x="477" y="355">½</text><text x="501" y="355">1</text><text x="525" y="355">1½</text></g>
+<g id="index"><rect x="-16" y="317" width="32" height="30" rx="3" fill="#bdc7cc" stroke="#60757e" stroke-width="1.5"/><circle cx="-7" cy="332" r="5" fill="#697b84"/><path d="M-10 332H-4" stroke="#293b46" stroke-width="1.4"/><circle cx="7" cy="332" r="5" fill="#87969e"/><path id="pinionSlot" d="M4 332H10" stroke="#293b46" stroke-width="1.4"/></g>
+<circle cx="610" cy="332" r="16" fill="#b9c6cc" stroke="#83949e" stroke-width="2"/><circle cx="610" cy="332" r="6" fill="#4a5b65"/>
+</g>
+<path id="indexGuide" fill="none" stroke="#f4ead5" stroke-width="1.5"/><text x="632" y="267" class="white" text-anchor="end">Stroke Index</text><text x="632" y="285" class="white" text-anchor="end">/ Pinion</text>
+<g id="springS"><rect x="512" y="379" width="13" height="29" rx="2" fill="url(#rod)" stroke="#455863"/><path d="M512 383L525 386M512 389L525 392M512 395L525 398" stroke="#4a5d67" stroke-width="1.3"/><path d="M506 386H530L533 392L530 398H506L503 392Z" fill="#b7c4c9" stroke="#526571"/><rect x="503" y="404" width="31" height="8" rx="2" fill="url(#steel)" stroke="#435863"/></g>
+<path id="zeroGuide" stroke="#f4ead5" stroke-width="1.6" fill="none"/><text x="477" y="397" class="white" text-anchor="end">Spring lever</text><text x="477" y="416" class="white" text-anchor="end">(Span)</text>
+<text x="113" y="442" class="white">Masoneilan 7400</text>
+</g>
+<g id="rear" display="none">
+<rect x="89" y="229" width="559" height="229" rx="31" fill="#b5c1c7" stroke="#899ca8" stroke-width="4"/>
+<rect x="104" y="242" width="529" height="203" rx="21" fill="#a5b5be" stroke="#e1e7eb" stroke-width="3"/>
+<path d="M116 255H195L227 286H305L324 259H478L507 285H614V427H500L470 410H326L300 429H116Z" fill="#a8b7bf" stroke="#dce5ea" stroke-width="4" stroke-linejoin="round"/>
+<path d="M161 332L209 270L257 332L209 401Z" fill="url(#brass)" stroke="#83683f" stroke-width="3"/>
+<g fill="#32434d" stroke="#e3c391" stroke-width="7"><circle cx="209" cy="278" r="13"/><circle cx="168" cy="332" r="13"/><circle cx="209" cy="393" r="13"/></g>
+<circle cx="209" cy="332" r="18" fill="url(#steel)" stroke="#667b87" stroke-width="2"/><rect x="280" y="300" width="60" height="65" rx="7" fill="url(#steel)" stroke="#8596a0"/>
+<rect x="447" y="317" width="159" height="24" rx="5" fill="#c1cbd0" stroke="#8b9ca5"/>
+<g id="rearArm"><path d="M598 316Q610 310 622 323L626 337L476 467Q463 477 452 466Q439 454 451 443Z" fill="url(#steel)" stroke="#526772" stroke-width="2.5"/><circle cx="610" cy="332" r="14" fill="#bbc7cc" stroke="#657b87" stroke-width="2"/><circle cx="464" cy="455" r="10" fill="#bbc7cc" stroke="#657b87" stroke-width="2"/><circle cx="464" cy="455" r="4" fill="#415763"/></g>
+</g>
+<path d="M292 458V571H309V458M418 458V571H435V458" fill="#8d9fa8" stroke="#758b96" stroke-width="1.5"/>
+<text x="239" y="497" text-anchor="end" class="dark" style="font-size:20px">Stroke range</text><text id="ratedRange" x="239" y="521" text-anchor="end" class="dark" style="font-size:21px">0–0.5 in</text><path d="M241 514H252" stroke="#536e7d" stroke-width="1.7"/>
+<rect x="254" y="475" width="35" height="89" rx="4" fill="#dae3e8" stroke="#879ca8"/><g id="travelScale" fill="#344b59" text-anchor="end"></g>
+<rect id="stemRod" x="358" y="445" width="14" height="148" fill="url(#rod)" stroke="#6b8491"/>
+<g id="stem"><rect x="345" y="510" width="40" height="19" rx="6" fill="url(#steel)" stroke="#71858f" stroke-width="1.5"/><path d="M347 520H284L292 514V526L284 520" fill="#c49a38" stroke="#806a24"/><path d="M383 520H495" stroke="#82949e" stroke-width="9" stroke-linecap="round"/><rect x="490" y="473" width="10" height="51" rx="3" fill="url(#rod)" stroke="#667e8a" stroke-width="1.5"/><circle cx="495" cy="520" r="7" fill="#b9c7cd" stroke="#647985" stroke-width="2"/></g>
+<path id="link" fill="none" stroke="#7b919d" stroke-width="9" stroke-linecap="round"/>
+<g id="turnbuckle"><circle r="6" fill="#cad3d9" stroke="#627985" stroke-width="2"/><rect x="-10" y="4" width="20" height="17" rx="3" fill="url(#brass)" stroke="#967442" stroke-width="1.6"/><path d="M-12 8H12M-12 17H12" stroke="#9e7a42" stroke-width="2"/></g>
+<path id="linkGuide" fill="none" stroke="#536e7d" stroke-width="1.6"/><text x="535" y="501" class="dark" style="font-size:20px">Take-off</text><text x="535" y="523" class="dark" style="font-size:20px">linkage (Zero)</text>
+<rect x="332" y="565" width="66" height="23" rx="5" fill="url(#steel)" stroke="#768c99" stroke-width="2"/>
+<path d="M219 606H290Q316 578 349 588H381Q414 578 440 606H511V661H439Q416 682 382 672H348Q314 682 291 661H219Z" fill="#859ba7" stroke="#5d7785" stroke-width="3"/>
+<path d="M229 623H298L326 648H404L434 623H501V645H438L414 664H316L293 645H229Z" fill="#e2edf0" stroke="#607a87" stroke-width="2"/>
+<rect x="208" y="598" width="21" height="71" rx="4" fill="url(#steel)" stroke="#647d89" stroke-width="2"/><rect x="501" y="598" width="21" height="71" rx="4" fill="url(#steel)" stroke="#647d89" stroke-width="2"/>
+<path d="M335 649H352V641H378V649H395" fill="none" stroke="#4d6876" stroke-width="7" stroke-linecap="round"/>
+<g id="plug"><rect x="358" y="580" width="14" height="54" fill="url(#rod)" stroke="#6b8491"/><path d="M347 626H383L376 643H354Z" fill="url(#steel)" stroke="#4f6977" stroke-width="2"/></g>
+</svg>
+<section class="control">
+<div class="two"><div class="metric"><span>Instrument air</span><strong id="pvalue">9.0 psi</strong></div><div class="metric"><span>Valve travel</span><strong id="actual">50.0%</strong></div></div>
+<input type="range" min="3" max="15" step=".1" value="9" id="signal" aria-label="Instrument air, psi">
+<div class="three"><button data-p="3">3 psi</button><button data-p="9">9 psi</button><button data-p="15">15 psi</button></div>
+<div class="track" role="progressbar" aria-label="Valve travel" aria-valuemin="0" aria-valuemax="100" id="progress"><div class="fill" id="bar"></div></div>
+<div id="indexgroup" class="adjust"><div class="name">Stroke Index / Pinion<span class="index-value" id="indexvalue">0.75″ / 0.50″</span></div><button data-k="i" data-d="-1" aria-label="Pinion counterclockwise">↶ CCW</button><button data-k="i" data-d="1" aria-label="Pinion clockwise">CW ↷</button><button id="lock" class="lock">Lock index</button><span id="lockedtext" class="index-locked" hidden>✓ Index locked</span></div>
+<div class="adjust"><div class="name">Spring Lever (Span)</div><button data-k="s" data-d="-1" aria-label="Spring Lever counterclockwise">↶ CCW</button><button data-k="s" data-d="1" aria-label="Spring Lever clockwise">CW ↷</button></div>
+<div class="adjust"><div class="name">Take-off Linkage (Zero)</div><button data-k="l" data-d="-1" aria-label="Take-off linkage down">↓ Down</button><button data-k="l" data-d="1" aria-label="Take-off linkage up">↑ Up</button></div>
+<div class="row calibration-row"><button id="random">Random error ↻</button><span class="phase" id="phase" aria-live="polite">Set stroke to 0.50″</span></div>
+<div class="three checks" aria-live="polite"><div>0% · 3 psi<strong id="check0" class="tested">Not tested</strong></div><div>50% · 9 psi<strong id="check1" class="tested">Not tested</strong></div><div>100% · 15 psi<strong id="check2" class="tested">Not tested</strong></div></div>
+<div id="result" class="result pass" aria-live="polite" hidden>✓ Calibration successful</div>
+</section>
+</div>
+<div class="notes" dir="rtl" lang="fa"><div><b dir="ltr">Take-off Linkage (Zero)</b> — تنظیم اصلی Zero؛ اثر کمتری روی Span دارد.</div><div><b dir="ltr">Stroke Index / Pinion</b> — تعیین استروک نامی ولو؛ پس از تثبیت ثابت می‌ماند.</div><div><b dir="ltr">Spring Lever (Span)</b> — تنظیم اصلی Span و تعادل فنر؛ اثر کمی روی Zero دارد.</div></div>
+<div class="guide"><section lang="fa" dir="rtl"><h2>ترتیب پیشنهادی کالیبراسیون</h2><ol><li>با Pinion ایندکس را روی استروک نامی تنظیم و با Lock index ثابت کن.</li><li>با فرمان ۹ PSI، اهرم‌ها باید موازی و نسبت به محور عمودی قاب ۹۰ درجه باشند؛ تراول ولو باید ۵۰٪ باشد.</li><li>فرمان ۳ و ۱۵ PSI را بررسی کن. برای اصلاح Zero و Span بین پیچ فنر و لینکیج چند بار رفت‌وبرگشت کن. ایندکس ثابت می‌ماند.</li></ol></section><section><h2>Recommended calibration sequence</h2><ol><li>Set the index to the nominal stroke with the pinion, then lock it.</li><li>At 9 psi, the levers should be parallel and at 90° to the vertical case axis, with 50% valve travel.</li><li>Check 3 and 15 psi. Alternate between the spring screw and linkage several times to correct Zero and Span. Keep the index fixed.</li></ol></section></div>
+</main>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('m74preview');
+const $=id=>root.querySelector('#'+id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const moves=[...root.querySelectorAll('[data-k]')],pressures=[...root.querySelectorAll('[data-p]')];
+$('rack').innerHTML=Array.from({length:28},(_,j)=>'<path d="M'+(421+j*6.2)+' 338v4" stroke="#b8c5cb" stroke-width="1.1"/>').join('');
+$('travelScale').innerHTML=Array.from({length:11},(_,j)=>{let y=495+j*5;return '<path d="M275 '+y+'h9" stroke="#587180"/>'+(j%5===0?'<text x="272" y="'+(y+4)+'" style="font-size:13px">'+j*10+'</text>':'')}).join('');
+$('gauges').innerHTML=[[191,266],[143,331],[191,397]].map(([x,y],j)=>'<g transform="translate('+x+' '+y+')"><circle r="35" fill="#7f919b" stroke="#25343d" stroke-width="3"/><circle r="30" fill="#f4f1e7" stroke="#9caaa8"/>'+Array.from({length:9},(_,i)=>'<path transform="rotate('+(-120+i*30)+')" d="M0 -27v5" stroke="#7d7770" stroke-width="1.3"/>').join('')+'<g id="g'+j+'"><path d="M0 5V-22" stroke="#a16b41" stroke-width="2.5" stroke-linecap="round"/></g><circle r="3" fill="#806b47"/></g>').join('');
+$('bellows').innerHTML='<rect y="-33" width="56" height="66" rx="4" fill="#25353d"/>'+Array.from({length:9},(_,j)=>'<rect x="'+(j*6)+'" y="-36" width="6" height="72" rx="2" fill="'+(j%2?'#25353d':'#17272f')+'" stroke="#566a76" stroke-width=".7"/>').join('')+'<rect x="53" y="-33" width="4" height="66" rx="2" fill="#81949f"/>';
+const adjustmentStep=.25;
+let rated=.5,s=1.5,l=1.75,i=-1,p=9,locked=false,checks=[null,null,null],frame=0,visual=null;
+function geometry(t,l){
+ const x=495,y=495+(t-50)*.5-5*l,px=610,py=332,R=Math.hypot(146,123),L=Math.hypot(31,40);
+ const dx=x-px,dy=y-py,D=Math.hypot(dx,dy),ux=dx/D,uy=dy/D,a=(R*R-L*L+D*D)/(2*D),h=Math.sqrt(Math.max(0,R*R-a*a));
+ const tx=px+a*ux-h*uy,ty=py+a*uy+h*ux,angle=(Math.atan2(ty-py,tx-px)-Math.atan2(123,-146))*180/Math.PI;
+ return {x,y,tx,ty,angle};
+}
+function model(p,s,l,i){
+ const zero=4*l-2*s,gain=100-6*s+l,raw=zero+(p-3)/12*gain;
+ const end=x=>{const c=clamp(x,0,100),r=Number(c.toFixed(1));return r===0?0:r===100?100:c};
+ const low=end(zero),high=end(zero+gain),t=low+(p-3)/12*(high-low);
+ const e=high-low-100,sGeom=(low-4*e)/22,lGeom=(low+2*sGeom)/4;
+ return {raw,t,s,l,i,p,sGeom,lGeom}
+}
+function point(x,y,a,cx,cy){let z=a*Math.PI/180,u=x-cx,v=y-cy;return [cx+u*Math.cos(z)-v*Math.sin(z),cy+u*Math.sin(z)+v*Math.cos(z)]}
+function fmt(v){return (Math.abs(v)<.05?0:v).toFixed(1)}
+function draw(v){
+ let {t,s,l,i,p,sGeom,lGeom}=v,geom=geometry(t,lGeom),angle=geom.angle,springAngle=angle+sGeom*2.7;
+ $('lever').setAttribute('transform','rotate('+angle+' 610 332)');$('index').setAttribute('transform','translate('+(501+12*i)+' 0)');
+ $('pinionSlot').setAttribute('transform','rotate('+(72*i)+' 7 332)');
+ const pinion=point(508+12*i,332,angle,610,332);$('indexGuide').setAttribute('d','M578 295L'+pinion[0]+' '+pinion[1]);
+ $('springlever').setAttribute('transform','rotate('+springAngle+' 610 332)');
+ const ca=-(p-3)*.35;
+ // The crank is a rigid triangular stamping rotating around its fixed pin.
+ const outline=[[337,306],[489,249],[501,257],[425,320],[410,340],[356,350],[350,438],[332,438]].map(([x,y])=>point(x,y,ca,395,332));
+ function leftEdge(y){
+  let hit={x:Infinity,m:0};
+  for(let n=0;n<outline.length;n++){
+   const [ax,ay]=outline[n],[bx,by]=outline[(n+1)%outline.length];
+   if(ay===by||y<Math.min(ay,by)||y>Math.max(ay,by))continue;
+   const m=(bx-ax)/(by-ay),x=ax+(y-ay)*m;
+   if(x<hit.x)hit={x,m};
+  }
+  return hit
+ }
+ $('crank').setAttribute('transform','rotate('+ca+' 395 332)');
+ // Rounded pilot pin remains on its fixed horizontal bore axis and is tangent,
+ // including the crank outline stroke, rather than passing into the lever.
+ const pilotContact=leftEdge(429),pinEnd=pilotContact.x-4.5*Math.sqrt(1+pilotContact.m*pilotContact.m);
+ $('pilotPin').setAttribute('d','M322 429H'+pinEnd);
+ const bellowsContact=leftEdge(331);
+ $('bellows').setAttribute('transform','translate(271 331) scale('+((bellowsContact.x-272)/57)+' 1)');
+ $('rearArm').setAttribute('transform','rotate('+angle+' 610 332)');
+ const springEnd=point(502,315,springAngle,610,332);let d='M502 253';for(let n=0;n<=16;n++){let f=n/16;d+=' L'+(502+(springEnd[0]-502)*f+(n===0||n===16?0:n%2?12:-12))+' '+(253+(springEnd[1]-253)*f)}
+ $('spring').setAttribute('d',d);$('springlight').setAttribute('d',d);
+ const screw=point(518,379,springAngle,610,332);$('springS').setAttribute('transform','translate('+(screw[0]-518)+' '+(screw[1]-379+s*2)+')');$('zeroGuide').setAttribute('d','M'+(screw[0]-15)+' '+(screw[1]+28+s*2)+'L477 402');
+ const dy=(t-50)*.5,plugY=dy-25;$('stem').setAttribute('transform','translate(0 '+dy+')');$('stemRod').setAttribute('y',445+dy);$('plug').setAttribute('transform','translate(0 '+plugY+')');
+ const {x,y,tx,ty}=geom;$('link').setAttribute('d','M'+tx+' '+ty+'L'+x+' '+y);$('turnbuckle').setAttribute('transform','translate('+x+' '+y+')');$('linkGuide').setAttribute('d','M528 503L'+(x+10)+' '+(y+12));
+ $('g0').setAttribute('transform','rotate(115)');$('g1').setAttribute('transform','rotate('+(-120+(p-3)*20)+')');$('g2').setAttribute('transform','rotate('+(-120+t*2.4)+')');
+ $('actual').textContent=fmt(t)+'%';$('bar').style.width=t+'%';$('progress').setAttribute('aria-valuenow',t.toFixed(1));
+}
+function animate(target){cancelAnimationFrame(frame);let start=visual||target,ts=performance.now(),duration=240;function step(now){let f=clamp((now-ts)/duration,0,1),e=1-Math.pow(1-f,3);visual={};Object.keys(target).forEach(k=>visual[k]=start[k]+(target[k]-start[k])*e);draw(visual);if(f<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
+const strokeMatch=()=>Math.abs(1+i/4-rated)<1e-8;
+function record(){if(!locked)return;let j=[3,9,15].findIndex(x=>Math.abs(p-x)<.001);if(j<0)return;const v=model(p,s,l,i);checks[j]={pass:Number(fmt(v.t))===j*50,t:v.t}}
+function update(){
+ $('ratedRange').textContent='0–'+rated+' in';$('indexvalue').textContent=locked?rated.toFixed(2)+'″':(1+i/4).toFixed(2)+'″ / '+rated.toFixed(2)+'″';
+ $('indexgroup').classList.toggle('islocked',locked);$('lockedtext').hidden=!locked;$('lock').hidden=locked;$('lock').disabled=locked||!strokeMatch();
+ $('phase').textContent=locked?'Calibration check':'Set stroke to '+rated.toFixed(2)+'″';
+ moves.forEach(b=>{b.disabled=b.dataset.k==='i'?locked:!locked;if(b.dataset.k==='i')b.hidden=locked});
+ $('pvalue').textContent=p.toFixed(1)+' psi';$('signal').value=p;pressures.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===p)));record();
+ checks.forEach((c,j)=>{let el=$('check'+j);el.className=c?(c.pass?'pass':'fail'):'tested';el.textContent=c?(c.pass?'✓ ':'✕ ')+fmt(c.t)+'%':'Not tested'});
+ $('result').hidden=!checks.every(c=>c&&c.pass);animate(model(p,s,l,i));
+}
+function move(k,d){if((k==='i'&&locked)||(k!=='i'&&!locked))return;if(k==='s')s=clamp(s+d*adjustmentStep,-2,2);else if(k==='l')l=clamp(l+d*adjustmentStep,-2.5,2.5);else if(k==='i'){i=clamp(i+d*.25,-3,3);view(false)}checks=[null,null,null];update()}
+moves.forEach(b=>b.addEventListener('click',()=>move(b.dataset.k,+b.dataset.d)));
+pressures.forEach(b=>b.addEventListener('click',()=>{p=+b.dataset.p;update()}));
+$('signal').addEventListener('input',e=>{p=+e.target.value;update()});
+$('random').addEventListener('click',()=>{rated=rated===.5?1:.5;const faults=[];
+ for(let a=4;a<=8;a++)for(let b=4;b<=8;b++){
+  const ss=a*adjustmentStep,ll=b*adjustmentStep;
+  if(model(3,ss,ll,0).raw>=2&&model(15,ss,ll,0).raw<=97&&!(ss===s&&ll===l))faults.push([ss,ll]);
+ }
+ [s,l]=faults[Math.floor(Math.random()*faults.length)];i=(Math.floor(Math.random()*19)-9)*.25;if(strokeMatch())i+=.25;p=9;locked=false;checks=[null,null,null];update()});
+$('lock').addEventListener('click',()=>{if(!locked&&strokeMatch()){locked=true;checks=[null,null,null];update()}});
+function view(back){$('front').style.display=back?'none':'';$('rear').style.display=back?'':'none';$('rear').setAttribute('display',back?'inline':'none');$('frontBtn').setAttribute('aria-pressed',String(!back));$('rearBtn').setAttribute('aria-pressed',String(back));$('link').style.opacity=back?'1':'.84'}
+$('frontBtn').addEventListener('click',()=>view(false));$('rearBtn').addEventListener('click',()=>view(true));
+visual=model(p,s,l,i);draw(visual);update();
+})();
+</script>
+
+</div>
+
+</body>
+</html>
