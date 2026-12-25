@@ -49,21 +49,34 @@ window.addEventListener("message", function(e) {
 
 <iframe
   src="/assets/simulations/masoneilan-7400-direct-pilot.html"
-  style="width:100%; height:clamp(440px, calc(83vw + 150px), 740px); border:0;"
+  style="width:100%; height:750px; border:0; display:block;"
+  scrolling="no"
   loading="lazy"
-  title="Direct Pilot Simulator">
+  onload="
+    const frame = this;
+    const content = frame.contentDocument.getElementById('mas-pilot-pair');
+    const resize = () => {
+      frame.style.height = (content.offsetHeight + 4) + 'px';
+    };
+    resize();
+    new ResizeObserver(resize).observe(content);">
 </iframe>
-
------------------------------------
 
 
 <iframe
   src="/assets/simulations/masoneilan-7400-reverse-pilot.html"
-  style="width:100%; height:clamp(440px, calc(83vw + 150px), 740px); border:0;"
+  style="width:100%; height:750px; border:0; display:block;"
+  scrolling="no"
   loading="lazy"
-  title="reverse Pilot Simulator">
+  onload="
+    const frame = this;
+    const content = frame.contentDocument.getElementById('mas-pilot-pair');
+    const resize = () => {
+      frame.style.height = (content.offsetHeight + 4) + 'px';
+    };
+    resize();
+    new ResizeObserver(resize).observe(content);">
 </iframe>
-
 
 # bypass spool
 
