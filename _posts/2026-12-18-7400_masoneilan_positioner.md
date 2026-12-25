@@ -49,17 +49,18 @@ window.addEventListener("message", function(e) {
 
 <iframe
   src="/assets/simulations/masoneilan-7400-direct-pilot.html"
-  style="width:100%; height:950px; border:0;"
+  style="width:100%; height:clamp(440px, calc(83vw + 150px), 740px); border:0;"
   loading="lazy"
   title="Direct Pilot Simulator">
 </iframe>
 
 <iframe
   src="/assets/simulations/masoneilan-7400-reverse-pilot.html"
-  style="width:100%; height:950px; border:0;"
+  style="width:100%; height:clamp(440px, calc(83vw + 150px), 740px); border:0;"
   loading="lazy"
   title="reverse Pilot Simulator">
 </iframe>
+
 
 # bypass spool
 
