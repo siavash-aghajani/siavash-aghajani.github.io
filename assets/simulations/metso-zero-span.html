@@ -241,16 +241,16 @@ function draw(){
   frame=requestAnimationFrame(tick);
  }
  q('mcSignalVal').textContent=psi.toFixed(1)+' psi';q('mcTravel').textContent=travel.toFixed(1)+'%';q('mcFill').style.width=travel+'%';
- q('mcZeroVal').textContent=(v.zero-initial.zero).toFixed(3)+' turns';q('mcSpanVal').textContent=(v.span-initial.span).toFixed(3)+' turns';
+ q('mcZeroVal').textContent=(v.zero-initial.zero).toFixed(3)+' turns';q('mcSpanVal').textContent=(initial.span-v.span).toFixed(3)+' turns';
  updateTest(psi,travel);
 }
 function angle(e,g,cx,cy){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(g.getScreenCTM().inverse());return Math.atan2(p.y-cy,p.x-cx)}
 for(const [id,kind,cx,cy] of [['mcZeroKnob','zero',111,170],['mcSpanKnob','span',460,169]]){
  const el=q(id);el.addEventListener('pointerdown',e=>{if(active)return;if(frame){cancelAnimationFrame(frame);frame=0;visual={z:v.zero,s:v.span,t:clamp(rawTravel(+q('mcSignal').value),0,100)};paint(visual.z,visual.s,visual.t)}active={id:e.pointerId,el,kind,cx,cy,accum:v[kind],last:kind==='span'?e.clientY:angle(e,el,cx,cy)};el.setPointerCapture(e.pointerId);e.preventDefault()});
- el.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||active.el!==el)return;const a=kind==='span'?e.clientY:angle(e,el,cx,cy);let delta=a-active.last;if(kind!=='span'){if(delta>Math.PI)delta-=2*Math.PI;if(delta< -Math.PI)delta+=2*Math.PI;}active.accum=clamp(active.accum+delta/(kind==='span'?Math.max(30,svg.getBoundingClientRect().width/640*120):2*Math.PI),kind==='span'?-2:-2.5,kind==='span'?2:2.5);adjust(kind,active.accum);active.last=kind==='span'?e.clientY:angle(e,el,cx,cy)});
+ el.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||active.el!==el)return;const a=kind==='span'?e.clientY:angle(e,el,cx,cy);let delta=a-active.last;if(kind!=='span'){if(delta>Math.PI)delta-=2*Math.PI;if(delta< -Math.PI)delta+=2*Math.PI;}active.accum=clamp(active.accum+(kind==='span'?-delta:delta)/(kind==='span'?Math.max(30,svg.getBoundingClientRect().width/640*120):2*Math.PI),kind==='span'?-2:-2.5,kind==='span'?2:2.5);adjust(kind,active.accum);active.last=kind==='span'?e.clientY:angle(e,el,cx,cy)});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{if(active&&active.id===e.pointerId)active=null});
 }
-root.querySelectorAll('[data-nudge]').forEach(b=>b.addEventListener('click',()=>{const [key,sign]=b.dataset.nudge.split(',');adjust(key,v[key]+Number(sign)*step)}));
+root.querySelectorAll('[data-nudge]').forEach(b=>b.addEventListener('click',()=>{const [key,sign]=b.dataset.nudge.split(',');adjust(key,v[key]+Number(sign)*step*(key==='span'?-1:1))}));
 q('mcSignal').addEventListener('input',draw);
 q('mcTestZero').addEventListener('click',()=>{q('mcSignal').value='3';draw()});
 q('mcTestSpan').addEventListener('click',()=>{q('mcSignal').value='15';draw()});
