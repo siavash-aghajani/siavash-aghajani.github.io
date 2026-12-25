@@ -22,6 +22,29 @@ redirect_from:
   title="Direct Pilot Simulator">
 </iframe>
 
+# zero span calibration
+
+<iframe
+  id="masoneilan-zero-span"
+  src="/assets/simulations/masoneilan-7400-zero-span.html"
+  title="Masoneilan 7400 Zero & Span Calibration"
+  style="width:100%; height:1100px; border:0;"
+  loading="lazy">
+</iframe>
+
+<script>
+window.addEventListener("message", function(e) {
+  const frame = document.getElementById("masoneilan-zero-span");
+
+  if (e.source === frame.contentWindow &&
+      e.origin === window.location.origin &&
+      e.data?.type === "masoneilan-7400-height") {
+    frame.style.height = e.data.height + "px";
+  }
+});
+</script>
+
+
 # pilot types
 
 <iframe
