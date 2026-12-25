@@ -47,8 +47,6 @@ window.addEventListener("message", function(e) {
 
 # pilot types
 
-## direct
-
 <iframe
   src="/assets/simulations/masoneilan-7400-direct-pilot.html"
   style="width:100%; height:clamp(440px, calc(83vw + 150px), 740px); border:0;"
@@ -56,7 +54,9 @@ window.addEventListener("message", function(e) {
   title="Direct Pilot Simulator">
 </iframe>
 
-## reverse
+-----------------------------------
+
+
 <iframe
   src="/assets/simulations/masoneilan-7400-reverse-pilot.html"
   style="width:100%; height:clamp(440px, calc(83vw + 150px), 740px); border:0;"
