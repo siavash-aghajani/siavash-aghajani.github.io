@@ -47,6 +47,8 @@ window.addEventListener("message", function(e) {
 
 # pilot types
 
+## direct
+
 <iframe
   src="/assets/simulations/masoneilan-7400-direct-pilot.html"
   style="width:100%; height:750px; border:0; display:block;"
@@ -62,6 +64,8 @@ window.addEventListener("message", function(e) {
     new ResizeObserver(resize).observe(content);">
 </iframe>
 
+
+## reverse
 
 <iframe
   src="/assets/simulations/masoneilan-7400-reverse-pilot.html"
