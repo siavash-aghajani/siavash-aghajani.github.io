@@ -13,6 +13,12 @@
 #mas-pilot-pair .pilot-unit svg{display:block;width:100%;height:auto;background:var(--background);border-radius:8px}
 #mas-pilot-pair .pilot-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;direction:ltr}
 #mas-pilot-pair .scale{display:flex;justify-content:space-between;direction:ltr}
+#mas-pilot-pair .scale button{background:#e2e8f0;color:#172731;border:1px solid #94a3b8;border-radius:6px;padding:8px 14px;min-height:40px;font:600 13px Tahoma,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+#mas-pilot-pair .scale button:hover{background:#cbd5e1}
+#mas-pilot-pair .scale button[aria-pressed="true"]{background:#285b72;color:#fff;border-color:#285b72}
+#mas-pilot-pair .scale button:focus-visible{outline:2px solid #147faa;outline-offset:2px}
+@media(pointer:coarse){#mas-pilot-pair .scale button{min-height:44px}}
+
 #mas-pilot-pair .air-key{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;direction:ltr}
 #mas-pilot-pair .air-key span{display:inline-flex;align-items:center;gap:5px}
 #mas-pilot-pair .air-key i{width:24px;border-top:3px dashed var(--k)}
@@ -27,7 +33,7 @@
 <svg viewBox="0 0 360 299" role="img" aria-label="Reverse pilot cross-section"></svg>
 <label for="mas-p-rev" dir="rtl">سیگنال ابزار دقیق</label>
 <input id="mas-p-rev" class="form-range" type="range" min="3" max="15" step=".1" value="9" dir="ltr"/>
-<div class="scale text-small"><span>3 PSI</span><span>9 PSI</span><span>15 PSI</span></div>
+<div class="scale text-small" role="group" aria-label="Pressure presets"><button type="button" data-psi="3" aria-pressed="false">3 PSI</button><button type="button" data-psi="9" aria-pressed="true">9 PSI</button><button type="button" data-psi="15" aria-pressed="false">15 PSI</button></div>
 </section>
 </div>
 <div class="air-key text-small"><span><i style="--k:var(--signal)"></i>INSTRUMENT AIR</span><span><i style="--k:var(--supply)"></i>SUPPLY</span><span><i style="--k:var(--out)"></i>OUT</span><span><i style="--k:var(--exh)"></i>EXH</span></div>
@@ -104,8 +110,20 @@ function render(unit){
 }
 let phase=0, previous=null;
 for(const unit of root.querySelectorAll('.pilot-unit')){
- unit.querySelector('input').addEventListener('input',()=>render(unit));
- render(unit);
+ const slider=unit.querySelector('input');
+ const presets=unit.querySelectorAll('[data-psi]');
+ function update(){
+  render(unit);
+  for(const btn of presets) btn.setAttribute('aria-pressed',String(Number(slider.value)===Number(btn.dataset.psi)));
+ }
+ slider.addEventListener('input',update);
+ for(const btn of presets){
+  btn.addEventListener('click',()=>{
+   slider.value=btn.dataset.psi;
+   update();
+  });
+ }
+ update();
 }
 function animate(now){
  if(previous!==null) phase=(phase-Math.min(100,now-previous)*0.043)%26;
