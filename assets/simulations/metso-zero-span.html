@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metso Positioner | Zero &amp; Span</title>
+<style>
+html{color-scheme:light;background:#e5edf3}
+body{margin:0;background:#e5edf3;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45}
+*,*::before,*::after{box-sizing:border-box}
+</style>
+</head>
+<body>
+<div id="metso-cal" dir="ltr">
+<style>
+#metso-cal{display:grid;gap:12px;color:var(--foreground);font-family:inherit;color-scheme:light;background:#e5edf3;padding:12px;border-radius:12px;
+--background:#f9fafb;--foreground:#17212b;--muted:#e3e8ee;--muted-foreground:#52606d;--card:#f9fafb;--card-foreground:#17212b;--border:#c6ced7;--input:#b8c2ce;--primary:#243b50;--primary-foreground:#fff;--secondary:#e4e9ef;--secondary-foreground:#17212b;--accent:#dde5ee;--accent-foreground:#17212b;--ring:#536f8b;--green:#147d42;--red:#b32626;--viz-series-1:#3278a4}
+#metso-cal .mech{width:100%;height:auto;display:block}
+#metso-cal .mech text{fill:var(--foreground);font:500 21px Arial,sans-serif}
+#metso-cal .metal{fill:url(#mcMetal);stroke:#63717e;stroke-width:1.6}
+#metso-cal .turn{touch-action:none;cursor:grab;user-select:none}
+#metso-cal .turn:active{cursor:grabbing}
+#metso-cal .knob-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+#metso-cal .knob-rows>div{display:grid;gap:5px}
+#metso-cal .knob-buttons{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+#metso-cal .reading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#metso-cal .control{display:grid;gap:4px}
+#metso-cal .track{height:9px;background:var(--muted);border-radius:8px;overflow:hidden}
+#metso-cal .fill{height:100%;background:var(--viz-series-1);transition:width .18s}
+#metso-cal .test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#metso-cal .test-grid>div{display:grid;gap:4px;text-align:center;align-content:start}
+#metso-cal .test-grid button{width:100%}
+#metso-cal .test-state{min-height:2.6em}
+#metso-cal .pass{color:var(--green)}
+#metso-cal .fail{color:var(--red)}
+#metso-cal .pending{color:var(--muted-foreground)}
+#metso-cal .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* Fixed light appearance also when the surrounding page uses dark mode. */
+#metso-cal, #metso-cal h2, #metso-cal strong, #metso-cal label,
+#metso-cal output, #metso-cal span, #metso-cal .test-state {
+ color:#15202b !important;
+}
+#metso-cal .mech text {fill:#f1f5f9 !important;}
+#metso-cal .btn:not(.btn-primary) {
+ background-color:#e4e9ef !important;color:#15202b !important;border-color:#aab7c4 !important;
+}
+#metso-cal .btn-primary {background-color:#243b50 !important;color:#ffffff !important;}
+#metso-cal .pass, #metso-cal #mcResult.pass {color:#116b38 !important;}
+#metso-cal .fail {color:#a92323 !important;}
+#metso-cal .pending {color:#455565 !important;}
+#metso-cal #mcSignal {accent-color:#243b50;color-scheme:light;}
+
+#metso-cal{box-sizing:border-box;max-width:1120px;margin:0 auto}
+#metso-cal h2{margin:0;font-size:20px;line-height:1.35}
+#metso-cal .mc-panel{display:grid;gap:12px;min-width:0}
+#metso-cal .btn{font:inherit;font-size:14px;min-height:40px;padding:8px 10px;border:1px solid #aab7c4;border-radius:7px;cursor:pointer;line-height:1.2}
+#metso-cal .btn:focus-visible,#metso-cal input:focus-visible{outline:2px solid #3278a4;outline-offset:3px}
+#metso-cal .form-range{width:100%;margin:0;min-height:30px}
+#metso-cal .tabular-nums{font-variant-numeric:tabular-nums}
+#metso-cal .text-small{font-size:13px}
+#metso-cal .test-state{min-height:3em;font-variant-numeric:tabular-nums}
+#metso-cal .track{background:#c9d4df}
+@media(min-width:850px){
+ #metso-cal{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;padding:18px;gap:18px}
+ #metso-cal h2{grid-column:1/-1}
+}
+@media(max-width:400px){
+ #metso-cal{padding:10px;gap:9px}
+ #metso-cal .mc-panel{gap:9px}
+ #metso-cal .knob-rows{gap:6px}
+ #metso-cal .knob-buttons .btn{padding:8px 7px}
+}
+@media(prefers-reduced-motion:reduce){#metso-cal .fill{transition:none}}
+</style>
+<h2>Metso Positioner · Zero &amp; Span</h2>
+<svg class="mech" viewBox="0 0 640 355" role="img" aria-label="Metso positioner spring mechanism, zero screw left and span adjustment right, with cam">
+<defs>
+<linearGradient id="mcMetal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7c8b96"/><stop offset=".25" stop-color="#e6e9eb"/><stop offset=".55" stop-color="#a8b2bb"/><stop offset="1" stop-color="#63717e"/></linearGradient>
+<radialGradient id="mcWheel"><stop stop-color="#aab4bd"/><stop offset=".72" stop-color="#62737f"/><stop offset="1" stop-color="#46545e"/></radialGradient>
+<linearGradient id="mcSpring" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#65727d"/><stop offset=".2" stop-color="#e5e9ec"/><stop offset=".5" stop-color="#abb4ba"/><stop offset="1" stop-color="#53616c"/></linearGradient>
+</defs>
+<rect x="14" y="12" width="612" height="326" rx="20" fill="#9daab5" stroke="#718291" stroke-width="2"/>
+<rect x="25" y="23" width="590" height="304" rx="15" fill="#263440" stroke="#637584" stroke-width="1.5"/>
+<g fill="#8898a4" stroke="#54636e"><circle cx="37" cy="36" r="5"/><circle cx="603" cy="36" r="5"/><circle cx="37" cy="313" r="5"/><circle cx="603" cy="313" r="5"/></g>
+<g id="mcCam"><circle cx="105" cy="265" r="53" fill="#394953" stroke="#8796a2" stroke-width="3"/><path d="M55 265H155" stroke="#e9c73d" stroke-width="8" stroke-linecap="butt"/><circle cx="105" cy="265" r="12" class="metal"/><path d="M99 270L111 260" stroke="#364650" stroke-width="3"/></g>
+<text x="105" y="325" text-anchor="middle" style="font-size:18px">Cam</text>
+<!-- left zero screw and sliding spring seat -->
+<rect id="mcZeroStem" x="121" y="162" width="74" height="15" rx="3" class="metal"/>
+<g id="mcZeroShaft"></g>
+<rect id="mcSeat" x="195" y="145" width="14" height="49" rx="3" class="metal"/>
+<!-- The right spring support is fixed; the threaded span insert travels inside the coils. -->
+<path id="mcSpringBack" fill="none" stroke="#66747f" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+<rect x="215" y="164" width="337" height="11" rx="4" class="metal" opacity=".4"/>
+<g id="mcSpanRings">
+ <rect x="440" y="143" width="18" height="52" rx="3" class="metal"/>
+ <rect x="462" y="143" width="18" height="52" rx="3" class="metal"/>
+ <rect x="458" y="148" width="4" height="42" fill="#56636d"/>
+ <g id="mcSpanKnurl" fill="none" stroke="#46545f" stroke-width="1.8" stroke-linecap="round"></g>
+ <path d="M441 146V192M457 146V192M463 146V192M479 146V192" stroke="#e1e6e9" stroke-width="1.1" opacity=".8"/>
+</g>
+<path id="mcSpring" fill="none" stroke="url(#mcSpring)" stroke-width="8" stroke-linecap="round"/>
+<rect x="539" y="142" width="13" height="55" rx="3" class="metal"/>
+<path d="M552 131H570V212H552Z" class="metal"/>
+<path d="M570 142H582V201H570Z" class="metal"/>
+<!-- directly draggable screw heads, foreshortening omitted for clarity -->
+<g class="turn" id="mcZeroKnob" data-kind="zero">
+<circle cx="111" cy="170" r="43" fill="transparent"/>
+<circle cx="111" cy="170" r="30" fill="url(#mcWheel)" stroke="#586776" stroke-width="2"/>
+<g id="mcZeroFace"><circle cx="111" cy="170" r="24" class="metal"/><path d="M92 170H130" stroke="#35434c" stroke-width="7" stroke-linecap="round"/><path d="M111 140V145M141 170H136M111 200V195M81 170H86" stroke="#d8e0e6" stroke-width="3"/></g>
+</g>
+<g class="turn" id="mcSpanKnob" data-kind="span">
+ <rect x="422" y="125" width="76" height="88" rx="9" fill="transparent"/>
+</g>
+<path id="mcZeroLeader" d="M111 129V104" fill="none" stroke="#aabac7" stroke-width="1.5"/>
+<text id="mcZeroLabel" x="111" y="94" text-anchor="middle">ZERO</text>
+<path id="mcSpanLeader" d="M494 197V244" fill="none" stroke="#aabac7" stroke-width="1.5"/>
+<text id="mcSpanLabel" x="494" y="265" text-anchor="middle">SPAN</text>
+<path id="mcActiveLength" d="" fill="none" stroke="#8cc8ef" stroke-width="2"/>
+<text id="mcLengthLabel" x="330" y="239" text-anchor="middle" style="font-size:19px">Active spring length</text>
+</svg>
+<div class="mc-panel">
+<div class="knob-rows">
+<div><strong>ZERO</strong><output id="mcZeroVal" class="tabular-nums">0.000 turns</output><div class="knob-buttons"><button type="button" class="btn" data-nudge="zero,-1" aria-label="Turn zero counterclockwise">↶ CCW</button><button type="button" class="btn" data-nudge="zero,1" aria-label="Turn zero clockwise">↷ CW</button></div></div>
+<div><strong>SPAN · Drag ↑ / ↓</strong><output id="mcSpanVal" class="tabular-nums">0.000 turns</output><div class="knob-buttons"><button type="button" class="btn" data-nudge="span,-1" aria-label="Turn span counterclockwise">↶ CCW</button><button type="button" class="btn" data-nudge="span,1" aria-label="Turn span clockwise">↷ CW</button></div></div>
+</div>
+<div class="control"><label class="reading" for="mcSignal">Instrument air <output id="mcSignalVal" class="tabular-nums">9.0 psi</output></label><input id="mcSignal" class="form-range" type="range" min="3" max="15" step=".1" value="9"/></div>
+<div class="reading"><span>Valve travel</span><strong id="mcTravel" class="tabular-nums">50.0%</strong></div><div class="track"><div class="fill" id="mcFill" style="width:50%"></div></div>
+<div class="text-small reading"><span>Estimated travel limits</span><span>3.00 / 15.00 psi</span></div>
+<div class="test-grid">
+ <div><button class="btn" type="button" id="mcTestZero">3 psi · Test 0%</button><div class="test-state text-small" id="mcZeroTest">Not tested</div></div>
+ <div><button class="btn" type="button" id="mcTestSpan">15 psi · Test 100%</button><div class="test-state text-small" id="mcSpanTest">Not tested</div></div>
+</div>
+<div class="reading" style="align-items:flex-start;flex-wrap:wrap">
+ <strong id="mcResult" role="status" aria-live="polite">Adjust and test both endpoints</strong>
+ <button class="btn btn-primary" type="button" id="mcRandom">↻ Random calibration error</button>
+</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('metso-cal'),q=id=>root.querySelector('#'+id),svg=root.querySelector('svg');
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const v={zero:0,span:0},initial={zero:0,span:0};
+let active=null;
+const step=.125, pressureTolerance=.06;
+const tests={zero:null,span:null};
+function rawTravel(psi,z=v.zero,s=v.span){return 4*z-3.2*s+(psi-3)/12*(100-9*s+.6*z)}
+function displayedTravel(raw){return Number(clamp(raw,0,100).toFixed(1))}
+function clearTests(){tests.zero=null;tests.span=null}
+function pressureAt(target,z=v.zero,s=v.span){
+ return 3+12*(target-rawTravel(3,z,s))/(rawTravel(15,z,s)-rawTravel(3,z,s));
+}
+function updateTest(psi,travel){
+ const shown=displayedTravel(travel);
+ if(psi===3)tests.zero={reading:shown,pressure:pressureAt(0)};
+ if(psi===15)tests.span={reading:shown,pressure:pressureAt(100)};
+ const isPass=(test,target,signal)=>test!==null&&test.reading===target&&Math.abs(test.pressure-signal)<=pressureTolerance;
+ for(const [key,id,target,signal,label] of [['zero','mcZeroTest',0,3,'Starts at'],['span','mcSpanTest',100,15,'Full travel at']]){
+  const el=q(id),test=tests[key];
+  const pass=isPass(test,target,signal);
+  el.className='test-state text-small '+(test===null?'pending':pass?'pass':'fail');
+  if(test===null){el.textContent='Not tested';continue}
+  const head=test.reading===target?'✓ '+target+'% reached':'✕ '+test.reading.toFixed(1)+'% · Adjust';
+  el.textContent=head+' · '+label+' '+test.pressure.toFixed(2)+' psi'+(pass?' ✓':'');
+ }
+ const success=isPass(tests.zero,0,3)&&isPass(tests.span,100,15);
+ const el=q('mcResult'),msg=success?'✓ Calibration successful · 0% & 100%':'Adjust and test both endpoints';
+ el.className=success?'pass':'';
+ if(el.textContent!==msg)el.textContent=msg;
+}
+function adjust(kind,value){
+ const limit=kind==='span'?2:2.5;
+ const next=clamp(Math.round(value/step)*step,-limit,limit);
+ if(next===v[kind])return;
+ v[kind]=next;clearTests();draw();
+}
+function randomize(){
+ const candidates=[];
+ for(let i=-10;i<=10;i++)for(let j=-10;j<=10;j++){
+  const z=i*step,s=j*step;
+  if(!i||!j||(z===v.zero&&s===v.span))continue;
+  if(Math.abs(pressureAt(0,z,s)-3)<.15||Math.abs(pressureAt(100,z,s)-15)<.15)continue;
+  candidates.push([z,s]);
+ }
+ const [z,s]=candidates[Math.floor(Math.random()*candidates.length)];
+ v.zero=initial.zero=z;v.span=initial.span=s;
+ active=null;clearTests();q('mcSignal').value='9';draw();
+}
+const ns='http://www.w3.org/2000/svg';
+for(let i=0;i<8;i++){const p=document.createElementNS(ns,'path');p.setAttribute('d','M'+(139+i*6)+' 162l4 15');p.setAttribute('stroke','#586875');p.setAttribute('stroke-width','1.4');q('mcZeroShaft').appendChild(p)}
+let visual=null,frame=0;
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function paint(z,s,travel){
+ const compression=travel*.38, baseZl=195+z*8, zl=baseZl+compression, sr=460-s*((539-(baseZl+14))/15), left=zl+14,right=539;
+ const zeroShift=z*4+compression;
+ q('mcZeroShaft').setAttribute('transform','translate('+zeroShift+' 0)');
+ q('mcZeroStem').setAttribute('transform','translate('+zeroShift+' 0)');
+ q('mcZeroLeader').setAttribute('transform','translate('+zeroShift+' 0)');
+ q('mcZeroLabel').setAttribute('x',111+zeroShift);
+ q('mcSeat').setAttribute('x',zl);
+ q('mcSpanRings').setAttribute('transform','translate('+(sr-460)+' 0)');
+ let knurl='';for(let i=0;i<24;i++){
+   const angle=i*Math.PI/12+s*2*Math.PI;
+   if(Math.cos(angle)<0)continue;
+   const y=169+24*Math.sin(angle);
+   knurl+='M442 '+y+'H456 M464 '+y+'H478 ';
+ }
+ q('mcSpanKnurl').innerHTML='<path d="'+knurl+'"/>';
+ q('mcZeroKnob').setAttribute('transform','translate('+zeroShift+' 0)');
+ q('mcSpanKnob').setAttribute('transform','translate('+(sr-460)+' 0)');
+ q('mcZeroFace').setAttribute('transform','rotate('+z*360+' 111 170)');
+ const count=15,baseLeft=baseZl+14,pitch=(right-baseLeft)/count;
+ // Only active coils between the moving seat and span ring compress.
+ const mx=x=>x<=sr?x+compression*(sr-x)/(sr-baseLeft):x;
+ let back='',front='';
+ for(let i=0;i<count;i++){const x=baseLeft+i*pitch;
+ back+='M'+mx(x)+' 202 C'+mx(x+pitch*.1)+' 181 '+mx(x+pitch*.55)+' 130 '+mx(x+pitch)+' 136';
+ front+='M'+mx(x)+' 136 C'+mx(x-pitch*.65)+' 149 '+mx(x+pitch*.08)+' 201 '+mx(x+pitch)+' 202';
+ }
+ q('mcSpring').setAttribute('d',front);q('mcSpringBack').setAttribute('d',back);
+ q('mcActiveLength').setAttribute('d','M'+left+' 213v8H'+(sr-20)+'v-8');
+ q('mcLengthLabel').setAttribute('x',(left+sr-20)/2);
+ q('mcSpanLeader').setAttribute('d','M'+sr+' 196V218L'+(sr+20)+' 244');
+ q('mcSpanLabel').setAttribute('x',sr+20);
+ q('mcCam').setAttribute('transform','rotate('+travel*.9+' 105 265)');
+ }
+function draw(){
+ const psi=+q('mcSignal').value, travel=clamp(rawTravel(psi),0,100);
+ const target={z:v.zero,s:v.span,t:travel};
+ if(frame)cancelAnimationFrame(frame);
+ frame=0;
+ if(!visual||reduceMotion.matches||active){
+  visual=target;paint(visual.z,visual.s,visual.t);
+ }else{
+  const start={...visual},t0=performance.now(),duration=280;
+  function tick(now){
+   const f=clamp((now-t0)/duration,0,1),e=1-Math.pow(1-f,3);
+   visual={z:start.z+(target.z-start.z)*e,s:start.s+(target.s-start.s)*e,t:start.t+(target.t-start.t)*e};
+   paint(visual.z,visual.s,visual.t);
+   if(f<1)frame=requestAnimationFrame(tick);else frame=0;
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ q('mcSignalVal').textContent=psi.toFixed(1)+' psi';q('mcTravel').textContent=travel.toFixed(1)+'%';q('mcFill').style.width=travel+'%';
+ q('mcZeroVal').textContent=(v.zero-initial.zero).toFixed(3)+' turns';q('mcSpanVal').textContent=(v.span-initial.span).toFixed(3)+' turns';
+ updateTest(psi,travel);
+}
+function angle(e,g,cx,cy){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(g.getScreenCTM().inverse());return Math.atan2(p.y-cy,p.x-cx)}
+for(const [id,kind,cx,cy] of [['mcZeroKnob','zero',111,170],['mcSpanKnob','span',460,169]]){
+ const el=q(id);el.addEventListener('pointerdown',e=>{if(active)return;if(frame){cancelAnimationFrame(frame);frame=0;visual={z:v.zero,s:v.span,t:clamp(rawTravel(+q('mcSignal').value),0,100)};paint(visual.z,visual.s,visual.t)}active={id:e.pointerId,el,kind,cx,cy,accum:v[kind],last:kind==='span'?e.clientY:angle(e,el,cx,cy)};el.setPointerCapture(e.pointerId);e.preventDefault()});
+ el.addEventListener('pointermove',e=>{if(!active||active.id!==e.pointerId||active.el!==el)return;const a=kind==='span'?e.clientY:angle(e,el,cx,cy);let delta=a-active.last;if(kind!=='span'){if(delta>Math.PI)delta-=2*Math.PI;if(delta< -Math.PI)delta+=2*Math.PI;}active.accum=clamp(active.accum+delta/(kind==='span'?Math.max(30,svg.getBoundingClientRect().width/640*120):2*Math.PI),kind==='span'?-2:-2.5,kind==='span'?2:2.5);adjust(kind,active.accum);active.last=kind==='span'?e.clientY:angle(e,el,cx,cy)});
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{if(active&&active.id===e.pointerId)active=null});
+}
+root.querySelectorAll('[data-nudge]').forEach(b=>b.addEventListener('click',()=>{const [key,sign]=b.dataset.nudge.split(',');adjust(key,v[key]+Number(sign)*step)}));
+q('mcSignal').addEventListener('input',draw);
+q('mcTestZero').addEventListener('click',()=>{q('mcSignal').value='3';draw()});
+q('mcTestSpan').addEventListener('click',()=>{q('mcSignal').value='15';draw()});
+q('mcRandom').addEventListener('click',randomize);
+randomize();
+})();
+</script>
+</div>
+
+</body>
+</html>
