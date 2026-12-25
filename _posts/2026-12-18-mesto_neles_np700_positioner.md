@@ -22,6 +22,24 @@ redirect_from:
   loading="lazy">
 </iframe>
 
+<iframe
+  id="metso-zero-span-frame"
+  src="/assets/simulations/metso-zero-span.html"
+  width="100%"
+  height="650"
+  scrolling="no"
+  style="border:0; display:block;"
+  onload="
+    const frame = this;
+    const resize = () => {
+      frame.style.height =
+        frame.contentDocument.body.offsetHeight + 'px';
+    };
+    resize();
+    new ResizeObserver(resize)
+      .observe(frame.contentDocument.body);
+  ">
+</iframe>
 
 کلمات کلیدی فارسی
 
