@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Robertshaw Vibraswitch 365</title><style>
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:#f1f5f6; color:#152b34; font-family:Arial,Helvetica,sans-serif; }
+body { display:flex; justify-content:center; }
+#vib365motion { width:100%; max-width:860px; }
+#vib365motion h2 { font-size:clamp(16px,2.7vw,22px); margin:0; font-weight:600; }
+#vib365motion .card { padding:12px; background:#fff; border:1px solid #b5c5ca; border-radius:8px; }
+#vib365motion .form-range { width:100%; margin:8px 0 0; height:24px; accent-color:#1f6478; cursor:pointer; }
+#vib365motion .form-range::-webkit-slider-runnable-track { background:#b0c1c6; border-radius:8px; }
+#vib365motion .form-range::-moz-range-track { background:#b0c1c6; height:5px; border-radius:8px; }
+#vib365motion .btn { font:600 14px Arial,sans-serif; min-height:42px; padding:9px 14px; border:1px solid #859da6; background:#e4edf0; color:#152b34; border-radius:7px; cursor:pointer; }
+#vib365motion .btn-primary { background:#1f6478; color:white; border-color:#1f6478; }
+#vib365motion .btn:active { background:#b7d0d6; color:#152b34; }
+#vib365motion .form-check { display:inline-flex; align-items:center; gap:7px; min-height:42px; cursor:pointer; }
+#vib365motion .form-check-input { accent-color:#1f6478; width:19px; height:19px; }
+#vib365motion :focus-visible { outline:2px solid #1f6478; outline-offset:3px; }
+#vib365motion .note { min-height:1.2em; }
+#vib365motion .note:empty { display:block; visibility:hidden; }
+@media(max-width:540px){#vib365motion .card{padding:9px}#vib365motion .btn{font-size:13px;padding:8px 10px}#vib365motion .form-check{font-size:13px}}
+</style></head><body>
+<div id="vib365motion" dir="ltr">
+<style>
+:root:has(#vib365motion){background-color:#f1f5f6 !important;color-scheme:light;}
+#vib365motion{
+ color-scheme:light;
+ --background:#f1f5f6;
+ --foreground:#152b34;
+ --card:#ffffff;
+ --card-foreground:#152b34;
+ --primary:#1f6478;
+ --primary-foreground:#fff;
+ --secondary:#e4edf0;
+ --secondary-foreground:#152b34;
+ --muted:#a9bac0;
+ --muted-foreground:#435860;
+ --border:#8b9fa7;
+ --input:#718891;
+ --ring:#1f6478;
+ --blue:#1c768f;
+ --green:#16653b;
+ --red:#b2232c;
+ --form-range-track:#647b85;
+ display:grid;gap:12px;color:var(--foreground);background:var(--background);
+ padding:12px;border-radius:10px;
+}
+#vib365motion header h2,#vib365motion .read,#vib365motion .note{color:var(--foreground)}
+#vib365motion .drawing{display:block;width:100%;height:auto;color:#203a47;background:#f1f5f6;border-radius:8px}
+#vib365motion .drawing text{font-family:Arial,sans-serif;font-size:16px;fill:#152b34;font-weight:500}
+#vib365motion .drawing .lead{fill:none;stroke:#71838b;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+#vib365motion .drawing .metal{fill:#b5c3c9;stroke:#4c6571;stroke-width:1.5}
+#vib365motion .drawing .dark{fill:#536d79;stroke:#304854;stroke-width:1.4}
+#vib365motion .drawing .spring{fill:none;stroke:#677e89;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+#vib365motion .drawing .mag{fill:#bf6556;stroke:#844534;stroke-width:1.4}
+#vib365motion .drawing .base{fill:#c4d2d7;stroke:#68808a;stroke-width:1.5}
+#vib365motion header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#vib365motion .status{font-weight:500;color:var(--green)}
+#vib365motion .status.trip{color:var(--red)}
+#vib365motion .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;align-items:stretch}
+#vib365motion .controls label{display:grid;grid-template-rows:1fr auto;min-width:0;box-sizing:border-box}
+#vib365motion .read{display:flex;justify-content:space-between;gap:5px;align-items:flex-start;min-height:1.6em}
+#vib365motion .read b{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;flex-shrink:0}
+#vib365motion .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#vib365motion .note:empty{display:none}
+@media(max-width:540px){#vib365motion .controls{gap:10px 12px}#vib365motion .read{display:grid;grid-template-rows:minmax(2.6em,auto) auto;gap:3px}#vib365motion .read span{overflow-wrap:normal} }
+</style>
+<header><h2>Robertshaw Vibraswitch 365</h2><span class="status" aria-live="polite">NORMAL</span></header>
+<svg class="drawing main" viewBox="0 0 440 313" role="img" aria-label="Robertshaw 365 mechanical cutaway">
+<defs>
+<radialGradient id="vib365-spring-halo"><stop offset="0" stop-color="#f2ba36" stop-opacity=".85"/><stop offset=".55" stop-color="#f2ba36" stop-opacity=".42"/><stop offset="1" stop-color="#f2ba36" stop-opacity="0"/></radialGradient>
+<radialGradient id="vib365-magnet-halo"><stop offset="0" stop-color="#29a9e3" stop-opacity=".95"/><stop offset=".55" stop-color="#29a9e3" stop-opacity=".5"/><stop offset="1" stop-color="#29a9e3" stop-opacity="0"/></radialGradient>
+<radialGradient id="vib365-coil-halo"><stop offset="0" stop-color="#f68b2a" stop-opacity=".95"/><stop offset=".6" stop-color="#f68b2a" stop-opacity=".42"/><stop offset="1" stop-color="#f68b2a" stop-opacity="0"/></radialGradient>
+</defs><g></g></svg>
+<div class="controls">
+<label class="card"><span class="read"><span>Peak acceleration</span><b class="acc">0.8 g</b></span><input aria-label="Peak acceleration" class="form-range accel" type="range" min="0" max="4.5" step=".1" value=".8"></label>
+<label class="card"><span class="read"><span>Setpoint</span><b class="sp">2.0 g</b></span><input aria-label="Setpoint" class="form-range set" type="range" min=".5" max="4.5" step=".1" value="2"></label>
+</div>
+<div class="actions"><button type="button" class="btn btn-primary manual">Manual reset</button><button type="button" class="btn remote">Reset coil</button><label class="form-check form-switch"><input class="form-check-input shake" type="checkbox"><span class="form-check-label">Show vibration</span></label></div>
+<div class="note" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('vib365motion'), $=q=>root.querySelector(q);
+const R=(x,y,w,h,cls='metal',rx=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" class="'+cls+'"/>';
+const P=(d,cls='lead',extra='')=>'<path d="'+d+'" class="'+cls+'" '+extra+'/>';
+const C=(x,y,r,fill='#dce6e8')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#4c6571" stroke-width="1.3"/>';
+const T=(x,y,s,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const spring=(x,y,end,w=11,n=7)=>{const h=end-y;let d='M'+x+' '+y+' L'+x+' '+(y+3);for(let i=0;i<n*2;i++)d+=' L'+(x+(i%2===0?-w:w))+' '+(y+3+(h-6)*(i+1)/(n*2+1));return d+' L'+x+' '+(end-3)+' L'+x+' '+end};
+const rot=(x,y,a,cx,cy)=>{let r=a*Math.PI/180;return [cx+(x-cx)*Math.cos(r)-(y-cy)*Math.sin(r),cy+(x-cx)*Math.sin(r)+(y-cy)*Math.cos(r)]};
+const yAt=(x,top,a,cx,cy)=>cy+(x-cx)*Math.tan(a*Math.PI/180)+(top-cy)/Math.cos(a*Math.PI/180);
+const arrow=(x,y,z,stroke)=>'<path d="M'+x+' '+y+' V'+z+' M'+(x-5)+' '+(z-7*Math.sign(z-y))+' L'+x+' '+z+' L'+(x+5)+' '+(z-7*Math.sign(z-y))+'" fill="none" stroke="'+stroke+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+const s={pos:0,press:0,coil:0,set:2,trip:false,kind:'',start:0,until:0,last:0,shake:0};
+const acc=$('.accel'), set=$('.set'), main=$('.main g'), status=$('.status'), note=$('.note');
+function drawMain(){
+ const a=-7.5*s.pos, r=s.press, q=(s.set-.5)/4, seat=108-29*q;
+ const springEnd=yAt(88,188,a,143,194);
+ const switchEnd=yAt(212,188,a,143,194);
+ const latch=rot(337,156,-18*r,303,113);
+ const halo=(x,y,rx,ry,kind,intensity)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="url(#vib365-'+kind+'-halo)" opacity="'+intensity.toFixed(2)+'"/>';
+ const gapTop=206, normalBottom=yAt(342,196,a,143,194);
+ let out='<rect x="7" y="70" width="426" height="193" rx="8" fill="#e0e9eb" stroke="#718890" stroke-width="2"/>'+
+ '<rect x="15" y="77" width="410" height="178" rx="5" fill="#f3f7f7" stroke="#93a6ad" stroke-width="1"/>'+
+ '<path d="M56 70 H120 M266 70 H313" stroke="#f1f5f6" stroke-width="12"/>'+
+ [ [12,82],[428,82],[12,251],[428,251] ].map(v=>C(v[0],v[1],3,'#9bafb5')).join('')+
+ halo(88,(seat+springEnd)/2,32,(springEnd-seat)/2+13,'spring',.28+.65*(1-q))+
+ halo(338,202,48,32,'magnet',.2+.8*(1-s.pos))+
+ halo(latch[0],latch[1]+4,45,34,'magnet',.15+.85*s.pos*(1-r))+
+ halo(214,216,62,38,'coil',s.coil)+R(30,239,372,19,'base',2)+
+ P('M49 215 H87 V224 H139 V239 H49 Z','base');
+ // Flexure pivot: fixed lower block, moving upper block, thin leaf between them.
+ const leafStart=rot(108,211,a,143,194), leafEnd=rot(143,211,a,143,194);
+ out+='<g transform="rotate('+a+' 143 194)">'+
+ P('M108 195 H113 L127 191 H138 L145 195 V211 H108 Z','metal')+'</g>'+
+ P('M56 214 H84 C94 214 '+(leafStart[0]-8)+' '+(leafStart[1]+1)+' '+leafStart[0]+' '+leafStart[1]+' L'+leafEnd[0]+' '+leafEnd[1],'spring','style="stroke:#ae8050;stroke-width:3;stroke-linecap:round"');
+ // U-shaped reset-coil frame, bobbin, core and windings; structural parts do not move.
+ out+=P('M157 204 V230 H271 V204','dark','style="fill:none;stroke-width:6;stroke-linejoin:round"')+
+ R(179,214,72,13,'metal',2)+R(191,207,48,7,'dark',1)+
+ Array.from({length:10},(_,i)=>'<rect x="'+(183+i*6.6)+'" y="215" width="3.5" height="11" rx="1" fill="'+(s.coil>.1?'#e49537':'#a4784b')+'"/>').join('')+
+ R(180,226,70,4,'metal',1)+
+ R(286,196,10,43,'metal',2)+R(280,235,22,4,'dark',1)+
+ R(321,206,35,33,'mag',3)+R(321,206,35,6,'metal',1);
+ // Armature and its pole plate.
+ out+='<g transform="rotate('+a+' 143 194)">'+P('M70 188 H112 L127 184 H145 L155 188 H359 V196 H151 L138 192 H128 L113 196 H70 Z','dark')+R(321,196,35,4,'metal',1)+'</g>';
+ // Screw and spring: higher setting relaxes the spring; screw seat moves continuously.
+ out+=R(67,67,42,11,'dark',3)+R(84,46+(seat-94),8,seat-(46+(seat-94)),'metal',1)+
+ R(72,40+(seat-94),32,9,'metal',3)+R(71,seat-7,34,7,'metal',2)+
+ P(spring(88,seat,springEnd,12,8),'spring');
+ // Microswitch plunger stays tangent to moving armature.
+ out+='<rect x="169" y="115" width="91" height="41" rx="6" fill="'+(s.pos>.65?'#ca2632':'#b5c3c9')+'" stroke="'+(s.pos>.65?'#9c1924':'#4c6571')+'" stroke-width="1.5"/>'+
+ (s.pos>.65?'<text x="214.5" y="131" text-anchor="middle" style="fill:#fff;font-size:14px">Microswitch</text><text x="214.5" y="148" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:600">ACTUATED</text>':T(214,140,'Microswitch','middle'))+
+ '<rect x="207" y="156" width="10" height="'+Math.max(3,switchEnd-156)+'" rx="2" fill="'+(s.pos>.65?'#ca2632':'#aebfc6')+'" stroke="'+(s.pos>.65?'#9c1924':'#4c6571')+'" stroke-width="1.3"/>';
+ // Reset button compresses its own return spring and acts on rocker left of pivot.
+ let d=10*r;
+ out+=R(286,49+d,7,59,'metal',2)+
+ P(spring(289,56+d,101,9,6),'spring')+R(273,40+d,32,12,'metal',5)+
+ '<g transform="rotate('+(-18*r)+' 303 113)">'+R(281,108,66,8,'dark',3)+R(329,116,17,34,'metal',2)+R(323,149,28,14,'mag',2)+'</g>'+C(303,113,5);
+ if(s.coil>.01)out+='<rect x="176" y="207" width="78" height="24" rx="4" fill="#ecaa45" opacity="'+(s.coil*.33)+'"/>';
+ // Labels are in dedicated areas, outside moving parts.
+ out+=T(16,17,'Setpoint screw')+P('M88 21 V'+(40+(seat-94)-2))+
+ T(115,91,'Compression')+T(115,108,'spring')+P('M111 103 L100 '+(seat+16))+
+ T(114,167,'Armature')+P('M151 172 V184')+
+ T(260,23,'Reset button')+P('M289 28 V'+(39+d))+
+ T(323,49,'Return')+T(323,66,'spring')+P('M318 63 L300 83')+
+ T(426,115,'Latching','end')+T(426,132,'magnet','end')+P('M372 138 L'+(latch[0]+12)+' '+latch[1])+
+ T(421,183,'Air gap','end')+P('M373 188 L357 '+((normalBottom+gapTop)/2))+
+ T(18,280,'Leaf spring')+P('M64 265 V253 L97 214')+
+ T(140,280,'Reset coil')+P('M186 265 V258 L210 230')+
+ T(260,280,'Stop pin')+P('M290 265 V240')+
+ T(422,279,'Hold-down','end')+T(422,297,'magnet','end')+P('M353 264 V240');
+ return out;
+}
+function reset(kind){s.kind=kind;s.start=performance.now();s.until=s.start+950;}
+$('.manual').onclick=()=>reset('manual');
+$('.remote').onclick=()=>reset('remote');
+function frame(now){
+ const dt=Math.min(40,now-(s.last||now));s.last=now;
+ const a=+acc.value, sp=+set.value, resetting=now<s.until, elapsed=now-s.start;
+ const approach=(x,target,tau)=>x+(target-x)*(1-Math.exp(-dt/tau));
+ s.set=approach(s.set,sp,95);
+ s.press=approach(s.press,resetting&&s.kind==='manual'?1:0,65);
+ s.coil=approach(s.coil,resetting&&s.kind==='remote'?1:0,70);
+ if(resetting&&elapsed>210)s.trip=false;else if(!resetting&&a>=sp)s.trip=true;
+ s.pos=approach(s.pos,s.trip?1:0,95);
+ s.shake=approach(s.shake,$('.shake').checked?Math.min(5,a*1.35):0,120);
+ const off=Math.sin(now/31)*s.shake;
+ main.setAttribute('transform','translate(0 '+off.toFixed(2)+')');
+ main.innerHTML=drawMain();
+ $('.acc').textContent=a.toFixed(1)+' g';$('.sp').textContent=sp.toFixed(1)+' g';
+ status.classList.toggle('trip',s.trip);const st=resetting?'RESETTING':s.trip?'TRIPPED':'NORMAL';
+ if(status.textContent!==st)status.textContent=st;
+ const msg=resetting?(s.kind==='manual'?'Latching magnet lifted — armature released':'Reset coil energized'):'';
+ if(note.textContent!==msg)note.textContent=msg;
+ requestAnimationFrame(frame);
+}
+main.innerHTML=drawMain();requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
