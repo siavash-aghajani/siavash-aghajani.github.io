@@ -25,6 +25,5 @@ redirect_from:
 </iframe>
 
 
-<iframe id="vibraswitch365" src="/assets/simulations/vibraswitch-365.html" style="width:100%;height:850px;border:0;" scrolling="no" onload="const f=this; const c=f.contentDocument.getElementById('vib365motion'); const resize=()=>f.style.height=Math.ceil(c.getBoundingClientRect().height)+'px'; resize(); new ResizeObserver(resize).observe(c);"> </iframe> 
 
 tags: دی اریتور، هوازدا، دی اریتور بویلر، کنترل سطح، اسپلیت رنج، ابزار دقیق، Deaerator, Split Range Control, Level Control, Boiler Feed Water
