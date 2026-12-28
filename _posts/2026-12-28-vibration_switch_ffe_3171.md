@@ -14,9 +14,9 @@ redirect_from:
 # FFE 3171 vibration switch simulator
 
 <iframe
-  id="ffe3171-frame"
   src="/assets/simulations/ffe-3171.html"
-  style="width:100%;height:850px;border:0;"
+  style="width:100%;max-width:500px;height:850px;
+         border:0;display:block;margin:auto;"
   scrolling="no"
   onload="
     const box = this.contentDocument.getElementById('ffe3171');
