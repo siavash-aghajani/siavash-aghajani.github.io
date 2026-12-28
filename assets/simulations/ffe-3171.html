@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FFE 3171 MR – Vibration Switch</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;background:#eff4f5;color:#172d36;font-family:Arial,Helvetica,sans-serif}
+body{overflow-x:hidden}
+#ffe3171{max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
+#ffe3171 .card{padding:12px;background:#fff;border:1px solid #96abb3;border-radius:10px;box-shadow:0 1px 3px #172d3611}
+#ffe3171 .form-range{display:block;width:100%;min-width:0;margin:6px 0;accent-color:#216779;cursor:pointer;height:28px}
+#ffe3171 .btn{font:inherit;font-weight:700;border:1px solid #175869;border-radius:8px;padding:12px 18px;cursor:pointer;color:#fff;background:#216779;touch-action:manipulation}
+#ffe3171 .btn:hover{background:#185465}
+#ffe3171 .btn:active{background:#123d4c}
+#ffe3171 .form-check{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+#ffe3171 .form-check-input{width:20px;height:20px;accent-color:#216779;cursor:pointer;margin:0}
+#ffe3171 .rangeends,#ffe3171 .sub{font-weight:600}
+#ffe3171 :focus-visible{outline:2px solid #216779;outline-offset:3px}
+@media(max-width:450px){#ffe3171 .card{padding:8px}#ffe3171 .actions{gap:10px}#ffe3171 .btn{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div id="ffe3171" dir="ltr">
+<style>
+#ffe3171{--background:#eff4f5;--foreground:#172d36;--card:#fff;--card-foreground:#172d36;--primary:#216779;--primary-foreground:#fff;--border:#96abb3;--input:#647f89;--ring:#216779;--muted:#dae5e8;--muted-foreground:#435860;color-scheme:light;color:var(--foreground);background:var(--background);padding:10px;border-radius:10px;display:grid;gap:12px}
+#ffe3171 header{text-align:center;display:grid;gap:4px}#ffe3171 h2{color:var(--foreground);margin:0;font-weight:600}#ffe3171 .status{text-align:center;font-weight:600;color:#17663b}#ffe3171 .status.trip{color:#bd2430}
+#ffe3171 .diagram{display:block;width:100%;height:auto;max-width:680px;margin:auto}#ffe3171 .diagram text{font:500 14px Arial,sans-serif;fill:var(--foreground)}#ffe3171 .diagram .strong{font-weight:bold}#ffe3171 .diagram .small{font-size:13px}
+#ffe3171 .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}#ffe3171 .controls label{display:grid;align-content:space-between;gap:6px;min-width:0}#ffe3171 .read{display:flex;justify-content:space-between;gap:5px;color:var(--foreground);font-weight:600}#ffe3171 .read b{white-space:nowrap}#ffe3171 .actions{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}#ffe3171 .sub{text-align:center;color:#435860;font-variant-numeric:tabular-nums}#ffe3171 .rangeends{display:flex;justify-content:space-between;gap:3px;font-size:12px;color:#374f59}
+@media(min-width:600px){#ffe3171 h2{font-size:30px}#ffe3171 .status{font-size:22px}#ffe3171 .read,#ffe3171 .actions{font-size:18px}}
+@media(max-width:450px){#ffe3171 .read{display:grid;gap:3px}#ffe3171 .controls{gap:7px}}
+</style>
+<header><h2>FFE 3171 MR</h2><div class="status" aria-live="polite">NORMAL</div></header>
+<svg class="diagram" viewBox="0 0 440 412" role="img" aria-label="Cutaway showing adjustable permanent magnet, steel ball, latching lever, microswitch and manual reset">
+<defs>
+<linearGradient id="ffeMetal" x1="0" x2="1"><stop stop-color="#899fa9"/><stop offset=".35" stop-color="#e4ebee"/><stop offset=".65" stop-color="#bacbd1"/><stop offset="1" stop-color="#778e98"/></linearGradient>
+<radialGradient id="ffeBall" cx=".28" cy=".25" r=".8"><stop stop-color="#f8fafb"/><stop offset=".38" stop-color="#c5d3d9"/><stop offset="1" stop-color="#687f8b"/></radialGradient>
+<radialGradient id="ffeField"><stop stop-color="#247ddd" stop-opacity=".85"/><stop offset="1" stop-color="#247ddd" stop-opacity="0"/></radialGradient>
+<radialGradient id="ffeAlarm"><stop stop-color="#ef3543" stop-opacity=".5"/><stop offset="1" stop-color="#ef3543" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ffeScene"></g>
+</svg>
+<div class="controls">
+<label class="card"><span class="read"><span>Peak acceleration</span><b class="acc-read">0.8 g</b></span><input class="form-range accel" type="range" min="0" max="10" step=".1" value=".8" aria-label="Peak acceleration"><span class="rangeends"><span>0 g</span><span>10 g</span></span></label>
+<label class="card"><span class="read"><span>Setpoint</span><b class="set-read">3.0 g</b></span><input class="form-range turn" type="range" min="-3" max="1.2" step=".05" value="0" aria-label="Adjustment screw turns"><span class="rangeends"><span>Retract</span><span>Advance</span></span><span class="sub turns">0.00 turns</span></label>
+</div>
+<div class="actions"><button type="button" class="btn btn-primary reset">Manual reset</button><label class="form-check form-switch"><input type="checkbox" class="form-check-input shake"><span class="form-check-label">Show vibration</span></label></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('ffe3171'),$=q=>root.querySelector(q),scene=$('#ffeScene');
+const state={trip:false,p:0,turn:0,reset:0,until:0,last:0,shake:0};
+const curve=[[-3,1],[-2.5,1.4],[-2,1.6],[-1,2.1],[-.4,2.5],[0,3],[.4,4],[.7,5],[1,7],[1.25,8.9]];
+function threshold(x){for(let i=1;i<curve.length;i++){if(x<=curve[i][0]){let [a,b]=curve[i-1],[c,d]=curve[i];return b+(x-a)*(d-b)/(c-a)}}return 8.9}
+const R=(x,y,w,h,fill='#b9c9d0',stroke='#56717f',rx=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="1.4"/>`;
+const P=(d,stroke='#617b87',w=1.2,fill='none')=>`<path d="${d}" stroke="${stroke}" stroke-width="${w}" fill="${fill}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const T=(x,y,t,anchor='start',cls='',color='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}" ${color?'style="fill:'+color+'"':''}>${t}</text>`;
+const C=(x,y,r,fill='#bbcbd2',stroke='#526e7b')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+function spring(x,a,b,w,n){let d='M'+x+' '+a;for(let i=0;i<2*n;i++)d+=' L'+(x+(i%2?-w:w))+' '+(a+(b-a)*(i+1)/(2*n+1));return d+' L'+x+' '+b}
+function draw(now){
+const p=state.p,rr=state.reset,turn=state.turn,shift=turn<0?turn*5:turn*9,magBottom=158+shift,ballY=202+30*p,resetLift=35*rr,active=p>.52,magLabelY=144+shift;
+let a=
+P('M98 133 H80 Q61 134 61 153 Q61 172 80 173 H98','#627d88',1.8,'#c7d7dc')+
+P('M345 289 H360 Q382 290 382 308 Q382 326 360 328 H345','#627d88',1.8,'#c7d7dc')+
+C(79,153,6,'#eff4f5')+C(361,308,6,'#eff4f5')+
+R(96,63,250,302,'#c7d6db','#6c8792',10)+R(105,72,232,284,'#f8fafb','#9eb2bb',6)+
+R(111,63,26,10,'url(#ffeMetal)')+R(305,48,25,24,'url(#ffeMetal)')+R(308,43,19,6,'#7f969f')+
+R(130,58,35,57,'#b8cbd1','#597583',2)+R(135,63,25,49,'#eff3f5','#7f98a2',1)+
+`<g transform="translate(0 ${shift})">`+
+R(140,46,16,76,'url(#ffeMetal)','#536f7c',2)+R(127,34,42,12,'url(#ffeMetal)')+
+`<ellipse cx="148" cy="35" rx="20" ry="5" fill="#d9e3e7" stroke="#667f8b" stroke-width="1.3"/>`+
+`<g transform="rotate(${turn*360} 148 35)">`+P('M137 35 H159','#405b69',2.5)+'</g>'+
+Array.from({length:10},(_,i)=>P('M140 '+(53+i*6)+' l16 -3','#627d88',1)).join('')+
+R(139,113,18,45,'#ad5551','#843d39',2)+R(139,149,18,9,'#c07b72','#843d39',1)+'</g>'+
+`<ellipse cx="148" cy="${(magBottom+ballY-21)/2}" rx="${31+5*(1-p)}" ry="${Math.max(14,(ballY-21-magBottom)/2+13)}" fill="url(#ffeField)" opacity="${(.35+.5*(turn+3)/4.2)*(1-.83*p)}"/>`+
+P('M116 176 H130 L139 184 L135 190 L121 184 H116 Z','#58727e',1.5,'url(#ffeMetal)')+
+P('M180 176 H166 L157 184 L161 190 L175 184 H180 Z','#58727e',1.5,'url(#ffeMetal)')+
+R(204,107,45,65,'url(#ffeMetal)','#657e8a',3)+
+[116,137,158].map(y=>C(214,y,3,'#e3eaed')+C(239,y,3,'#e3eaed')).join('')+
+R(214,172,26,29,'#ad5551','#843d39',2)+
+`<ellipse cx="227" cy="${205+p*7}" rx="24" ry="19" fill="url(#ffeField)" opacity="${.8-.58*p}"/>`+
+(active?`<ellipse cx="294" cy="244" rx="48" ry="43" fill="url(#ffeAlarm)"/>`:'')+
+R(263,218,61,57,active?'#ba303c':'#d6e2e7',active?'#96252f':'#68838f',5)+
+T(293.5,236,'MICRO','middle','small',active?'#fff':'')+T(293.5,251,'SWITCH','middle','small',active?'#fff':'')+
+T(293.5,266,active?'TRIP':'NORMAL','middle','small',active?'#fff':'#17663b')+
+R(286,275,14,9+10*p,'url(#ffeMetal)','#55717e',1)+
+`<g transform="translate(0 ${20*p}) rotate(${-6*p} 229 226)">`+
+P('M118 226 H230 V285 H321','#506b79',7,'none')+
+P('M118 224 H228 V283 H321','#d3e2e8',2,'none')+
+R(219,205,17,22,'url(#ffeMetal)','#526e7a',2)+C(227,226,4,'#e0e9ed')+'</g>'+
+C(148,ballY,21,'url(#ffeBall)','#5c7480')+
+R(106,286,29,8,'url(#ffeMetal)','#55717e',1)+
+R(144,264-resetLift,8,118,'url(#ffeMetal)','#55717e',1)+
+R(135,286,26,8,'url(#ffeMetal)','#55717e',2)+
+P(spring(148,294,350-resetLift,9,7),'#55717e',2.4)+
+R(134,350-resetLift,28,5,'url(#ffeMetal)','#55717e',1)+
+R(137,374-resetLift,22,26,'url(#ffeMetal)','#526e7b',3)+
+R(130,399-resetLift,36,9,'#647f8c','#405d6a',4)+
+T(243,28,'Adjustment','start','strong')+T(243,43,'screw','start','strong')+P('M239 36 H174')+
+T(6,104,'Permanent','start','small')+T(6,119,'magnet','start','small')+
+P('M74 116 H113 V'+magLabelY+' H137','#405b69',1.6)+
+P('M131 '+(magLabelY-3)+' L139 '+magLabelY+' L131 '+(magLabelY+3)+' Z','#405b69',1,'#405b69')+
+T(8,185,'Conical','start','small')+T(8,200,'ball seat','start','small')+P('M62 181 H112')+
+T(14,241,'Steel ball','start','small')+P('M70 237 H94 L'+(148-17)+' '+(ballY+5))+
+T(267,151,'Latching','start','small')+T(267,166,'magnet','start','small')+P('M264 167 L240 185')+
+T(6,370,'Reset','start','small')+T(6,385,'button','start','small')+P('M60 382 H106 L130 '+(403-resetLift));
+scene.innerHTML=a;
+scene.setAttribute('transform','translate(0 '+(Math.sin(now/30)*state.shake).toFixed(2)+')');
+}
+$('.reset').addEventListener('click',()=>{state.until=performance.now()+800});
+function frame(now){
+const dt=Math.min(40,now-(state.last||now));state.last=now;
+const a=+$('.accel').value,t=+$('.turn').value,sp=threshold(t),resetting=now<state.until;
+const toward=(v,target,tau)=>v+(target-v)*(1-Math.exp(-dt/tau));
+state.turn=toward(state.turn,t,100);state.reset=toward(state.reset,resetting?1:0,65);
+if(resetting&&state.reset>.985)state.trip=false;
+else if(!resetting&&a>=sp)state.trip=true;
+state.p=toward(state.p,state.trip?1:0,state.trip?90:100);
+state.p=Math.min(state.p,Math.max(0,Math.min(1,(264-35*state.reset-229.5)/28.5)));
+state.shake=toward(state.shake,$('.shake').checked?Math.min(3,a*.55):0,120);
+$('.acc-read').textContent=a.toFixed(1)+' g';$('.set-read').textContent=sp.toFixed(1)+' g';$('.turns').textContent=(t>0?'+':'')+t.toFixed(2)+' turns';
+const st=resetting?'RESETTING':state.trip?'TRIPPED':'NORMAL';if($('.status').textContent!==st)$('.status').textContent=st;$('.status').classList.toggle('trip',state.trip);
+draw(now);requestAnimationFrame(frame);
+}
+draw(0);requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

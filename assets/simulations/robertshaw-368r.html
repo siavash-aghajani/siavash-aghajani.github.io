@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Robertshaw Vibraswitch 368-R</title><style>*{box-sizing:border-box}html,body{margin:0;padding:0;background:#f1f5f6;font-family:Arial,sans-serif;color:#172d36}#vib368{max-width:760px;margin:0 auto}#vib368 .card{background:#fff;border:1px solid #aebfc5;border-radius:9px;padding:12px}#vib368 .form-range{width:100%;margin:0;accent-color:#216779;touch-action:pan-y;height:26px}#vib368 .btn{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid #216779;border-radius:7px;background:#216779;color:#fff;cursor:pointer}#vib368 .btn:active{background:#154c5a}#vib368 .form-check{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:600;cursor:pointer}#vib368 .form-check-input{width:20px;height:20px;accent-color:#216779;margin:0}#vib368 .read{font-weight:600}#vib368 .diagram{max-width:680px;margin:auto}@media(max-width:450px){#vib368{padding:7px;gap:9px}#vib368 .card{padding:8px}#vib368 h2{font-size:21px}}</style></head><body>
+<div id="vib368" dir="ltr">
+<style>
+#vib368{--background:#f1f5f6;--foreground:#172d36;--card:#fff;--card-foreground:#172d36;--primary:#216779;--primary-foreground:#fff;--muted:#dbe5e8;--muted-foreground:#435860;--border:#95aab1;--input:#647f89;--ring:#216779;--green:#17663b;--red:#bd2430;--blue:#147fbd;color-scheme:light;color:var(--foreground);background:var(--background);padding:10px;display:grid;gap:12px;border-radius:10px}
+#vib368 header{text-align:center;display:grid;gap:4px}#vib368 h2{margin:0;color:var(--foreground);font-weight:600}#vib368 .status{color:var(--green);font-weight:600;text-align:center}#vib368 .status.trip{color:var(--red)}
+#vib368 .diagram{width:100%;height:auto;display:block;overflow:visible}
+#vib368 .diagram text{font:500 14px Arial,sans-serif;fill:var(--foreground)}#vib368 .diagram .small{font-size:13px}#vib368 .diagram .strong{font-weight:bold}#vib368 .diagram .line{fill:none;stroke:#8da2aa;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}#vib368 .diagram .bore{fill:none;stroke:#e1e9eb;stroke-width:3.3;stroke-linejoin:round;stroke-linecap:round}#vib368 .diagram .metal{fill:#b5c5cb;stroke:#516d79;stroke-width:1.4}#vib368 .diagram .dark{fill:#536d79;stroke:#304854;stroke-width:1.3}#vib368 .diagram .mag{fill:#b95c52;stroke:#824338;stroke-width:1.2}#vib368 .diagram .spring{fill:none;stroke:#526c78;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}#vib368 .diagram .leader{fill:none;stroke:#768e98;stroke-width:1;stroke-linejoin:round}
+#vib368 .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}#vib368 .controls label{display:grid;gap:6px;min-width:0}#vib368 .read{display:flex;justify-content:space-between;align-items:center;gap:5px;color:var(--foreground)}#vib368 .read b{white-space:nowrap}#vib368 .actions{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+#vib368 .note{text-align:center;color:var(--foreground);min-height:1.3em}#vib368 .pressures{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;font-weight:500}#vib368 .pressures b{font-variant-numeric:tabular-nums}
+@media(min-width:600px){#vib368 h2{font-size:30px}#vib368 .status{font-size:24px}#vib368 .read,#vib368 .actions,#vib368 .pressures{font-size:18px}}
+@media(max-width:450px){#vib368 .read{display:grid;gap:3px}#vib368 .controls{gap:8px}}
+</style>
+<header><h2>Robertshaw Vibraswitch 368-R</h2><div class="status" aria-live="polite">NORMAL</div></header>
+<svg class="diagram" viewBox="0 0 440 488" role="img" aria-label="Pneumatic vibration switch cutaway and alarm relay circuit">
+<defs><radialGradient id="v368alarm"><stop stop-color="#f63238" stop-opacity=".85"/><stop offset="1" stop-color="#f63238" stop-opacity="0"/></radialGradient><radialGradient id="v368springforce"><stop stop-color="#e4a032" stop-opacity=".85"/><stop offset="1" stop-color="#e4a032" stop-opacity="0"/></radialGradient><radialGradient id="v368magforce"><stop stop-color="#208bdf" stop-opacity=".95"/><stop offset="1" stop-color="#208bdf" stop-opacity="0"/></radialGradient></defs>
+<g id="v368scene"></g>
+</svg>
+<div class="pressures"><span>Control: <b class="controlP">20.0 PSI</b></span><span>Alarm output: <b class="alarmP">0.0 PSI</b></span></div>
+<div class="controls">
+<label class="card"><span class="read"><span>Peak acceleration</span><b class="acc">0.8 g</b></span><input type="range" class="form-range accel" min="0" max="4.5" step="0.1" value=".8" aria-label="Peak acceleration"></label>
+<label class="card"><span class="read"><span>Setpoint</span><b class="sp">2.0 g</b></span><input type="range" class="form-range set" min=".5" max="4.5" step=".1" value="2" aria-label="Setpoint"></label>
+</div>
+<div class="actions"><button type="button" class="btn btn-primary reset">Pneumatic reset</button><label class="form-check form-switch"><input type="checkbox" class="form-check-input shake"><span class="form-check-label">Show vibration</span></label></div>
+<div class="note" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('vib368'),$=q=>root.querySelector(q);
+const scene=$('#v368scene'),acc=$('.accel'),set=$('.set'),status=$('.status'),note=$('.note');
+const R=(x,y,w,h,cls='metal',rx=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" class="'+cls+'"/>';
+const P=(d,cls='leader',extra='')=>'<path d="'+d+'" class="'+cls+'" '+extra+'/>';
+const T=(x,y,t,anchor='start',cls='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cls+'">'+t+'</text>';
+const C=(x,y,r,fill='#c4d2d7')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#54717d" stroke-width="1.3"/>';
+const spring=(x,y,end,w=8,n=7)=>{let d='M'+x+' '+y;for(let i=0;i<2*n;i++)d+=' L'+(x+(i%2?-w:w))+' '+(y+(end-y)*(i+1)/(2*n+1));return d+' L'+x+' '+end};
+const s={trip:false,pos:0,reset:0,press:20,alarm:0,relay:0,last:0,until:0,start:0,shake:0,set:2,resetP:0,piston:0};
+const blue='#147fbd', orange='#df8737', red='#c32d36';
+function pipe(d){return P(d,'line')+P(d,'bore')}
+function flow(d,color,active,now,opacity=1,reverse=false){return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" opacity="'+opacity+'" '+(active?'stroke-dasharray="6 6" stroke-dashoffset="'+((reverse?1:-1)*now/35%12)+'"':'')+'/>'}
+const supply='M15 31 H355 V146',resetSupply='M74 31 V76',orificeTop='M215 31 V73',control='M215 112 V264 H263 V325',pilot='M215 175 H322',resetPipe='M74 124 V291 H189 V325',output='M395 175 H424 V208';
+function draw(now){
+const rr=s.reset,p=s.pos,alarm=s.relay>.5,down=s.piston,seat=359-18*(s.set-.5)/4,armY=x=>437-(x-120)*.065*p;
+const lift=437-armY(264),ballY=350-lift,rot=90*rr,open=lift>2.0,venting=open&&s.press>2.0;
+let a=T(16,18,'SUPPLY MANIFOLD · 20 PSIG','start','strong')+
+ pipe(supply)+pipe(resetSupply)+pipe(orificeTop)+pipe(control)+pipe(pilot)+pipe(resetPipe)+pipe(output)+pipe('M355 210 V225')+
+ flow(supply,blue,false,now)+flow(resetSupply,blue,rr>.65,now)+flow(orificeTop,blue,venting,now)+flow(control,blue,venting,now,.45+.55*s.press/20)+flow(pilot,blue,false,now,.25+.75*s.press/20)+
+ flow(resetPipe,rr>.55?blue:orange,rr>.65||s.resetP>.5,now,rr>.65?1:.22+.7*s.resetP/20,rr<.5)+flow(output,alarm?red:orange,alarm||s.alarm>.3,now,alarm?1:s.alarm>.3?1:.18,!alarm)+
+ // Three-port rotary T plug. The unused opening faces a blind wall.
+ T(100,59,'3/2 Reset valve','start','strong')+
+ pipe('M98 100 H115 V125')+
+ R(27+8*rr,92,21,16,'dark',3)+R(45+8*rr,96,10,8,'metal',1)+
+ C(74,100,26,'#788f99')+C(74,100,21,'#c8d6da')+
+ '<g transform="rotate('+rot+' 74 100)">'+
+ '<circle cx="74" cy="100" r="20" fill="#9db0b8" stroke="#435e69" stroke-width="1.5"/>'+
+ '<path d="M54 100 H94 M74 100 V120" stroke="#405966" stroke-width="10" stroke-linecap="butt" fill="none"/>'+
+ '<path d="M54 100 H94 M74 100 V120" stroke="#edf4f6" stroke-width="6" stroke-linecap="butt" fill="none"/>'+
+ '<path d="M57 89 L63 84" stroke="#405966" stroke-width="2.5" stroke-linecap="round"/></g>'+
+ (rr>.93?flow('M74 76 V124',blue,true,now):rr<.07?flow('M74 124 V100 H115 V125',orange,s.resetP>.5,now,.8):'')+
+ T(91,74,'P','start','small')+T(64,143,'A','end','small')+T(118,95,'R','start','small')+T(115,142,'VENT','middle','small')+
+ T(91,162,rr>.93?'P → A':rr<.07?'A → R':'TURNING','start','small')+
+ R(202,73,26,39,'metal',5)+'<path d="M207 80 L223 105 M223 80 L207 105" stroke="#516d79" stroke-width="1.7" fill="none"/>'+
+ flow('M215 73 V112',blue,venting,now)+T(234,89,'.028″ orifice','start','small')+
+ T(204,163,'Control','end','small')+T(204,178,s.press.toFixed(1)+' PSI','end','strong')+
+ '<rect x="322" y="146" width="73" height="64" rx="5" fill="'+(alarm?'#f8d7d7':'#dce7ea')+'" stroke="'+(alarm?red:'#607985')+'" stroke-width="1.6"/>'+
+ T(365,139,'Supply','start','small')+T(318,168,'T','end','small')+T(399,169,'C','start','small')+T(365,222,'VENT','start','small')+
+ (alarm?flow('M355 146 V175 H395',red,true,now):flow('M395 175 H355 V225',orange,s.alarm>.3,now,s.alarm>.3?1:.3))+
+ T(358,191,'PNEUM.','middle','small')+T(358,205,'RELAY','middle','small')+
+ (alarm?'<circle cx="424" cy="219" r="19" fill="url(#v368alarm)"/><circle cx="424" cy="219" r="8" fill="#ef2634" stroke="#a51c26"/>':'<circle cx="424" cy="219" r="8" fill="#b9c9cc" stroke="#687f89"/>')+
+ T(435,241,'ALARM OUTPUT','end','strong')+T(435,256,alarm?'ACTIVE':'OFF','end','small').replace('class="small"','class="small" style="fill:'+(alarm?red:'#17663b')+'"')+
+ '<rect x="17" y="278" width="406" height="187" rx="10" fill="#d7e5e8" stroke="#69858e" stroke-width="2"/>'+
+ '<rect x="25" y="286" width="390" height="171" rx="6" fill="#f5f8f8" stroke="#a4b7bc"/>'+
+ R(14,456,244,13,'dark',3)+R(268,456,158,13,'dark',3)+'<rect x="258" y="455" width="10" height="15" fill="#f1f5f6"/>'+
+ T(89,273,'RESET','start','strong')+T(275,273,'INLET','start','strong')+
+ pipe('M74 264 V291 H189 V325')+pipe('M263 264 V325')+
+ flow('M74 264 V291 H189 V325',rr>.55?blue:orange,rr>.65||s.resetP>.5,now,rr>.65?1:.22+.7*s.resetP/20,rr<.5)+flow('M263 264 V325',blue,venting,now,.45+.55*s.press/20)+
+ R(169,320,58,68,'dark',3)+R(174,324,48,59,'metal',2)+
+ '<rect x="178" y="327" width="40" height="'+(15+down)+'" rx="2" fill="'+(s.resetP>3?'#8acbf0':'#e7eef0')+'"/>'+
+ R(178,342+down,40,9,'dark',2)+R(193,351+down,10,38,'metal',1)+
+ P(spring(184,351+down,381,4,4),'spring')+P(spring(212,351+down,381,4,4),'spring')+
+ T(138,311,'Reset piston','middle','small')+P('M138 315 L170 330')+
+ // NC ball valve: the armature directly lifts a rigid pin and ball from their seat.
+ R(239,319,50,73,'dark',3)+
+ '<rect x="244" y="323" width="40" height="65" rx="3" fill="#dfebef" stroke="#78939e"/>'+
+ '<path d="M244 354 H253 L258 361 H270 L275 354 H284 V362 H275 L270 367 H258 L253 362 H244Z" fill="#728c98" stroke="#425b67" stroke-width="1"/>'+
+ '<rect x="261" y="'+(ballY+7)+'" width="6" height="'+(437-357)+'" rx="1" class="metal"/>'+
+ C(264,ballY,9,'#a5bac4')+
+ '<circle cx="261" cy="'+(ballY-3)+'" r="2.5" fill="#eaf4f5"/>'+
+ (venting?flow('M263 325 H248 V345 L253 352 L257 355 L259 363 L259 374 H247 V384 H300 V448 H263 V472',orange,true,now,Math.min(1,lift/8)):'')+
+ T(294,302,'Pneumatic ball valve','start','small').replace('class="small"','class="small" textLength="119" lengthAdjust="spacingAndGlyphs"')+P('M293 306 L284 323')+
+ T(309,365,'Trip','start','small')+T(309,379,'plunger','start','small')+P('M305 382 L267 399')+'<rect x="320" y="310" width="67" height="23" rx="4" fill="'+(open?'#fff1df':'#e5f1e8')+'" stroke="'+(open?'#b56825':'#43815a')+'" stroke-width="1.1"/>'+T(353.5,326,open?'OPEN':'CLOSED','middle','strong').replace('class="strong"','class="strong" style="font-size:12px;fill:'+(open?'#a45619':'#17663b')+'"')+
+ // Qualitative force halos: spring preload and the two magnetic attractions.
+ '<ellipse cx="83" cy="'+((seat+armY(83)-4)/2)+'" rx="25" ry="'+((armY(83)-4-seat)/2+9)+'" fill="url(#v368springforce)" opacity="'+(.4+.6*(4.5-s.set)/4)+'"/>'+ 
+ '<ellipse cx="343" cy="'+((448+armY(343)+7)/2)+'" rx="25" ry="15" fill="url(#v368magforce)" opacity="'+(1-.8*p)+'"/>'+ 
+ '<ellipse cx="343" cy="'+((423+armY(343))/2)+'" rx="25" ry="15" fill="url(#v368magforce)" opacity="'+(.2+.8*p)+'"/>'+ 
+ // Spring, armature and magnet geometry.
+ R(65,336,37,8,'dark',3)+R(80,seat-34,7,30,'metal',1)+R(66,seat-40,35,8,'metal',2)+R(72,seat-4,33,4,'metal',1)+Array.from({length:6},(_,i)=>P('M80 '+(seat-31+i*4)+' l7 -2','leader')).join('')+
+ P(spring(83,seat,armY(83)-4,10,7),'spring')+
+ T(110,344,'Setpoint','start','small')+T(110,359,'screw','start','small')+P('M106 340 L91 '+(seat-23))+
+ R(97,439,46,17,'metal',2)+P('M101 438 H140','spring','style="stroke:#ad8050;stroke-width:3"')+
+ R(324,450,37,9,'mag',2)+R(325,448,35,3,'metal',1)+
+ '<path d="M325 408 H360 V421.4 L325 423.675 Z" class="mag"/>'+R(337,399,10,9,'metal',1)+
+ '<path d="M70 '+armY(70)+' L360 '+armY(360)+' L360 '+(armY(360)+7)+' L70 '+(armY(70)+7)+' Z" class="dark"/>'+
+ R(195,389+down,6,39,'metal',1)+C(120,438,5)+
+ T(30,393,'Spring','start','small')+P('M69 396 L78 399')+
+ T(128,416,'Armature','start','small')+P('M165 420 V'+(armY(165)-2))+
+ T(411,376,'Latch','end','small')+T(411,389,'magnet','end','small')+P('M370 392 L352 409')+
+ T(414,442,'Hold-down','end','small').replace('class="small"','class="small" style="font-size:11px" textLength="48" lengthAdjust="spacingAndGlyphs"')+T(414,454,'magnet','end','small').replace('class="small"','class="small" style="font-size:11px"')+P('M365 451 H360')+
+ T(264,485,'VENT','middle','strong');
+scene.setAttribute('transform','translate(0 '+(Math.sin(now/29)*s.shake).toFixed(2)+')');
+scene.innerHTML=a;
+}
+$('.reset').addEventListener('click',()=>{s.start=performance.now();s.until=s.start+1050;});
+function frame(now){
+const dt=Math.min(40,now-(s.last||now));s.last=now;
+const a=+acc.value,sp=+set.value,resetting=now<s.until;
+const toward=(v,t,tau)=>v+(t-v)*(1-Math.exp(-dt/tau));
+s.reset=toward(s.reset,resetting?1:0,85);
+s.resetP=toward(s.resetP,s.reset>.75?20:0,100);
+// The reset piston advances under air pressure, taking up the free gap first.
+s.piston=toward(s.piston,s.resetP>12?9:0,85);
+if(s.piston>8.97)s.piston=9;else if(s.piston<.03)s.piston=0;
+if(resetting&&s.piston===9)s.trip=false;
+else if(!resetting&&a>=sp)s.trip=true;
+s.pos=toward(s.pos,s.trip?1:0,100);
+// Rigid rod tip: y=428+piston. Armature at rod axis: y=437-5.07*pos.
+// Once the rod contacts the armature, further piston travel pushes it down.
+s.pos=Math.min(s.pos,Math.max(0,(9-s.piston)/5.07));
+s.set=toward(s.set,sp,100);
+s.press=toward(s.press,s.pos>.17?2.5:20,s.pos>.17?250:370);
+const active=s.relay>.5?s.press<5:s.press<=3;
+s.relay=toward(s.relay,active?1:0,80);
+s.alarm=toward(s.alarm,s.relay>.5?20:0,180);
+s.shake=toward(s.shake,$('.shake').checked?Math.min(3,a*.9):0,120);
+$('.acc').textContent=a.toFixed(1)+' g';$('.sp').textContent=sp.toFixed(1)+' g';
+$('.controlP').textContent=s.press.toFixed(1)+' PSI';$('.alarmP').textContent=s.alarm.toFixed(1)+' PSI';
+const st=resetting?'RESETTING':s.trip?'TRIPPED':'NORMAL';
+if(status.textContent!==st)status.textContent=st;status.classList.toggle('trip',s.trip);
+const msg=resetting?'Reset piston pressurized':s.relay>.5?'Low control pressure → alarm relay activated':s.alarm>.3?'Alarm output venting (C → V)':'';
+if(note.textContent!==msg)note.textContent=msg;
+draw(now);requestAnimationFrame(frame);
+}
+draw(0);requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
