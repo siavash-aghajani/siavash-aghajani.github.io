@@ -12,10 +12,11 @@ redirect_from:
 
 # robert shaw vibration switch 368 simulator
 
+
 <iframe
-  id="robertshaw368"
   src="/assets/simulations/robertshaw-368r.html"
-  style="width:100%; height:850px; border:0;"
+  style="width:100%;max-width:550px;height:850px;
+         border:0;display:block;margin:auto;"
   scrolling="no"
   onload="
     const box = this.contentDocument.getElementById('vib368');
