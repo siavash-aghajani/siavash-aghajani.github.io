@@ -5,7 +5,7 @@ description: "robert shaw vibration switch simulator"
 categories: [simulation]
 tags: [simulation, instrumentation]
 redirect_from:
-  - /2027/12/28/
+  - /2026/12/28/
 ---
 * Kramdown table of contents
 {:toc .toc}
