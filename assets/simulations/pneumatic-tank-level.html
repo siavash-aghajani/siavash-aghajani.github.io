@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pneumatic Tank Level Control</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#f5f8fa;color:#132131;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}body{font-size:15px}#pneumatic-tank-readable{width:100%;padding:12px!important}#pneumatic-tank-readable .controls{gap:9px}#pneumatic-tank-readable .form-label{margin-bottom:3px}#pneumatic-tank-readable input[type=range]{display:block;width:100%;height:28px;accent-color:#176d91;cursor:pointer;margin:0}#pneumatic-tank-readable .btn{font:600 15px Arial,sans-serif;padding:9px 23px;border:1px solid #176d91;border-radius:6px;cursor:pointer;background:#176d91;color:#fff;min-height:40px}#pneumatic-tank-readable .btn:focus-visible,input:focus-visible{outline:2px solid #144e73;outline-offset:3px}@media(max-width:480px){#pneumatic-tank-readable{padding:7px!important}#pneumatic-tank-readable .controls{gap:6px}}
+</style>
+</head>
+<body>
+<div id="pneumatic-tank-readable">
+  <style>
+    #pneumatic-tank-readable{--background:#fbfdff;--foreground:#132131;--muted:#e4ecf1;--muted-foreground:#31465a;--border:#b8c5d0;--blue:#147eae;--orange:#c46b16;--primary:#176d91;--primary-foreground:#ffffff;--input:#b8c5d0;--accent:#e7f0f7;--accent-foreground:#162839;color:var(--foreground);--water:var(--blue);--signal:var(--orange);background:#f5f8fa;color-scheme:light;max-width:680px;margin:auto;padding:10px;box-sizing:border-box;}
+    #pneumatic-tank-readable .form-label{color:var(--foreground);font-weight:500;}
+    #pneumatic-tank-readable #pt-demandval, #pneumatic-tank-readable #pt-levelval {color:#101d2a !important;opacity:1 !important;font-weight:700;font-size:16px;}
+    #pneumatic-tank-readable .control-row span {color:#101d2a !important;opacity:1 !important;}
+    #pneumatic-tank-readable .drawing{display:block;width:100%;height:auto;max-width:620px;margin:auto;}
+    #pneumatic-tank-readable .label{font-size:14px;fill:var(--foreground);font-weight:500;}
+    #pneumatic-tank-readable .small{font-size:12px;fill:var(--foreground);font-weight:500;}
+    #pneumatic-tank-readable .pipe{stroke:var(--muted-foreground);stroke-width:11;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+    #pneumatic-tank-readable .bore{stroke:var(--muted);stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+    #pneumatic-tank-readable .waterflow{stroke:var(--water);stroke-width:3;stroke-linecap:round;stroke-dasharray:8 12;fill:none;}
+    #pneumatic-tank-readable .signal{stroke:var(--signal);stroke-width:2.5;stroke-dasharray:6 4;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+    #pneumatic-tank-readable .control-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    #pneumatic-tank-readable .controls{display:grid;gap:12px;max-width:580px;margin:auto;}
+    #pneumatic-tank-readable .actions{display:flex;justify-content:center;gap:8px;}
+    #pneumatic-tank-readable .motion{transition:transform .12s linear;}
+    @media(prefers-reduced-motion:reduce){#pneumatic-tank-readable .waterflow{animation:none;}}
+  </style>
+  <svg class="drawing" viewBox="0 0 430 338" role="img" aria-label="Pneumatic level transmitter on a water tank, with pressure signal shared by receiver gauge and air-to-close inlet valve positioner">
+    <defs>
+      <linearGradient id="pt-metal"><stop stop-color="var(--muted)"/><stop offset=".48" stop-color="var(--background)"/><stop offset="1" stop-color="var(--muted)"/></linearGradient>
+      <marker id="pt-arrow" markerWidth="5" markerHeight="5" refX="4.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="var(--water)"/></marker>
+      <clipPath id="pt-tankclip"><rect x="95" y="132" width="185" height="161" rx="8"/></clipPath>
+    </defs>
+    <!-- Signal manifold, receiver, positioner -->
+    <path d="M354 223V98H162V71M354 98V96" class="signal"/>
+    <circle cx="354" cy="98" r="3.5" fill="var(--signal)"/>
+    <text class="label" x="245" y="88" text-anchor="middle">0.2–1 bar</text>
+    <rect x="122" y="48" width="80" height="23" rx="4" fill="url(#pt-metal)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+    <text x="162" y="64" text-anchor="middle" class="small">Positioner</text>
+    <path d="M122 59H97V80" class="signal"/>
+    <g transform="translate(354 49) scale(1.28) translate(-354 -39)">
+    <circle cx="354" cy="39" r="37" fill="var(--background)" stroke="var(--muted-foreground)" stroke-width="2.2"/>
+    <path d="M325.42 55.50L328.02 54.00" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M321.00 39.00L322.70 39.00" stroke="var(--muted-foreground)" stroke-width="1.0" stroke-linecap="round"/>
+    <path d="M325.42 22.50L328.02 24.00" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M337.50 10.42L338.35 11.89" stroke="var(--muted-foreground)" stroke-width="1.0" stroke-linecap="round"/>
+    <path d="M354.00 6.00L354.00 9.00" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M370.50 10.42L369.65 11.89" stroke="var(--muted-foreground)" stroke-width="1.0" stroke-linecap="round"/>
+    <path d="M382.58 22.50L379.98 24.00" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M387.00 39.00L385.30 39.00" stroke="var(--muted-foreground)" stroke-width="1.0" stroke-linecap="round"/>
+    <path d="M382.58 55.50L379.98 54.00" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="338" y="55" fill="var(--foreground)" font-size="10.5" font-weight="600" text-anchor="middle">0.2</text>
+    <text x="338" y="29" fill="var(--foreground)" font-size="10.5" font-weight="600" text-anchor="middle">0.4</text>
+    <text x="354" y="19" fill="var(--foreground)" font-size="10.5" font-weight="600" text-anchor="middle">0.6</text>
+    <text x="370" y="29" fill="var(--foreground)" font-size="10.5" font-weight="600" text-anchor="middle">0.8</text>
+    <text x="370" y="55" fill="var(--foreground)" font-size="10.5" font-weight="600" text-anchor="middle">1.0</text>
+    <path id="pt-needle" d="M354 39V26" stroke="var(--signal)" stroke-width="2.6" stroke-linecap="round" transform="rotate(0 354 39)"/>
+    <circle cx="354" cy="39" r="3" fill="var(--foreground)"/>
+    <text id="pt-gauge" x="354" y="68" fill="#0876a3" font-size="12" font-weight="700" text-anchor="middle">0.60</text>
+    </g>
+    <text x="301" y="40" class="label" text-anchor="end">Receiver</text>
+    <text x="301" y="56" class="label" text-anchor="end">gauge</text>
+    <!-- water inlet and globe valve -->
+    <path d="M15 112H186V132" class="pipe"/><path d="M15 112H186V132" class="bore"/>
+    <path id="pt-fin" d="M15 112H186V132" class="waterflow"/>
+    <path d="M79 102L115 122V102L79 122Z" fill="url(#pt-metal)" stroke="var(--foreground)" stroke-width="1.5"/>
+    <path d="M72 91Q97 65 122 91V96H72Z" fill="url(#pt-metal)" stroke="var(--muted-foreground)" stroke-width="1.7"/>
+    <path d="M78 96H116" stroke="var(--muted-foreground)" stroke-width="2"/>
+    <g id="pt-stem"><path d="M97 86V110" stroke="var(--foreground)" stroke-width="3"/><path d="M90 105H104L97 113Z" fill="var(--foreground)"/></g>
+    <g id="pt-in-arrows" stroke="var(--water)" fill="none" stroke-width="1.8" marker-end="url(#pt-arrow)"><path d="M33 112H58"/><path d="M132 112H157"/></g>
+    <text x="17" y="92" class="label">Water in</text>
+    <text id="pt-valve" x="98" y="139" class="small" text-anchor="end">50% open</text>
+    <text x="20" y="154" class="small">Air to close</text>
+    <!-- tank and level scale -->
+    <rect x="93" y="130" width="189" height="165" rx="10" stroke="var(--muted-foreground)" stroke-width="2.5" fill="var(--muted)"/>
+    <g clip-path="url(#pt-tankclip)">
+      <rect x="95" y="132" width="185" height="161" fill="var(--background)"/>
+      <rect id="pt-liquid" x="95" y="212.5" width="185" height="80.5" fill="var(--water)" fill-opacity=".36"/>
+      <path id="pt-surface" d="M95 212.5H280" stroke="var(--water)" stroke-width="2"/>
+      <g stroke="var(--muted-foreground)" stroke-opacity=".5"><path d="M105 143H117M105 181H112M105 221H117M105 259H112M105 286H117"/></g>
+      <text x="188" y="194" class="label" text-anchor="middle">Water level</text>
+      <text id="pt-leveltxt" x="188" y="218" text-anchor="middle" fill="var(--foreground)" font-weight="500" font-size="25">50%</text>
+    </g>
+    <text x="121" y="147" class="small">100%</text><text x="121" y="289" class="small">0%</text>
+    <!-- differential pressure sensing lines -->
+    <path d="M282 142H304V235H327" stroke="var(--muted-foreground)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+    <path d="M282 281H304V261H327" stroke="var(--water)" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+    <rect x="327" y="223" width="55" height="53" rx="6" fill="url(#pt-metal)" stroke="var(--muted-foreground)" stroke-width="1.8"/>
+    <text x="322" y="231" class="small" text-anchor="end">L</text><text x="322" y="275" class="small" text-anchor="end">H</text>
+    <text x="354" y="241" class="label" text-anchor="middle">DP</text>
+    <text x="354" y="255" class="small" text-anchor="middle">LT</text>
+    <text id="pt-tx" x="354" y="270" class="small" text-anchor="middle">0.60 bar</text>
+    <text x="354" y="296" class="label" text-anchor="middle">Transmitter</text>
+    <!-- outlet -->
+    <path d="M188 295V317H412" class="pipe"/><path d="M188 295V317H412" class="bore"/>
+    <path id="pt-fout" d="M188 295V317H412" class="waterflow"/>
+    <g id="pt-out-arrows" stroke="var(--water)" fill="none" stroke-width="1.8" marker-end="url(#pt-arrow)"><path d="M228 317H253"/><path d="M350 317H375"/></g>
+    <text x="20" y="322" class="label">Water out</text>
+    <text id="pt-rates" x="410" y="334" class="small" text-anchor="end">In 50 · Out 35 L/min</text>
+  </svg>
+  <div class="controls">
+    <div><label class="form-label control-row" for="pt-demand"><span>Water consumption</span><strong id="pt-demandval" class="tabular-nums">35 L/min</strong></label><input id="pt-demand" class="form-range" type="range" min="0" max="100" value="35" step="1"/></div>
+    <div><label class="form-label control-row" for="pt-level"><span>Water level</span><strong id="pt-levelval" class="tabular-nums">50%</strong></label><input id="pt-level" class="form-range" type="range" min="0" max="100" value="50" step=".1"/></div>
+    <div class="actions"><button class="btn btn-primary" type="button" id="pt-run" aria-pressed="true">Pause ⏸</button></div>
+  </div>
+  <script>
+    (()=>{
+      const root=document.getElementById('pneumatic-tank-readable'),g=id=>root.querySelector('#'+id);
+      let level=50,demand=35,running=true,last=performance.now(),inPhase=0,outPhase=0;
+      const reduced=false;
+      const limit=n=>Math.max(0,Math.min(100,n));
+      function render(){
+        const opening=100-level,pressure=.2+.8*level/100,py=293-161*level/100;
+        g('pt-liquid').setAttribute('y',py);g('pt-liquid').setAttribute('height',293-py);g('pt-surface').setAttribute('d',`M95 ${py}H280`);
+        g('pt-needle').setAttribute('transform',`rotate(${-120+240*level/100} 354 39)`);
+        g('pt-stem').setAttribute('transform',`translate(0 ${4*(level/100-.5)})`);
+        g('pt-gauge').textContent=pressure.toFixed(2);g('pt-tx').textContent=pressure.toFixed(2)+' bar';
+        g('pt-leveltxt').textContent=level.toFixed(0)+'%';g('pt-levelval').textContent=level.toFixed(1)+'%';g('pt-valve').textContent=opening.toFixed(0)+'% open';
+        g('pt-level').value=level;g('pt-demandval').textContent=demand+' L/min';
+        const out=level>0?demand:Math.min(demand,opening);
+        g('pt-rates').textContent='In '+opening.toFixed(0)+' · Out '+out.toFixed(0)+' L/min';
+        for(const [id,arrows,q,phase] of [['pt-fin','pt-in-arrows',opening,inPhase],['pt-fout','pt-out-arrows',out,outPhase]]){g(id).style.opacity=q>0.01?'1':'0';g(arrows).style.opacity=q>0.01?'1':'0';g(id).style.strokeDashoffset=String(-phase);}
+      }
+      g('pt-demand').addEventListener('input',e=>{demand=Number(e.target.value);render();});
+      g('pt-level').addEventListener('input',e=>{level=Number(e.target.value);render();});
+      g('pt-run').addEventListener('click',()=>{running=!running;g('pt-run').textContent=running?'Pause ⏸':'Run ▶';g('pt-run').setAttribute('aria-pressed',String(running));render();});
+      function tick(now){const dt=Math.min(.25,Math.max(0,(now-last)/1000));last=now;if(running){level=limit(level+(100-level-demand)*dt/15);if(!reduced){inPhase=(inPhase+dt*(100-level)*1.1)%20;outPhase=(outPhase+dt*demand*1.1)%20;}render();}requestAnimationFrame(tick);}
+      render();requestAnimationFrame(tick);
+    })();
+  </script>
+</div>
+
+</body>
+</html>
