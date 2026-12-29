@@ -8,7 +8,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#fff;color:#172d39;font-family:Arial,Helvetica,sans-serif}
 body{font-size:15px}
-#ann-installed{width:100%;max-width:660px;margin:0 auto;padding:8px 8px 4px}
+#ann-installed{width:100%;max-width:530px;margin:0 auto;padding:8px 8px 4px}
 #ann-installed .form-label{margin-bottom:4px}
 #ann-installed .form-range{display:block;width:100%;height:28px;accent-color:#176d91;margin:0;cursor:pointer}
 #ann-installed .form-check{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
@@ -23,25 +23,19 @@ body{font-size:15px}
 <div id="ann-installed" dir="ltr">
 <style>
 #ann-installed{--background:#fff;--foreground:#172d39;--muted:#e4eaed;--muted-foreground:#435c67;--border:#a6b6bf;--blue:#167eac;--orange:#ba5918;--hi:#ba5918;--lo:#216b9e;--primary:#176d91;--primary-foreground:#fff;--input:#adbcc6;background:var(--background);color:var(--foreground);color-scheme:light}
-#ann-installed .ann-diagram{display:block;width:100%;height:auto;max-width:640px;margin:auto}
+#ann-installed .ann-diagram{display:block;width:100%;height:auto;max-width:510px;margin:auto}
 #ann-installed .label{font-size:15px;fill:var(--foreground);font-weight:500;stroke:none}
 #ann-installed .lead{stroke:var(--muted-foreground);stroke-width:1.15;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #ann-installed .metal{fill:url(#ai-metal);stroke:var(--muted-foreground);stroke-width:1.3}
 #ann-installed .channel{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#ann-installed .flow{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:13 20;stroke-linecap:round;fill:none;animation:ai-flow var(--flow-time,1s) linear infinite}
-@keyframes ai-flow{to{stroke-dashoffset:-33}}
-#ann-installed #ai-probe-motion{transform-box:view-box;transform-origin:177.5px 313px}
-#ann-installed #ai-probe-motion.shaking{animation:ai-vibration var(--shake-time,.5s) ease-in-out infinite}
-@keyframes ai-vibration{0%,100%{transform:skewX(0deg)}25%{transform:skewX(var(--shake-angle,1.6deg))}75%{transform:skewX(var(--shake-angle-neg,-1.6deg))}}
-@media(prefers-reduced-motion:reduce){#ann-installed #ai-probe-motion.shaking{animation:none}}
-#ann-installed .controls{max-width:620px;margin:auto;padding:0 10px 12px}
+#ann-installed .flow{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:13 20;stroke-linecap:round;fill:none;}
+#ann-installed .controls{max-width:510px;margin:auto;padding:0 10px 12px}
 #ann-installed .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;margin-top:8px}
 #ann-installed .metric{display:block;font-weight:500}
 #ann-installed #ai-v{color:#000!important;opacity:1!important}
 #ann-installed .control-label{display:flex;justify-content:space-between;font-weight:500}
 #ann-installed .support-control{display:flex;justify-content:center;margin:10px 0 0}
 #ann-installed .support-control label{color:#172d39}
-@media(prefers-reduced-motion:reduce){#ann-installed .flow{animation:none}}
 </style>
 <svg class="ann-diagram" viewBox="0 0 420 515" role="img" aria-label="Cutaway of a flanged Annubar installed in a process pipe with an optional V-shaped tip support and remote differential pressure transmitter.">
 <defs>
@@ -95,10 +89,10 @@ body{font-size:15px}
 <path d="M18 299V496M402 299V496" stroke="var(--muted-foreground)" stroke-width="3"/>
 <text class="label" x="17" y="290">Flow</text><path d="M60 284H100" stroke="var(--blue)" stroke-width="2.3" marker-end="url(#ai-arrow)"/>
 <g id="ai-flow">
-<path d="M25 333H146M25 363H146M25 393H146M25 423H146M211 333H394M211 363H394M211 393H394M211 423H394" class="flow"/>
+<path d="M25 333H146M25 363H146M25 393H146M25 423H146M211 333H394M211 363H394M211 393H394M211 423H394" class="flow" id="ai-flow-dashes"/>
 <path d="M36 381H79M271 381H314" stroke="var(--blue)" stroke-width="2.2" fill="none" marker-end="url(#ai-arrow)"/>
 </g>
-<defs><g id="ai-probe-shape">
+<g clip-path="url(#ai-upper)">
 <rect x="156" y="174" width="43" height="278" rx="5" fill="url(#ai-metal)" stroke="var(--foreground)" stroke-width="1.35"/>
 <path d="M157 126V143L167 143V434" class="channel" stroke="var(--hi)"/>
 <path d="M197 126V143H188V434" class="channel" stroke="var(--lo)"/>
@@ -107,9 +101,17 @@ body{font-size:15px}
 <path d="M188 177V435" class="channel" stroke="var(--lo)"/>
 <g fill="var(--hi)" stroke="#78380d" stroke-width=".8"><rect x="153" y="324" width="16" height="7" rx="3"/><rect x="153" y="358" width="16" height="7" rx="3"/><rect x="153" y="392" width="16" height="7" rx="3"/><rect x="153" y="426" width="16" height="7" rx="3"/></g>
 <rect x="187" y="375" width="16" height="7" rx="3" fill="var(--lo)" stroke="#174c70" stroke-width=".8"/>
-</g></defs>
-<use href="#ai-probe-shape" clip-path="url(#ai-upper)"/>
-<g clip-path="url(#ai-lower)"><g id="ai-probe-motion"><use href="#ai-probe-shape"/></g></g>
+</g>
+<g clip-path="url(#ai-lower)"><g id="ai-probe-motion">
+<rect x="156" y="174" width="43" height="278" rx="5" fill="url(#ai-metal)" stroke="var(--foreground)" stroke-width="1.35"/>
+<path d="M157 126V143L167 143V434" class="channel" stroke="var(--hi)"/>
+<path d="M197 126V143H188V434" class="channel" stroke="var(--lo)"/>
+<path d="M167 177V435M188 177V435" stroke-width="16" stroke-opacity=".15" stroke-linecap="round" fill="none" stroke="var(--muted-foreground)"/>
+<path d="M167 177V435" class="channel" stroke="var(--hi)"/>
+<path d="M188 177V435" class="channel" stroke="var(--lo)"/>
+<g fill="var(--hi)" stroke="#78380d" stroke-width=".8"><rect x="153" y="324" width="16" height="7" rx="3"/><rect x="153" y="358" width="16" height="7" rx="3"/><rect x="153" y="392" width="16" height="7" rx="3"/><rect x="153" y="426" width="16" height="7" rx="3"/></g>
+<rect x="187" y="375" width="16" height="7" rx="3" fill="var(--lo)" stroke="#174c70" stroke-width=".8"/>
+</g></g>
 <path d="M128 429L151 395" stroke="var(--hi)" stroke-width="1.7" fill="none" marker-end="url(#ai-arrow-high)"/>
 <path d="M245 428L205 379" stroke="var(--lo)" stroke-width="1.7" fill="none" marker-end="url(#ai-arrow-low)"/>
 <text x="130" y="440" text-anchor="end" class="label">4 High Pressure</text>
@@ -136,25 +138,42 @@ body{font-size:15px}
 <script>
 (()=>{
 const root=document.getElementById('ann-installed'),g=id=>root.querySelector('#'+id),input=g('ai-velocity'),support=g('ai-support-toggle');
+const probe=g('ai-probe-motion'),dashes=g('ai-flow-dashes');
+let last=null,phase=0,wave=0,v=Number(input.value);
 function update(){
-const v=Number(input.value),dp=v*v/100;
+v=Number(input.value);const dp=v*v/100;
 g('ai-v').textContent=v.toFixed(1)+' m/s';
 g('ai-ph').textContent=(1+dp/2).toFixed(4)+' bar';
 g('ai-pl').textContent=(1-dp/2).toFixed(4)+' bar';
 g('ai-dp').textContent=dp.toFixed(4)+' bar';
 g('ai-tx').textContent=dp.toFixed(4);
 g('ai-flow').style.opacity=v===0?'0':'1';
-root.style.setProperty('--flow-time',(2/Math.max(.15,v))+'s');
-root.style.setProperty('--shake-angle',(Math.min(3.0,.65+v*.5))+'deg');
-root.style.setProperty('--shake-angle-neg',(-Math.min(3.0,.65+v*.5))+'deg');
-root.style.setProperty('--shake-time',(Math.max(.22,.85-v*.115))+'s');
 updateSupport();
 }
 function updateSupport(){
 g('ai-support').style.display=support.checked?'':'none';
-g('ai-probe-motion').classList.toggle('shaking',!support.checked && Number(input.value)>0);
+if(support.checked||v===0){probe.setAttribute('transform','matrix(1 0 0 1 0 0)');wave=0;}
 }
-input.addEventListener('input',update);support.addEventListener('change',updateSupport);update();updateSupport();
+function draw(now){
+const dt=last===null?0:Math.min(.1,Math.max(0,(now-last)/1000));
+last=now;
+if(v>0){
+phase=(phase+dt*16.5*v)%33;
+dashes.setAttribute('stroke-dashoffset',(-phase).toFixed(3));
+}
+if(!support.checked && v>0){
+const period=Math.max(.22,.85-v*.115);
+wave=(wave+dt/period*Math.PI*2)%(Math.PI*2);
+const angle=Math.min(3,.65+v*.5)*Math.sin(wave)*Math.PI/180;
+const k=Math.tan(angle);
+probe.setAttribute('transform','matrix(1 0 '+k.toFixed(6)+' 1 '+(-313*k).toFixed(6)+' 0)');
+}
+}
+input.addEventListener('input',update);support.addEventListener('change',updateSupport);update();
+if(typeof window.requestAnimationFrame==='function'){
+const tick=now=>{draw(now);window.requestAnimationFrame(tick);};
+window.requestAnimationFrame(tick);
+}else{setInterval(()=>draw(Date.now()),30);}
 })();
 </script>
 </div>
