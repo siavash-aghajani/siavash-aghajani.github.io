@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "control tank with I/P"
+title: "control tank level with I/P"
 description: "how control level of a tank with a single I/P"
 categories: [simulation]
 tags: [simulation, instrumentation]
