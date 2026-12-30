@@ -46,6 +46,16 @@ html[lang="fa"] .math.prose-step{direction:rtl;text-align:right;font-family:Taho
 .quick-step .worked-heading{color:#176a49;font-size:16px;font-weight:800}
 .quick-step .step-num{background:#176a49}
 @media(max-width:600px){.worked-equation{font-size:13px}.worked-heading{font-size:13px}}
+
+.tx-figure{margin:12px 0;background:#f7fafb;border:1px solid #c6d7df;border-radius:10px;padding:8px 12px 10px;display:grid;gap:5px}
+.tx-diagram{width:100%;max-width:600px;height:auto;display:block;margin:auto}
+/* Labels are part of the schematic itself; flow arrows translate continuously. */
+.tx-figure{padding:4px 6px 6px}
+.tx-diagram{max-width:680px}
+.tx-moving-flow{animation:txFlowRight 1.05s linear infinite;will-change:transform}
+@keyframes txFlowRight{from{transform:translateX(0)}to{transform:translateX(58px)}}
+.tx-value-text{font-family:Arial,Tahoma,sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate}
+@media(prefers-reduced-motion:reduce){.tx-moving-flow{animation:none}}
 </style></head>
 <body><main>
 <header><h1><span data-en="Flow transmitter question bank" data-fa="بانک مسائل ترنسمیتر فلو">بانک مسائل ترنسمیتر فلو</span> <span dir="ltr">DP FLOW TRANSMITTER · 4–20 mA</span></h1><div class="header-actions"><button class="action" id="language" type="button" aria-label="Switch language">English</button><button class="action" id="reset"><span data-en="Reset progress" data-fa="پاک کردن پیشرفت">پاک کردن پیشرفت</span></button></div></header>
@@ -57,6 +67,7 @@ html[lang="fa"] .math.prose-step{direction:rtl;text-align:right;font-family:Taho
 <div class="qtop"><span class="type" id="type"></span><span class="qmeta" id="meta"></span><label class="master-check" id="masterType"><input type="checkbox" id="masterCheck"><span data-fa="به این تیپ سؤال مسلط شدم" data-en="I have mastered this question type">به این تیپ سؤال مسلط شدم</span></label></div>
 <div id="active">
 <h2 class="question" id="question"></h2>
+<figure id="transmitterDiagram" class="tx-figure" aria-label="شماتیک ترنسمیتر"></figure>
 <p class="subtext"><span data-en="Round flow rates and pressures with an absolute magnitude of 10 mbar or more to the nearest whole number; round all other answers to the nearest tenth. Unless otherwise stated, assume constant density and ideal conditions." data-fa="دبی و فشارهای با قدرمطلق ۱۰ mbar یا بیشتر را به نزدیک‌ترین عدد صحیح، سایر جواب‌ها را به نزدیک‌ترین یک‌دهم گرد کن. جز در صورت تصریح، چگالی ثابت و شرایط ایده‌آل فرض شده است.">دبی و فشارهای با قدرمطلق ۱۰ mbar یا بیشتر را به نزدیک‌ترین عدد صحیح، سایر جواب‌ها را به نزدیک‌ترین یک‌دهم گرد کن. جز در صورت تصریح، چگالی ثابت و شرایط ایده‌آل فرض شده است.</span></p>
 <div class="choices" id="choices" style="margin-top:12px"></div>
 <div class="solution" id="solution" hidden aria-live="polite"><p class="result" id="result"></p><div id="steps"></div><p class="why" id="why"></p><div id="stepControls" class="step-controls"><button class="action primary" id="stepNext"><span data-en="Next step" data-fa="گام بعدی">گام بعدی</span></button><button class="action" id="stepAll"><span data-en="Show all steps" data-fa="نمایش همه گام‌ها">نمایش همه گام‌ها</span></button><span id="stepProgress" class="mini"></span></div></div>
@@ -107,10 +118,106 @@ function mixedText(el,value){
  el.replaceChildren();let last=0;for(const m of value.matchAll(re)){el.append(document.createTextNode(value.slice(last,m.index)));const b=document.createElement('bdi');b.dir='ltr';b.className='latin-run';b.textContent=m[0];el.append(b);last=m.index+m[0].length;}el.append(document.createTextNode(value.slice(last)));
 }
 
+
+function renderTransmitter(q){
+ const n=q.qen.replaceAll('m³','m').match(/\d+(?:\.\d+)?/g), t=q.t;
+ let cards=[];
+ const flow=(...lines)=>cards.push({fa:'دبی',en:'Flow',lines});
+ const dp=(...lines)=>cards.push({fa:'اختلاف فشار',en:'Differential pressure',lines});
+ const current=(...lines)=>cards.push({fa:'جریان خروجی',en:'Output current',lines});
+ const factor=(...lines)=>cards.push({fa:'ضریب دبی',en:'Flow coefficient',lines});
+ const [a,b,c,d,e]=n;
+ switch(t){
+ case 0:flow('Q = ? m³/h','Qmax = '+d+' m³/h');dp('ΔP = '+e+' mbar','ΔPmax = '+b+' mbar');break;
+ case 1:flow('Q = '+e+' m³/h','Qmax = '+d+' m³/h');dp('ΔP = ? mbar','ΔPmax = '+b+' mbar');break;
+ case 2:flow('Q₂ / Q₁ = '+b);dp('ΔP₂ = ? mbar','ΔP₁ = '+a+' mbar');break;
+ case 3:flow('Q₂ = ? m³/h','Q₁ = '+a+' m³/h');dp('ΔP₂ / ΔP₁ = '+b);break;
+ case 4:flow('Q = '+b+' m³/h');dp('ΔP = '+a+' mbar');factor('K = ?');break;
+ case 5:flow('Qmax = '+d+' m³/h');dp('ΔP = '+e+' mbar','ΔPmax = '+b+' mbar');current('I = ? mA');break;
+ case 6:flow('Q = '+c+' m³/h','Qmax = '+b+' m³/h');current('I = ? mA');break;
+ case 7:flow('Q = ? m³/h','Qmax = '+d+' m³/h');dp('ΔPmax = '+b+' mbar');current('I = '+e+' mA');break;
+ case 8:flow('Qmax = '+d+' m³/h');dp('ΔP = ? mbar','ΔPmax = '+b+' mbar');current('I = '+e+' mA');break;
+ case 9:dp('URV = ? mbar','ΔP = '+b+' mbar','LRV = 0 mbar');current('I = '+c+' mA');break;
+ case 10:dp('ΔPtest = ? mbar','ΔPmax = '+b+' mbar');current('I = '+c+' mA');break;
+ case 11:flow('Qmax,new = '+c+' m³/h','Qmax,old = '+a+' m³/h');dp('URVnew = ? mbar','URVold = '+b+' mbar');break;
+ }
+ const root=$('transmitterDiagram');
+ root.setAttribute('aria-label',tr('شماتیک ترنسمیتر اختلاف فشار','Differential pressure transmitter schematic'));
+ const bench=t===9||t===10;
+ const shift=bench?106:78;
+ const coords={Flow:[10,94,186],'Differential pressure':[190,3,208],'Output current':[413,10,188],'Flow coefficient':[412,160,184]};
+ const callouts=cards.map(card=>{
+  const [x,y,w]=coords[card.en],h=27+card.lines.length*23;
+  const unknown=card.lines.some(v=>v.includes('?'));
+  const stroke=unknown?'#b66b15':'#9eb6c3',fill=unknown?'#fff2dc':'#fff';
+  const title=tr(card.fa,card.en);
+  const connector=card.en==='Flow'? `<path d="M${x+w/2} ${y+h} V${shift+133}" stroke="#7396a5" stroke-width="1.8" fill="none"/><circle cx="${x+w/2}" cy="${shift+133}" r="3" fill="#177e97"/>`:'';
+  const lines=card.lines.map((v,i)=>{
+    const target=v.includes('?');
+    const size=Math.min(target?22:19, Math.floor((w-14)/(Math.max(1,v.length)*.54)));
+    return `<text class="tx-value-text" x="${x+w/2}" y="${y+43+i*23}" text-anchor="middle" font-size="${size}" fill="${target?'#914909':'#193e51'}">${v}</text>`;
+  }).join('');
+  return `${connector}<g class="tx-inline-callout"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${unknown?2.5:1.5}"/><text x="${x+w/2}" y="${y+20}" font-size="16" font-weight="700" text-anchor="middle" fill="#284f60">${title}</text>${lines}</g>`;
+ }).join('');
+ const movingArrows=Array.from({length:12},(_,i)=>{
+  const x=-25+i*58;
+  return `<path d="M${x} 153 h23 m-8 -6 l8 6 -8 6" fill="none" stroke="#137b9b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ }).join('');
+ const pipe=bench?`
+ <rect x="30" y="97" width="120" height="63" rx="10" fill="#e8eff2" stroke="#55717f" stroke-width="2.5"/>
+ <circle cx="65" cy="121" r="16" fill="white" stroke="#496471" stroke-width="2"/><path d="M65 121L74 111" stroke="#08778e" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="121" r="2.5" fill="#496471"/>
+ <rect x="92" y="113" width="42" height="13" rx="3" fill="#b9d9df" stroke="#68868d"/>
+ <circle cx="100" cy="142" r="4" fill="#657b84"/><circle cx="115" cy="142" r="4" fill="#657b84"/>
+ <path d="M150 125 H220 V104 H266" fill="none" stroke="#68828f" stroke-width="5" stroke-linejoin="round"/>
+ 
+ <text x="90" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#254c5c">Pressure calibrator</text>
+ `:`
+ <rect x="25" y="133" width="555" height="40" rx="6" fill="#d7e7ed" stroke="#4e6978" stroke-width="2.5"/>
+ <rect x="25" y="141" width="555" height="24" rx="2" fill="#bde4ed"/>
+ <g clip-path="url(#txFlowClip)"><g class="tx-moving-flow">${movingArrows}</g></g>
+ ${t===4?'<path d="M279 130 V167" stroke="#536f7d" stroke-width="11" stroke-linecap="round"/><circle cx="276" cy="142" r="2" fill="white"/><circle cx="276" cy="151" r="2" fill="white"/><circle cx="276" cy="159" r="2" fill="white"/>':'<path d="M283 130 V146 M283 160 V176" stroke="#607784" stroke-width="10"/><path d="M276 131 V175 M290 131 V175" stroke="#45616c" stroke-width="2"/>'}
+ ${t===4?'<rect x="265" y="124" width="34" height="10" rx="3" fill="#8ca1ad" stroke="#526e7a"/><path d="M272 124 V117 H266" fill="none" stroke="#ba7b33" stroke-width="3" stroke-linecap="round"/><path d="M292 124 V117 H308" fill="none" stroke="#3286a4" stroke-width="3" stroke-linecap="round"/>':'<path d="M220 133 V105 H266 M345 133 V105 H308" fill="none" stroke="#617d8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 133 V105 H266" fill="none" stroke="#ba7b33" stroke-width="2.5"/><path d="M345 133 V105 H308" fill="none" stroke="#3286a4" stroke-width="2.5"/>'}
+ <text x="283" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#254c5c">${t===4?'Annubar':'Orifice / DP primary element'}</text>
+ `;
+ root.innerHTML=`<svg class="tx-diagram" viewBox="0 0 610 ${shift+200}" role="img" aria-label="DP transmitter"><defs>
+ <linearGradient id="txMetal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e5edf0"/><stop offset="1" stop-color="#8aa1ad"/></linearGradient>
+ <linearGradient id="txCase" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#458d99"/><stop offset="1" stop-color="#205964"/></linearGradient>
+ <clipPath id="txFlowClip"><rect x="29" y="142" width="547" height="22" rx="2"/></clipPath>
+ <marker id="txArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1883a1"/></marker>
+ <marker id="txSignalArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#536273"/></marker></defs>
+ <g transform="translate(0 ${shift})">
+ ${pipe}
+ <rect x="251" y="84" width="72" height="33" rx="5" fill="url(#txMetal)" stroke="#445e6b" stroke-width="2.5"/>
+ <rect x="260" y="99" width="13" height="19" rx="2" fill="#c2ccd1" stroke="#4a6471"/><rect x="301" y="99" width="13" height="19" rx="2" fill="#c2ccd1" stroke="#4a6471"/>
+ <text x="266" y="97" text-anchor="middle" fill="#684212" font-size="13" font-weight="bold">H</text><text x="308" y="97" text-anchor="middle" fill="#185c76" font-size="13" font-weight="bold">L</text>
+ ${bench?`<g aria-label="Low port plug">
+ <rect x="302" y="111" width="12" height="11" rx="1" fill="#a9bac2" stroke="#496471" stroke-width="1.6"/>
+ <path d="M299 119 L302 117 H314 L317 119 V126 L314 128 H302 L299 126 Z" fill="#7b939f" stroke="#405e6e" stroke-width="1.8"/>
+ <path d="M302 122 H314" stroke="#dce6ea" stroke-width="1.5"/>
+ </g>`:''}
+ <rect x="280" y="68" width="15" height="18" rx="2" fill="url(#txMetal)" stroke="#445e6b"/>
+ <rect x="240" y="21" width="94" height="51" rx="16" fill="url(#txCase)" stroke="#1d4c57" stroke-width="2.5"/>
+ <circle cx="287" cy="46" r="26" fill="#dbe5e9" stroke="#1e5966" stroke-width="4"/>
+ <circle cx="287" cy="46" r="20" fill="#f4f8f9" stroke="#7c929b" stroke-width="1.5"/>
+ <rect x="273" y="38" width="28" height="16" rx="2" fill="#b2d9c7" stroke="#5b8274"/><text x="287" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#174737">DP</text>
+ <text x="287" y="14" text-anchor="middle" font-size="15" fill="#254c5c" font-weight="700">DP Transmitter</text>
+ <g stroke="#536273" stroke-width="2.8" fill="none" stroke-linecap="round">
+ <path d="M334 39 H550"/>
+ <path d="M334 53 H550"/>
+ </g>
+ <rect x="550" y="20" width="48" height="48" rx="2" fill="#edf3f6" stroke="#405e6e" stroke-width="2.5"/>
+ <text x="574" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#214758">DCS</text>
+ <text x="444" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#314958">4–20 mA</text>
+ <rect x="402" y="56" width="85" height="22" rx="5" fill="#e1edf0" stroke="#a5bec8"/><text x="444" y="71" text-anchor="middle" font-size="13" fill="#254c5c" font-weight="bold">Square Root</text>
+ </g>
+ ${callouts}
+ </svg>`;
+}
+
 function render(){shown=false; retry=false;lastChoice=null;visibleSteps=0; const q=list[pos];$('empty').hidden=!!q;$('active').hidden=!q;$('solution').hidden=true;$('masterType').hidden=!q;$('masterCheck').checked=false;renderMastery();$('prev').disabled=!q||pos===0;updateNextControls();$('shuffle').disabled=list.length<2;$('reveal').disabled=!q;$('jump').disabled=!q;$('go').disabled=!q;$('jump').max=list.length;$('jump').value=q?pos+1:0;
  if(!q){$('empty').textContent=mastered.size===meta.templates.length?tr('همه تیپ‌های سؤال را مسلط‌شده علامت زدی! برای تمرین دوباره از بخش تیپ‌های سؤال مسلط‌شده استفاده کن.','All types are marked as mastered! Restore any type from the mastered-types panel to practice again.'):tr('سؤالی با این فیلتر باقی نمانده است. موضوع، سطح یا تیپ‌های سؤال مسلط‌شده را تغییر بده.','No questions remain with these filters. Change the topic, difficulty, or mastered types.');$('type').textContent=tr('بدون سؤال','No questions');$('meta').textContent='0 / 0';stats();save();return}
  $('type').textContent=tr('تیپ سؤال: '+meta.templates[q.t][0],'Question type: '+meta.templatesEn[q.t]);$('meta').textContent=tr('سطح '+labels[q.level]+' | '+(pos+1)+' از '+list.length+' | شناسه '+(bank.indexOf(q)+1),labelsEn[q.level]+' | '+(pos+1)+' of '+list.length+' | ID '+(bank.indexOf(q)+1));
- mixedText($('question'),tr(q.q,q.qen));const host=$('choices'); host.replaceChildren();
+ mixedText($('question'),tr(q.q,q.qen));renderTransmitter(q);const host=$('choices'); host.replaceChildren();
  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='option';const n=document.createElement('span');n.className='num';n.textContent=i+1;const v=document.createElement('bdi');v.dir='ltr';v.textContent=o;b.append(n,v);b.addEventListener('click',()=>choose(i));host.append(b)});
  if(records[q.id]){if($('mode').value==='wrong'&&!records[q.id].correct){retry=true;}else{finish(records[q.id].selected,false);}}
  stats();save();
