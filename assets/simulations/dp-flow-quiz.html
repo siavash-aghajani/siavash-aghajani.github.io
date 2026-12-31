@@ -52,10 +52,8 @@ html[lang="fa"] .math.prose-step{direction:rtl;text-align:right;font-family:Taho
 /* Labels are part of the schematic itself; flow arrows translate continuously. */
 .tx-figure{padding:4px 6px 6px}
 .tx-diagram{max-width:680px}
-.tx-moving-flow{animation:txFlowRight 1.05s linear infinite;will-change:transform}
-@keyframes txFlowRight{from{transform:translateX(0)}to{transform:translateX(58px)}}
+/* Flow motion uses SVG coordinates updated by JavaScript, not CSS animation. */
 .tx-value-text{font-family:Arial,Tahoma,sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate}
-@media(prefers-reduced-motion:reduce){.tx-moving-flow{animation:none}}
 
 /* Relationship triangle and true stacked fractions — fully offline. */
 .relationship-guide-inner{display:grid;gap:9px;margin-top:10px}
@@ -168,6 +166,25 @@ function mixedText(el,value){
 }
 
 
+// Explicit SVG animation: unaffected by desktop reduced-motion CSS settings.
+// A timer backs up the animation frame loop if an embedded browser throttles it.
+let txFlowGroup=null, txLastFrame=0;
+function updateTxFlow(now=performance.now()){
+ if(!txFlowGroup||!txFlowGroup.isConnected)return;
+ const offset=(now%1050)*58/1050;
+ txFlowGroup.setAttribute('transform','translate('+offset.toFixed(2)+' 0)');
+ txLastFrame=now;
+}
+function txFlowFrame(now){
+ updateTxFlow(now);
+ requestAnimationFrame(txFlowFrame);
+}
+requestAnimationFrame(txFlowFrame);
+setInterval(()=>{
+ const now=performance.now();
+ if(now-txLastFrame>90)updateTxFlow(now);
+},32);
+document.addEventListener('visibilitychange',()=>updateTxFlow());
 function renderTransmitter(q){
  const n=q.qen.replaceAll('m³','m').match(/\d+(?:\.\d+)?/g), t=q.t;
  let cards=[];
@@ -223,7 +240,7 @@ function renderTransmitter(q){
  `:`
  <rect x="25" y="133" width="555" height="40" rx="6" fill="#d7e7ed" stroke="#4e6978" stroke-width="2.5"/>
  <rect x="25" y="141" width="555" height="24" rx="2" fill="#bde4ed"/>
- <g clip-path="url(#txFlowClip)"><g class="tx-moving-flow">${movingArrows}</g></g>
+ <g clip-path="url(#txFlowClip)"><g class="tx-moving-flow" transform="translate(0 0)">${movingArrows}</g></g>
  ${t===4?'<path d="M279 130 V167" stroke="#536f7d" stroke-width="11" stroke-linecap="round"/><circle cx="276" cy="142" r="2" fill="white"/><circle cx="276" cy="151" r="2" fill="white"/><circle cx="276" cy="159" r="2" fill="white"/>':'<path d="M283 130 V146 M283 160 V176" stroke="#607784" stroke-width="10"/><path d="M276 131 V175 M290 131 V175" stroke="#45616c" stroke-width="2"/>'}
  ${t===4?'<rect x="265" y="124" width="34" height="10" rx="3" fill="#8ca1ad" stroke="#526e7a"/><path d="M272 124 V117 H266" fill="none" stroke="#ba7b33" stroke-width="3" stroke-linecap="round"/><path d="M292 124 V117 H308" fill="none" stroke="#3286a4" stroke-width="3" stroke-linecap="round"/>':'<path d="M220 133 V105 H266 M345 133 V105 H308" fill="none" stroke="#617d8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M220 133 V105 H266" fill="none" stroke="#ba7b33" stroke-width="2.5"/><path d="M345 133 V105 H308" fill="none" stroke="#3286a4" stroke-width="2.5"/>'}
  <text x="283" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#254c5c">${t===4?'Annubar':'Orifice / DP primary element'}</text>
@@ -261,6 +278,8 @@ function renderTransmitter(q){
  </g>
  ${callouts}
  </svg>`;
+ txFlowGroup=root.querySelector('.tx-moving-flow');
+ updateTxFlow();
 }
 
 function render(){shown=false; retry=false;lastChoice=null;visibleSteps=0; const q=list[pos];$('empty').hidden=!!q;$('active').hidden=!q;$('solution').hidden=true;$('masterType').hidden=!q;$('masterCheck').checked=false;renderMastery();$('prev').disabled=!q||pos===0;updateNextControls();$('shuffle').disabled=list.length<2;$('reveal').disabled=!q;$('jump').disabled=!q;$('go').disabled=!q;$('jump').max=list.length;$('jump').value=q?pos+1:0;
