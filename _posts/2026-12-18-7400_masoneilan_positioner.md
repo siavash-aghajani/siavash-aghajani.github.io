@@ -86,7 +86,7 @@ window.addEventListener("message", function(e) {
 
 <iframe
   src="/assets/simulations/masoneilan-7400-bypass-spool.html"
-  style="width:100%; height:clamp(310px, calc(54vw + 135px), 560px); border:0;"
+  style="width:100%; height:clamp(365px, calc(54vw + 190px), 615px); border:0;"
   loading="lazy"
   title="Bypass Spool Simulator">
 </iframe>
