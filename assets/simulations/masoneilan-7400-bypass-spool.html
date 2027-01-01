@@ -14,8 +14,35 @@ main{width:100%;max-width:760px;margin:0 auto}
 .btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 #spool-route-status{font-family:Tahoma,Arial,sans-serif;font-size:clamp(16px,2.5vw,22px);font-weight:bold;text-align:center;line-height:1.6}
 </style>
+
+<style id="sa-signature-style">
+#sa-signature{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  min-width:0;width:100%;grid-column:1/-1;gap:9px;
+  margin:0 auto 5px;padding:2px 7px 5px;
+  border-bottom:1px solid #dce5eb;direction:ltr;text-align:center;
+  font:600 clamp(13px,3.7vw,15px)/1.25 Arial,Helvetica,sans-serif;
+  color:#274e78;background:transparent;
+}
+#sa-signature .sa-logo{width:35px;height:32px;object-fit:contain;display:block;flex:0 0 35px;margin:0;padding:0;border:0;box-shadow:none}
+#sa-signature .sa-site{overflow-wrap:anywhere;word-break:normal;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sa-signature .sa-site:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#sa-equipment-title{
+  box-sizing:border-box;display:block;width:100%;grid-column:1/-1;
+  margin:5px auto 7px;text-align:center;direction:ltr;
+  font:700 clamp(20px,5vw,25px)/1.25 Arial,Helvetica,sans-serif;
+  color:#172d39;
+}
+@media(max-width:380px){
+  #sa-signature{gap:7px;padding:2px 5px 5px}
+  #sa-signature .sa-logo{width:31px;height:28px;flex-basis:31px}
+}
+</style>
 </head>
 <body><main>
+<div id="sa-signature" dir="ltr"><a class="sa-site" href="https://siavash-aghajani.github.io/" target="_blank" rel="noopener noreferrer">siavash-aghajani.github.io</a></div>
+<div id="sa-equipment-title" role="heading" aria-level="1">Masoneilan 7400 — Bypass Spool</div>
+
 <div id="spool7400-routes" style="display:grid;gap:12px">
   <style>
     #spool7400-routes .housing{fill:color-mix(in srgb,var(--foreground) 15%,var(--background));stroke:var(--muted-foreground);stroke-width:1}

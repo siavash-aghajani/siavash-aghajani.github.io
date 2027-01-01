@@ -76,8 +76,34 @@ html[lang="fa"] .math.prose-step{direction:rtl;text-align:right;font-family:Taho
 .gold-span-note{margin:3px 0 0;font-size:13px!important;font-weight:bold;color:#164d37!important;direction:inherit;text-align:start!important}.gold-span-note bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.gold-span-note .span-calculation{display:block;text-align:center;margin-top:5px;font:700 17px/1.5 Arial,sans-serif}
 .relationship-assumptions{margin:3px 0 0;font-size:13px;color:#43586a;line-height:1.7}
 @media(max-width:370px){.relation-row,.gold-relation{padding:8px 4px}.relation-equation{font-size:15px;gap:.4em}.relation-row h3{font-size:13px}.gold-relation h3{font-size:15px}}
-</style></head>
+</style>
+<style id="sa-signature-style">
+#sa-signature{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  min-width:0;width:100%;grid-column:1/-1;gap:9px;
+  margin:0 auto 5px;padding:2px 7px 5px;
+  border-bottom:1px solid #dce5eb;direction:ltr;text-align:center;
+  font:600 clamp(13px,3.7vw,15px)/1.25 Arial,Helvetica,sans-serif;
+  color:#274e78;background:transparent;
+}
+#sa-signature .sa-logo{width:35px;height:32px;object-fit:contain;display:block;flex:0 0 35px;margin:0;padding:0;border:0;box-shadow:none}
+#sa-signature .sa-site{overflow-wrap:anywhere;word-break:normal;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sa-signature .sa-site:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#sa-equipment-title{
+  box-sizing:border-box;display:block;width:100%;grid-column:1/-1;
+  margin:5px auto 7px;text-align:center;direction:ltr;
+  font:700 clamp(20px,5vw,25px)/1.25 Arial,Helvetica,sans-serif;
+  color:#172d39;
+}
+@media(max-width:380px){
+  #sa-signature{gap:7px;padding:2px 5px 5px}
+  #sa-signature .sa-logo{width:31px;height:28px;flex-basis:31px}
+}
+</style>
+</head>
 <body><main>
+<div id="sa-signature" dir="ltr"><a class="sa-site" href="https://siavash-aghajani.github.io/" target="_blank" rel="noopener noreferrer">siavash-aghajani.github.io</a></div>
+
 <header><h1><span data-en="Flow transmitter question bank" data-fa="بانک مسائل ترنسمیتر فلو">بانک مسائل ترنسمیتر فلو</span> <span dir="ltr">DP FLOW TRANSMITTER · 4–20 mA</span></h1><div class="header-actions"><button class="action" id="language" type="button" aria-label="Switch language">English</button><button class="action" id="reset"><span data-en="Reset progress" data-fa="پاک کردن پیشرفت">پاک کردن پیشرفت</span></button></div></header>
 <section class="stats" aria-label="آمار کل بانک"><div class="stat"><span><span data-en="Answered" data-fa="پاسخ‌داده‌شده">پاسخ‌داده‌شده</span></span><strong id="answered">0 / 60</strong></div><div class="stat good"><span><span data-en="Correct" data-fa="صحیح">صحیح</span></span><strong id="correct">0</strong></div><div class="stat bad"><span><span data-en="Incorrect" data-fa="غلط">غلط</span></span><strong id="wrong">0</strong></div><div class="stat"><span><span data-en="Accuracy" data-fa="درصد موفقیت">درصد موفقیت</span></span><strong id="accuracy">—</strong></div></section>
 <div class="progress" role="progressbar" aria-label="پیشرفت کل" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"><i id="bar" style="width:0%"></i></div>

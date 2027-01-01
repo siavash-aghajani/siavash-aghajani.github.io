@@ -7,9 +7,36 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#f5f8fa;color:#132131;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}body{font-size:15px}#pneumatic-tank-readable{width:100%;padding:12px!important}#pneumatic-tank-readable .controls{gap:9px}#pneumatic-tank-readable .form-label{margin-bottom:3px}#pneumatic-tank-readable input[type=range]{display:block;width:100%;height:28px;accent-color:#176d91;cursor:pointer;margin:0}#pneumatic-tank-readable .btn{font:600 15px Arial,sans-serif;padding:9px 23px;border:1px solid #176d91;border-radius:6px;cursor:pointer;background:#176d91;color:#fff;min-height:40px}#pneumatic-tank-readable .btn:focus-visible,input:focus-visible{outline:2px solid #144e73;outline-offset:3px}@media(max-width:480px){#pneumatic-tank-readable{padding:7px!important}#pneumatic-tank-readable .controls{gap:6px}}
 </style>
+
+<style id="sa-signature-style">
+#sa-signature{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  min-width:0;width:100%;grid-column:1/-1;gap:9px;
+  margin:0 auto 5px;padding:2px 7px 5px;
+  border-bottom:1px solid #dce5eb;direction:ltr;text-align:center;
+  font:600 clamp(13px,3.7vw,15px)/1.25 Arial,Helvetica,sans-serif;
+  color:#274e78;background:transparent;
+}
+#sa-signature .sa-logo{width:35px;height:32px;object-fit:contain;display:block;flex:0 0 35px;margin:0;padding:0;border:0;box-shadow:none}
+#sa-signature .sa-site{overflow-wrap:anywhere;word-break:normal;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sa-signature .sa-site:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#sa-equipment-title{
+  box-sizing:border-box;display:block;width:100%;grid-column:1/-1;
+  margin:5px auto 7px;text-align:center;direction:ltr;
+  font:700 clamp(20px,5vw,25px)/1.25 Arial,Helvetica,sans-serif;
+  color:#172d39;
+}
+@media(max-width:380px){
+  #sa-signature{gap:7px;padding:2px 5px 5px}
+  #sa-signature .sa-logo{width:31px;height:28px;flex-basis:31px}
+}
+</style>
 </head>
 <body>
 <div id="pneumatic-tank-readable">
+<div id="sa-signature" dir="ltr"><a class="sa-site" href="https://siavash-aghajani.github.io/" target="_blank" rel="noopener noreferrer">siavash-aghajani.github.io</a></div>
+<div id="sa-equipment-title" role="heading" aria-level="1">Pneumatic Tank Level Control</div>
+
   <style>
     #pneumatic-tank-readable{--background:#fbfdff;--foreground:#132131;--muted:#e4ecf1;--muted-foreground:#31465a;--border:#b8c5d0;--blue:#147eae;--orange:#c46b16;--primary:#176d91;--primary-foreground:#ffffff;--input:#b8c5d0;--accent:#e7f0f7;--accent-foreground:#162839;color:var(--foreground);--water:var(--blue);--signal:var(--orange);background:#f5f8fa;color-scheme:light;max-width:680px;margin:auto;padding:10px;box-sizing:border-box;}
     #pneumatic-tank-readable .form-label{color:var(--foreground);font-weight:500;}

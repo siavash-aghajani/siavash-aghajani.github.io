@@ -5,9 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masoneilan 7400 — Zero &amp; Span Calibration</title>
 <style>html,body{margin:0;padding:0;background:#edf2f4;overflow-x:hidden;color-scheme:light}body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}</style>
+
+<style id="sa-signature-style">
+#sa-signature{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  min-width:0;width:100%;grid-column:1/-1;gap:9px;
+  margin:0 auto 5px;padding:2px 7px 5px;
+  border-bottom:1px solid #dce5eb;direction:ltr;text-align:center;
+  font:600 clamp(13px,3.7vw,15px)/1.25 Arial,Helvetica,sans-serif;
+  color:#274e78;background:transparent;
+}
+#sa-signature .sa-logo{width:35px;height:32px;object-fit:contain;display:block;flex:0 0 35px;margin:0;padding:0;border:0;box-shadow:none}
+#sa-signature .sa-site{overflow-wrap:anywhere;word-break:normal;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sa-signature .sa-site:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#sa-equipment-title{
+  box-sizing:border-box;display:block;width:100%;grid-column:1/-1;
+  margin:5px auto 7px;text-align:center;direction:ltr;
+  font:700 clamp(20px,5vw,25px)/1.25 Arial,Helvetica,sans-serif;
+  color:#172d39;
+}
+@media(max-width:380px){
+  #sa-signature{gap:7px;padding:2px 5px 5px}
+  #sa-signature .sa-logo{width:31px;height:28px;flex-basis:31px}
+}
+</style>
 </head>
 <body>
 <div id="m74preview">
+<div id="sa-signature" dir="ltr"><a class="sa-site" href="https://siavash-aghajani.github.io/" target="_blank" rel="noopener noreferrer">siavash-aghajani.github.io</a></div>
+
 <style>
 #m74preview *{box-sizing:border-box}#m74preview{margin:0;padding:0;background:#edf2f4;color:#203640;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden;color-scheme:light}#m74preview button,#m74preview input{-webkit-tap-highlight-color:transparent;font:inherit}#m74preview main{max-width:1120px;margin:auto;padding:12px;display:grid;gap:10px}#m74preview h1{font-size:clamp(18px,3vw,24px);margin:0;font-weight:650}#m74preview h2{font-size:15px;margin:0 0 6px}#m74preview header,#m74preview .row,#m74preview .titleline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#m74preview button{border:1px solid #aebfc8;background:#fafcfd;color:#203640;font-weight:600;min-height:38px;border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap;touch-action:manipulation}#m74preview button:hover{background:#dce8ed}#m74preview button[aria-pressed=true]{background:#285b72;color:white;border-color:#285b72}#m74preview button:disabled{opacity:.45;cursor:default}#m74preview button:focus-visible,#m74preview input:focus-visible{outline:2px solid #297fa4;outline-offset:2px}#m74preview button[hidden],#m74preview span[hidden],#m74preview div[hidden]{display:none!important}#m74preview .layout{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(0,1fr);gap:12px;align-items:start}#m74preview .drawing{background:#f6f8f9;border:1px solid #ccd8df;border-radius:8px;width:100%;display:block;max-height:510px}#m74preview svg text{font:500 17px Arial,sans-serif}#m74preview .white{fill:#fff6e6}#m74preview .dark{fill:#203744}#m74preview .control{display:grid;gap:8px;min-width:0}#m74preview .two,#m74preview .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#m74preview .three{grid-template-columns:repeat(3,minmax(0,1fr))}#m74preview .metric{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:7px 9px;background:#dfe9ed;border-radius:5px;flex-wrap:wrap}#m74preview .metric strong{font-size:19px;font-variant-numeric:tabular-nums;color:#183748}#m74preview .metric span{font-size:13px}#m74preview input[type=range]{width:100%;height:26px;margin:0;accent-color:#263e49;cursor:pointer}#m74preview .track{height:7px;background:#d0dde3;overflow:hidden;border-radius:4px}#m74preview .fill{height:100%;background:#286f90;transition:width .14s linear}#m74preview .adjust{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center}#m74preview .adjust+ .adjust{border-top:1px solid #cbd6db;padding-top:6px}#m74preview .adjust .name{font-weight:600;min-width:0;line-height:1.25}#m74preview .adjust button{padding-inline:7px}#m74preview .lock{grid-column:1/-1}#m74preview .index-value{display:block;color:#36505d;font-size:13px;font-variant-numeric:tabular-nums}#m74preview .index-locked{color:#176442;font-weight:600;font-size:13px;white-space:nowrap}#m74preview .adjust.islocked{grid-template-columns:1fr auto}#m74preview .checks>div{text-align:center;border-radius:5px;background:#e0e9ed;padding:5px 1px;font-size:13px}#m74preview .checks strong{display:block;font-variant-numeric:tabular-nums}#m74preview .pass{color:#156a40}#m74preview .fail{color:#a6232c}#m74preview .result{font-weight:650;text-align:center;padding:5px;background:#d7eee0;border-radius:5px}#m74preview .notes{border-top:1px solid #c4d2d9;padding-top:8px;font-size:14px;display:grid;gap:3px}#m74preview .guide{border-top:1px solid #c4d2d9;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}#m74preview .guide ol{margin:0;padding-inline-start:24px}#m74preview .guide li{margin:0 0 4px}#m74preview .guide li::marker{font-weight:750}#m74preview .views{display:flex;gap:5px}#m74preview .phase{font-weight:600;font-size:13px}#m74preview .tested{font-size:12px;color:#425d6a}@media(max-width:720px){#m74preview main{padding:7px;gap:7px}#m74preview .layout{grid-template-columns:1fr;gap:7px}#m74preview .drawing{max-height:380px}#m74preview .guide{grid-template-columns:1fr;gap:8px}#m74preview .control{gap:6px}#m74preview button{min-height:38px}#m74preview .metric{padding:4px 6px}#m74preview .metric strong{font-size:17px}#m74preview .adjust{grid-template-columns:minmax(0,1fr) 76px 76px}#m74preview .adjust.islocked{grid-template-columns:minmax(0,1fr) auto}#m74preview .adjust .name{font-size:14px}#m74preview .notes,#m74preview .guide{font-size:13px}#m74preview .checks>div{padding:4px 1px}#m74preview h1{font-size:19px}#m74preview .views button{min-height:34px}}
 

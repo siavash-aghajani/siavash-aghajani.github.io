@@ -1700,6 +1700,30 @@ html:where([data-visualize-live]) &gt; body {
 }
 
 html&gt;body{padding:0}&lt;/style&gt;
+
+&lt;style id=&quot;sa-signature-style&quot;&gt;
+#sa-signature{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  min-width:0;width:100%;grid-column:1/-1;gap:9px;
+  margin:0 auto 5px;padding:2px 7px 5px;
+  border-bottom:1px solid #dce5eb;direction:ltr;text-align:center;
+  font:600 clamp(13px,3.7vw,15px)/1.25 Arial,Helvetica,sans-serif;
+  color:#274e78;background:transparent;
+}
+#sa-signature .sa-logo{width:35px;height:32px;object-fit:contain;display:block;flex:0 0 35px;margin:0;padding:0;border:0;box-shadow:none}
+#sa-signature .sa-site{overflow-wrap:anywhere;word-break:normal;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sa-signature .sa-site:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#sa-equipment-title{
+  box-sizing:border-box;display:block;width:100%;grid-column:1/-1;
+  margin:5px auto 7px;text-align:center;direction:ltr;
+  font:700 clamp(20px,5vw,25px)/1.25 Arial,Helvetica,sans-serif;
+  color:#172d39;
+}
+@media(max-width:380px){
+  #sa-signature{gap:7px;padding:2px 5px 5px}
+  #sa-signature .sa-logo{width:31px;height:28px;flex-basis:31px}
+}
+&lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
@@ -2151,6 +2175,8 @@ html&gt;body{padding:0}&lt;/style&gt;
 })();
 &lt;/script&gt;
 &lt;div id=&quot;globe-valve-mobile-action-lab&quot; dir=&quot;ltr&quot; lang=&quot;en&quot;&gt;
+&lt;div id=&quot;sa-signature&quot; dir=&quot;ltr&quot;&gt;&lt;a class=&quot;sa-site&quot; href=&quot;https://siavash-aghajani.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;siavash-aghajani.github.io&lt;/a&gt;&lt;/div&gt;
+
   &lt;header class=&quot;lab-title&quot;&gt;
     &lt;strong&gt;Positioner and Globe Valve Simulator&lt;/strong&gt;
     &lt;bdi&gt;Metso Neles NP700&lt;/bdi&gt;

@@ -18,9 +18,36 @@ body{font-size:15px}
 #ann-installed #ai-v{font-variant-numeric:tabular-nums}
 @media(max-width:380px){#ann-installed{padding:4px 3px}#ann-installed .metrics{font-size:13px}}
 </style>
+
+<style id="sa-signature-style">
+#sa-signature{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  min-width:0;width:100%;max-width:510px;grid-column:1/-1;gap:9px;
+  margin:0 auto 5px;padding:2px 7px 5px;
+  border-bottom:1px solid #dce5eb;direction:ltr;text-align:center;
+  font:600 clamp(13px,3.7vw,15px)/1.25 Arial,Helvetica,sans-serif;
+  color:#274e78;background:transparent;
+}
+#sa-signature .sa-logo{width:35px;height:32px;object-fit:contain;display:block;flex:0 0 35px;margin:0;padding:0;border:0;box-shadow:none}
+#sa-signature .sa-site{overflow-wrap:anywhere;word-break:normal;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sa-signature .sa-site:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#sa-equipment-title{
+  box-sizing:border-box;display:block;width:100%;grid-column:1/-1;
+  margin:5px auto 7px;text-align:center;direction:ltr;
+  font:700 clamp(20px,5vw,25px)/1.25 Arial,Helvetica,sans-serif;
+  color:#172d39;
+}
+@media(max-width:380px){
+  #sa-signature{gap:7px;padding:2px 5px 5px}
+  #sa-signature .sa-logo{width:31px;height:28px;flex-basis:31px}
+}
+</style>
 </head>
 <body>
 <div id="ann-installed" dir="ltr">
+<div id="sa-signature" dir="ltr"><a class="sa-site" href="https://siavash-aghajani.github.io/" target="_blank" rel="noopener noreferrer">siavash-aghajani.github.io</a></div>
+<div id="sa-equipment-title" role="heading" aria-level="1">Annubar Flowmeter</div>
+
 <style>
 #ann-installed{--background:#fff;--foreground:#172d39;--muted:#e4eaed;--muted-foreground:#435c67;--border:#a6b6bf;--blue:#167eac;--orange:#ba5918;--hi:#ba5918;--lo:#216b9e;--primary:#176d91;--primary-foreground:#fff;--input:#adbcc6;background:var(--background);color:var(--foreground);color-scheme:light}
 #ann-installed .ann-diagram{display:block;width:100%;height:auto;max-width:510px;margin:auto}
